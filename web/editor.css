@@ -1,0 +1,226 @@
+/* Notebook-style workspace with the same paper, headings and ink as the book. */
+#vos-la .wl-edit {
+  color: #fff2c9;
+  text-transform: none;
+  letter-spacing: normal;
+  font: 650 15px/1.2 var(--ui);
+  text-underline-offset: 4px;
+}
+#vos-la .wl-edit:focus-visible {
+  outline-color: #ffde9e;
+}
+#vos-la .codetop {
+  flex-wrap: wrap;
+  gap: 11px 20px;
+}
+#vos-la .codetop>span {
+  margin-right: auto;
+}
+#vos-la .snippet {
+  scroll-margin-top: 88px;
+}
+#vos-la #code-lab {
+  width: min(100%,880px);
+  padding-top: clamp(22px,3.5vw,42px);
+}
+#vos-la #code-lab h2 {
+  margin: 9px 0 12px;
+  font-size: clamp(34px,4.6vw,53px);
+}
+#vos-la #code-lab .wl-intro {
+  margin: 12px 0 22px;
+  font: 430 19px/1.45 var(--ui);
+}
+#vos-la .wl-notebook {
+  border: 1px solid #c5b89a;
+  border-radius: 9px;
+  background: var(--paper);
+  box-shadow: 0 5px 18px #5945270c;
+  overflow: hidden;
+  font: 440 17px/1.45 var(--ui);
+}
+#vos-la :is(.wl-head,.wl-controls,.wl-tools,.wl-foot) {
+  display: flex;
+  gap: 12px 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#vos-la .wl-head {
+  padding: 16px 22px 0;
+}
+#vos-la .wl-head label {
+  font-weight: 620;
+}
+#vos-la #wl-select {
+  min-width: 0;
+  flex: 1;
+  padding: 8px 12px;
+  max-width: 100%;
+  font: 550 17px/1.3 var(--ui);
+  color: var(--ink);
+  border: 1px solid #91a592;
+  background: #f8f9ee;
+  border-radius: 4px;
+}
+#vos-la #wl-select:focus-visible,
+#vos-la #wl-output:focus-visible {
+  outline: 3px solid #147673;
+  outline-offset: 2px;
+}
+#vos-la #code-lab #wl-prompt {
+  color: #3b4c42;
+  padding: 0 22px;
+  margin: 13px 0 16px;
+  font: 450 17px/1.4 var(--ui);
+}
+#vos-la .wl-input {
+  background: #1f3333;
+  color: #fff7df;
+  padding: 0 22px 12px;
+}
+#vos-la .wl-tools {
+  font: 650 15px/1.4 var(--ui);
+  padding: 12px 0;
+  gap: 9px 16px;
+}
+#vos-la .wl-tools :is(label,strong) {
+  font: 680 13px/1.25 var(--ui);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-right: auto;
+}
+#vos-la .wl-input .wl-tools {
+  color: #ace2cf;
+  border-bottom: 1px solid #5c7e72;
+}
+#vos-la .wl-input button {
+  color: #fff0c9;
+}
+#vos-la #wl-source {
+  display: block;
+  color: #fffbf0;
+  background: transparent;
+  font: 400 17px/1.55 var(--mono);
+  border: 0;
+  min-height: 126px;
+  width: 100%;
+  min-width: 0;
+  resize: vertical;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 12px 2px 6px;
+  margin: 4px 0 0;
+  border-radius: 0;
+  tab-size: 2;
+}
+#vos-la #wl-source::placeholder {color: #c7cebf}
+#vos-la .wl-input :is(textarea,button):focus-visible {
+  outline: 2px solid #f9dda0;
+  outline-offset: 2px;
+}
+#vos-la .wl-controls {
+  padding: 14px 22px;
+  background: #f4efdf;
+  border-bottom: 1px solid #ccc0a5;
+}
+#vos-la #wl-run {
+  margin: 0;
+  background: var(--wine);
+  color: #fff8ed;
+  padding: 12px 23px;
+  font: 640 17px/1.2 var(--ui);
+}
+#vos-la #wl-run:disabled {opacity: .6}
+#vos-la #wl-key {
+  font: 500 15px/1.3 var(--ui);
+  color: #5a554a;
+}
+#vos-la .wl-badge {
+  margin-left: auto;
+  color: var(--forest);
+  font: 600 15px/1.35 var(--ui);
+}
+#vos-la .wl-answer {
+  padding: 2px 22px 16px;
+  color: var(--forest);
+  background: linear-gradient(#f4f8ee,#fffdf8);
+}
+#vos-la #wl-output {
+  overflow: auto;
+  max-height: 480px;
+  color: var(--ink);
+  line-height: 1.5;
+  min-height: 48px;
+}
+#vos-la #wl-output.wl-wait {color: var(--muted)}
+#vos-la #wl-output.wl-error {
+  color: var(--wine);
+  font-weight: 580;
+}
+#vos-la #wl-output pre {
+  color: var(--ink);
+  padding: 0 0 8px;
+  font: 400 17px/1.55 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#vos-la #wl-output .la-array {
+  margin: 4px 0 6px;
+  font: 400 17px/1.45 var(--mono);
+}
+#vos-la #wl-output svg {
+  width: 100%;
+  max-width: 680px;
+  display: block;
+  margin: 0 auto;
+  font: 500 15px var(--ui);
+  fill: var(--ink);
+}
+#vos-la #wl-output small {
+  display: block;
+  margin-top: .5em;
+  color: var(--muted);
+  font: 430 15px/1.45 var(--ui);
+}
+#vos-la .wl-foot {
+  justify-content: space-between;
+  color: var(--muted);
+  font: 430 16px/1.45 var(--ui);
+  margin: 14px 0 24px;
+}
+#vos-la #wl-drafts {max-width: 63ch}
+#vos-la #wl-guide {margin: 18px 0}
+#vos-la #wl-guide dl {font: 440 17px/1.48 var(--ui)}
+#vos-la #wl-guide dt {font-weight: 670; color: var(--forest); margin: .9em 0 .2em}
+#vos-la #wl-guide dd {overflow-wrap: anywhere}
+#vos-la #wl-guide p {font: 430 17px/1.5 var(--ui)}
+@media(max-width: 940px) {
+  #vos-la .mast nav .la-quick {display:none}
+}
+@media(max-width: 750px) {
+  #vos-la .mast nav .print {display:none}
+}
+@media(max-width: 610px) {
+  #vos-la .mast nav a[href="#resources"] {display:none}
+  #vos-la .codetop>span {width:100%}
+  #vos-la .codetop {justify-content:flex-start}
+  #vos-la :is(.wl-head,.wl-input,.wl-controls,.wl-answer),
+  #vos-la #code-lab #wl-prompt {padding-inline: 14px}
+  #vos-la .wl-head {gap: 8px}
+  #vos-la .wl-head label {width:100%}
+  #vos-la #wl-select {font-size:16px; padding:9px 4px}
+  #vos-la #wl-source, #vos-la #wl-output pre {font-size:16px}
+  #vos-la .wl-tools {font-size:15px; gap:8px 12px}
+  #vos-la .wl-controls {gap:9px 16px}
+  #vos-la .wl-badge {width:100%; margin-left:0}
+  #vos-la #code-lab .wl-intro {font-size:17px}
+  #vos-la #wl-key {font-size:14px}
+}
+@media(max-width: 365px) {
+  #vos-la .mast nav {gap:9px}
+  #vos-la #wl-run {padding:11px 16px}
+  #vos-la .wl-tools {gap:6px 9px; font-size:14px}
+}
+@media print {
+  #vos-la .spread #code-lab, #vos-la .wl-edit {display:none!important}
+}

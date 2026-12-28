@@ -23,6 +23,23 @@ Across 14 chapters, the same sequence leads from complex numbers to singular val
 
 The [final investigation](https://vignonoussa.com/linear-algebra-with-mathematica/#project) asks how a shear can change lengths while both eigenvalues stay fixed.
 
+## Write a program
+
+Open the [Code lab](https://vignonoussa.com/linear-algebra-with-mathematica/#code-lab), choose **Blank program** and type the following. Select **Run code** or press **Shift + Enter**.
+
+```wolfram
+a = {{2, 1}, {1, 2}};
+b = {7, 5};
+x = LinearSolve[a, b];
+{x, a . x == b}
+```
+
+The output `{{3, 1}, True}` gives a solution and checks it. Change the top left entry to `1/2`. Can you explain why that system has no solution? Use `{Det[a], MatrixRank[a]}` to investigate.
+
+Each of the 28 chapter listings has **Edit and run**. It opens a copy with the current inputs. Change the code, define a function or plot a curve. Each run starts fresh. Each draft lasts until the tab reloads or closes. Choose **Save .wl** to keep your work. No installation or account is required.
+
+The lab implements a **subset of the Wolfram Language** in a local browser worker. It uses floating-point arithmetic with limited symbolic operations. The command guide in the book lists the supported forms. For the full language, use the companion notebook with [Mathematica Online](https://www.wolfram.com/mathematica/online/) through a licensed account or a compatible installation.
+
 ## Calculate offline
 
 All **28 worked examples** run inside the downloaded book. Change the numbers below a code listing. The numerical check and the Wolfram code update together. Choose **Save calculation** for a text copy of your inputs, code and results. **Reset** restores the original example.
@@ -52,6 +69,8 @@ The build works offline using the Python standard library. It creates `build/` a
 | To change | Start here |
 | --- | --- |
 | Lesson text, hints, answers and teaching sources | [chapters.json](content/chapters.json) |
+| Editable code, menu, output and plots | [template](templates/code-lab.html), [editor.js](web/editor.js) and [editor.css](web/editor.css) |
+| Parsing, arithmetic, linear algebra and evaluation | [parser](web/wl-parser.js), [values](web/wl-values.js), [linear algebra](web/wl-linear.js), [evaluator](web/wl-evaluate.js) and [worker](web/wl-worker.js) |
 | The 28 Wolfram listings and matching numerical models | [examples.wl](content/examples.wl) and [examples.js](web/examples.js) |
 | Matrix algorithms, live controls and result downloads | [algebra.js](web/algebra.js), [workbench.js](web/workbench.js) and [compute.css](web/compute.css) |
 | Experiment controls and mathematics | [experiments.json](content/experiments.json) and [plots.js](web/plots.js) |

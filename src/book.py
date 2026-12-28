@@ -1,5 +1,6 @@
 """Render the four parts, SVG controls, lectures and companion downloads."""
 
+from base64 import b64encode
 from html import escape
 
 from .course import (BASE, CHAPTERS, EXAMPLES, LABS, LECTURES, LINKS, PARTS,
@@ -39,7 +40,8 @@ def experiment(index):
 
 def example(key, expectation):
     return (
-        f'<div class="snippet" data-example="{key}"><div class="codetop"><span>In [{key}] &nbsp; · &nbsp; Wolfram Language</span>'
+        f'<div class="snippet" tabindex="-1" id="input-{key}" data-example="{key}"><div class="codetop"><span>In [{key}] &nbsp; · &nbsp; Wolfram Language</span>'
+        f'<a href="#code-lab" class="wl-edit" aria-label="Edit and run example {key}">Edit and run</a>'
         f'<button class="copy" type="button" aria-label="Copy input {key}">Copy code</button></div>\n'
         f'<pre tabindex="0"><code>{escape(EXAMPLES[key])}</code></pre></div>\n'
         f'<p class="expect"><b>What to expect</b> {escape(expectation)}</p>'
@@ -118,13 +120,17 @@ def body(nb, wl):
     pages = [
         template("cover", opening=experiment(0), chapter_list="\n".join(contents)),
         *lessons, recordings(), template("project", shear=read("templates/shear.html")),
-        read("templates/calculator.html"), resources(nb, wl),
+        read("templates/calculator.html"), read("templates/code-lab.html"), resources(nb, wl),
     ]
     return template("reader", mark=read("assets/mark.svg").strip(),
                     chapter_menu="\n".join(menu), pages="\n".join(pages))
 
 
 def wordpress(nb, wl):
+    # Bundle only the trusted interpreter. Students' programs are worker messages.
+    worker = "\n".join(read("web/" + file + ".js") for file in (
+        "algebra", "wl-parser", "wl-values", "wl-linear", "wl-evaluate", "wl-worker"))
+    payload = b64encode(worker.encode("utf-8")).decode("ascii")
     fonts = []
     for file, family, weight in [
         ("newsreader", "Vos Newsreader", "500"), ("source-sans", "Vos Source Sans", "200 900")
@@ -133,12 +139,14 @@ def wordpress(nb, wl):
         fonts.append(f'@font-face{{font-family:"{family}";font-style:normal;font-weight:{weight};'
                      f'font-display:swap;src:url("{url}") format("woff2")}}')
     return "\n".join([
-        "<!-- wp:html -->", "<style>", *fonts, read("web/book.css"), read("web/compute.css"), "</style>",
+        "<!-- wp:html -->", "<style>", *fonts, read("web/book.css"), read("web/compute.css"),
+        read("web/editor.css"), "</style>",
         body(nb, wl), "<script>", "(function () {", '"use strict";',
         'const root = document.getElementById("vos-la");',
         "if (!root || root.dataset.ready) return;",
         read("web/plots.js"), read("web/algebra.js"), read("web/examples.js"),
-        read("web/workbench.js"), read("web/reader.js"), "})();", "</script>",
+        read("web/workbench.js"), f'const wlWorkerCode = "{payload}";',
+        read("web/editor.js"), read("web/reader.js"), "})();", "</script>",
         "<!-- Font credits and licenses", read("assets/FONT-LICENSES.txt"), "-->",
         "<!-- /wp:html -->", "",
     ])

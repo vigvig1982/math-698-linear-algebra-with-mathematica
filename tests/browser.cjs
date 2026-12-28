@@ -266,7 +266,7 @@ async function layouts(page) {
   await page.emulateMedia({ media: "print" });
   await page.pdf({ path: file("print-check.pdf"), preferCSSPageSize: true, printBackground: true });
   assert.equal(await page.locator(".chapter:visible").count(), 14);
-  assert.equal(await page.locator(".la-console:visible,.matrix-lab:visible,#calculator:visible").count(), 0);
+  assert.equal(await page.locator(".la-console:visible,.matrix-lab:visible,#calculator:visible,#code-lab:visible,.wl-edit:visible").count(), 0);
   assert.equal(await page.locator(".practice details:visible").count(), 0);
   await page.emulateMedia({ media: "screen" });
   console.log("Checked ten widths, deep linking and the print view.");
@@ -310,6 +310,7 @@ async function run() {
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
     await navigation(page);
+    await require("./editor.cjs")(page, file, download);
     await computations(page);
     await chapters(page);
     await diagrams(page);

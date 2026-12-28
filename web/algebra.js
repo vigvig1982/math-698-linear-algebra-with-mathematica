@@ -105,11 +105,13 @@ const algebra = (() => {
       }
       if (!changed) break;
     }
-    const parts = cols.map((v, i) => ({sigma: norm(v), term: outer(v, right[i])}));
+    const parts = cols.map((v, i) => ({sigma: norm(v), term: outer(v, right[i]), axis: right[i], image: v}));
     parts.sort((x, y) => y.sigma - x.sigma);
     const keep = parts.slice(0, Math.min(n, a.length));
     return {
       values: keep.map(item => item.sigma <= floor ? 0 : item.sigma),
+      axes: parts.map(item => item.axis),
+      images: keep.map(item => item.image),
       leading: keep[0].term,
       reconstruction: keep.map(item => item.term).reduce(add)
     };
