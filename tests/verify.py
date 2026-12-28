@@ -88,6 +88,13 @@ def main():
     components = ("algebra", "wl-parser", "wl-values", "wl-linear", "wl-evaluate", "wl-worker")
     expected = b"\n".join((ROOT / "web" / (part + ".js")).read_bytes() for part in components)
     assert worker and b64decode(worker[1], validate=True) == expected
+    archive = (folder / "spring-archive.html").read_text("utf-8")
+    assert worker[0] in archive
+    programs = re.search(r'const wlPrograms = JSON.parse\(atob\("([A-Za-z0-9+/=]+)"\)\);', archive)
+    assert programs
+    assert [(key, code) for key, _, code in json.loads(b64decode(programs[1], validate=True))] == list(EXAMPLES.items())
+    assert len(card.xpath('//*[@id="code-lab"]')) == 1
+    assert len(card.xpath('//*[@id="wl-source"]')) == 1
     assert len(doc.xpath('//*[@id="calculator"]')) == 1
     assert len(doc.xpath('//*[@id="la-shear"]')) == 1
     balanced(nb)

@@ -1,8 +1,8 @@
 """Render the four parts, SVG controls, lectures and companion downloads."""
 
-from base64 import b64encode
 from html import escape
 
+from .editor import editor_script, worker_payload
 from .course import (BASE, CHAPTERS, EXAMPLES, LABS, LECTURES, LINKS, PARTS,
                      ROOT, data_uri, read, template)
 
@@ -120,17 +120,14 @@ def body(nb, wl):
     pages = [
         template("cover", opening=experiment(0), chapter_list="\n".join(contents)),
         *lessons, recordings(), template("project", shear=read("templates/shear.html")),
-        read("templates/calculator.html"), read("templates/code-lab.html"), resources(nb, wl),
+        read("templates/calculator.html"), template("code-lab", controls=read("templates/code-panel.html").rstrip()), resources(nb, wl),
     ]
     return template("reader", mark=read("assets/mark.svg").strip(),
                     chapter_menu="\n".join(menu), pages="\n".join(pages))
 
 
 def wordpress(nb, wl):
-    # Bundle only the trusted interpreter. Students' programs are worker messages.
-    worker = "\n".join(read("web/" + file + ".js") for file in (
-        "algebra", "wl-parser", "wl-values", "wl-linear", "wl-evaluate", "wl-worker"))
-    payload = b64encode(worker.encode("utf-8")).decode("ascii")
+    payload = worker_payload()
     fonts = []
     for file, family, weight in [
         ("newsreader", "Vos Newsreader", "500"), ("source-sans", "Vos Source Sans", "200 900")
@@ -146,7 +143,7 @@ def wordpress(nb, wl):
         "if (!root || root.dataset.ready) return;",
         read("web/plots.js"), read("web/algebra.js"), read("web/examples.js"),
         read("web/workbench.js"), f'const wlWorkerCode = "{payload}";',
-        read("web/editor.js"), read("web/reader.js"), "})();", "</script>",
+        editor_script(), read("web/reader.js"), "})();", "</script>",
         "<!-- Font credits and licenses", read("assets/FONT-LICENSES.txt"), "-->",
         "<!-- /wp:html -->", "",
     ])

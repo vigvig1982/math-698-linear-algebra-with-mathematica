@@ -6,6 +6,7 @@ from io import BytesIO
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from src.book import wordpress
+from src.editor import spring_script
 from src.course import (BASE, LINKS, ROOT, TITLE, WOLFRAM, ZIP_NAME, check_inputs,
                         data_uri, read, template)
 from src.notebook import notebook
@@ -29,7 +30,9 @@ def archive_block(course_zip):
     return template(
         "archive", ebook=escape(LINKS["ebook"]), repo=escape(LINKS["repository"]),
         download=ZIP_NAME, payload=data_uri("application/zip", course_zip),
-        css=read("web/archive.css"), script=read("web/archive.js"),
+        controls=read("templates/code-panel.html").rstrip(),
+        css=read("web/editor.css").replace("#vos-la", "#vos-spring-lab") + "\n" + read("web/archive.css"),
+        script=read("web/archive.js") + "\n" + spring_script(),
     )
 
 

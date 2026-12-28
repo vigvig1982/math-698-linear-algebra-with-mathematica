@@ -2,66 +2,6 @@
   <p class="cap">Code lab &nbsp; / &nbsp; Wolfram Language</p>
   <h2>Write and run your own code</h2>
   <p class="wl-intro">Type a program or edit an example. This browser interpreter supports a subset of the Wolfram Language for linear algebra. It works offline without an account or installation.</p>
-  <section class="wl-notebook" aria-label="Code editor">
-    <div class="wl-head">
-      <label for="wl-select">Program</label>
-      <select id="wl-select" aria-describedby="wl-drafts">
-        <optgroup label="Your workspace">
-          <option value="own">Blank program</option>
-          <option value="system" selected>Solve a linear system</option>
-          <option value="spectrum">Eigenvalues and a polynomial</option>
-          <option value="function">Define a function</option>
-          <option value="random">Row-reduce a random matrix</option>
-          <option value="curve">Plot a determinant</option>
-        </optgroup>
-        <optgroup label="Worked examples" id="wl-chapters"></optgroup>
-      </select>
-      <button type="button" id="wl-reset">Reset</button>
-    </div>
-    <p id="wl-prompt"></p>
-    <div class="wl-input">
-      <div class="wl-tools">
-        <label for="wl-source">Input</label>
-        <button type="button" id="wl-copy">Copy code</button>
-        <button type="button" id="wl-download">Save .wl ↓</button>
-      </div>
-      <textarea id="wl-source" maxlength="12000" rows="5" aria-describedby="wl-key wl-drafts" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Try Det[{{2, 1}, {1, 2}}]"></textarea>
-    </div>
-    <div class="wl-controls">
-      <button type="button" class="mainbtn" id="wl-run">Run code</button>
-      <button type="button" id="wl-stop" hidden>Stop</button>
-      <span id="wl-key">Shift + Enter</span>
-      <span class="wl-badge">Local · approximate arithmetic</span>
-    </div>
-    <section class="wl-answer" aria-labelledby="wl-out-title">
-      <div class="wl-tools">
-        <strong id="wl-out-title">Output</strong>
-        <button type="button" id="wl-copy-out" hidden>Copy result</button>
-        <span id="wl-status" role="status" aria-live="polite"></span>
-      </div>
-      <div id="wl-output" tabindex="0" aria-label="Results"></div>
-      <button type="button" hidden id="wl-locate">Go to error</button>
-    </section>
-  </section>
-  <div class="wl-foot"><span id="wl-drafts">Each run starts fresh. Drafts stay in this tab until reload. Save your code before leaving.</span>
-    <a id="wl-return" href="#contents">Back to chapters ↑</a>
-  </div>
-  <details id="wl-guide">
-    <summary>What can I run here?</summary>
-    <p>Use square brackets for functions, braces for lists, and a period for dot products. Separate statements with a semicolon. End with the expression you want to see. The examples in the menu are editable copies.</p>
-    <dl>
-      <dt>Programs</dt>
-      <dd>Assignments, individual part updates, comments (* like this *), f[x_] := x^2, Module, With, If, Clear, Print, Table, Sum, Product, Range, Map and single-curve Plot.</dd>
-      <dt>Lists and arithmetic</dt>
-      <dd>Vectors, matrices, complex numbers, Part via [[…]], Length, Dimensions, First, Last, Append, Prepend, Join, Reverse, Sort, Flatten, ConstantArray, RandomInteger, Total, Mean, Accumulate, Min, Max, Sqrt, Abs, Re, Im, Conjugate, Sin, Cos, Tan, Exp, Log, N and Chop.</dd>
-      <dt>Linear algebra</dt>
-      <dd>Dot, Cross, Outer[Times, …], Det, Tr, Transpose, ConjugateTranspose, IdentityMatrix, DiagonalMatrix, Diagonal, MatrixPower, MatrixRank, RowReduce, NullSpace, Inverse, PseudoInverse, LinearSolve, LeastSquares, Normalize, Norm, Orthogonalize, Eigenvalues, Eigenvectors, Eigensystem, SingularValueList, SingularValueDecomposition and MatrixForm.</dd>
-      <dt>Algebra and calculus</dt>
-      <dd>Real polynomials, Expand, CoefficientList, Coefficient, CharacteristicPolynomial, simple Factor and Simplify, linear or quadratic Solve in one variable, the chapter’s linear-factor cases of Reduce, substitution with /. and definite numerical Integrate or NIntegrate.</dd>
-      <dt>Limits</dt>
-      <dd>Arithmetic is approximate. Use Chop to inspect tiny residuals. Most matrix routines take real matrices up to 12 × 12. Symbolic determinants go up to 5 × 5. For eigensystems use real symmetric matrices or any real 2 × 2 matrix. Use short programs and up to 1,000 steps per iterator. Large or long-running calculations stop automatically.</dd>
-    </dl>
-    <p>For general symbolic work, packages, or commands beyond this list, copy the code into <a href="https://www.wolfram.com/mathematica/online/" target="_blank" rel="noopener noreferrer">Mathematica Online ↗</a> with licensed access. The link opens a separate site. Your code stays here until you copy or save it.</p>
-  </details>
+$controls
   <div class="turn"><a href="#calculator">← Matrix lab</a><a href="#resources">Notebook and sources →</a></div>
 </article>

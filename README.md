@@ -25,7 +25,7 @@ The [final investigation](https://vignonoussa.com/linear-algebra-with-mathematic
 
 ## Write a program
 
-Open the [Code lab](https://vignonoussa.com/linear-algebra-with-mathematica/#code-lab), choose **Blank program** and type the following. Select **Run code** or press **Shift + Enter**.
+Open the Code lab on the [Spring 2027 schedule](https://vignonoussa.com/#code-lab) or [inside the ebook](https://vignonoussa.com/linear-algebra-with-mathematica/#code-lab). Choose **Blank program** and type the following. Select **Run code** or press **Shift + Enter**.
 
 ```wolfram
 a = {{2, 1}, {1, 2}};
@@ -69,7 +69,7 @@ The build works offline using the Python standard library. It creates `build/` a
 | To change | Start here |
 | --- | --- |
 | Lesson text, hints, answers and teaching sources | [chapters.json](content/chapters.json) |
-| Editable code, menu, output and plots | [template](templates/code-lab.html), [editor.js](web/editor.js) and [editor.css](web/editor.css) |
+| Editable code, menu, output and plots | [panel](templates/code-panel.html), [shared builder](src/editor.py), [editor.js](web/editor.js) and [editor.css](web/editor.css) |
 | Parsing, arithmetic, linear algebra and evaluation | [parser](web/wl-parser.js), [values](web/wl-values.js), [linear algebra](web/wl-linear.js), [evaluator](web/wl-evaluate.js) and [worker](web/wl-worker.js) |
 | The 28 Wolfram listings and matching numerical models | [examples.wl](content/examples.wl) and [examples.js](web/examples.js) |
 | Matrix algorithms, live controls and result downloads | [algebra.js](web/algebra.js), [workbench.js](web/workbench.js) and [compute.css](web/compute.css) |

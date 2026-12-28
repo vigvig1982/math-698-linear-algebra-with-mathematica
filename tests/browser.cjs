@@ -292,6 +292,47 @@ async function archive(page) {
     if (width === 1280 || width === 390)
       await card.screenshot({ path: file("archive-" + width + ".png") });
   }
+  const lab = page.locator("#vos-spring-lab");
+  const editor = lab.locator("#wl-source");
+  const result = lab.locator("#wl-output");
+  assert.equal(await lab.locator("#wl-chapters option").count(),28);
+  assert.equal(await card.locator('a[href="#code-lab"]').count(),1);
+  await card.locator("summary").click();
+  const jump = page.locator(".vos-archive-jump");
+  for (const width of [1280, 960, 768, 610, 490, 390, 360, 320]) {
+    await page.setViewportSize({width,height:950});
+    if (home==="home-preview.html") {
+      await jump.locator('[href="#code-lab"]').click();
+      assert.equal(await page.locator("#vos-261-syllabus,#vos-401-syllabus").count(),2);
+      if (width===1280 || width===390) await jump.screenshot({path:file("jump-"+width+".png")});
+    } else await card.locator('a[href="#code-lab"]').click();
+    assert.ok(page.url().endsWith("#code-lab"));
+    await lab.locator("#wl-select").selectOption("own");
+    await editor.fill("a = {{4, 1}, {1, 4}};\n{Det[a], Eigenvalues[a], LinearSolve[a, {9, 6}]}");
+    await lab.locator("#wl-run").click();
+    await page.waitForFunction(()=>document.querySelector("#wl-status").textContent==="Completed");
+    assert.equal(await result.textContent(),"{15, {5, 3}, {2, 1}}");
+    const overflow = await lab.evaluate(el=>[el,...el.querySelectorAll("section, .wl-head, .wl-tools, .wl-controls")]
+      .filter(x=>x.scrollWidth>x.clientWidth+1).map(x=>x.className || x.id));
+    assert.deepEqual(overflow,[],"Editor overflow at "+width+" pixels: "+overflow);
+    if (width===1280 || width===390) await lab.screenshot({path:file("spring-lab-"+width+".png")});
+  }
+  await lab.locator("#wl-select").selectOption("13A");
+  await editor.press("Shift+Enter");
+  await page.waitForFunction(()=>document.querySelector("#wl-status").textContent==="Completed");
+  assert.match(await result.textContent(),/True/);
+  assert.equal(await lab.locator("#wl-return").getAttribute("href"),links.ebook+"#input-13A");
+  await lab.locator("#wl-select").selectOption("own");
+  assert.match(await editor.inputValue(),/Det\[a\]/);
+  if (home==="home-preview.html") {
+    await lab.locator(".vos-schedule-back").click();
+    assert.ok(page.url().endsWith("#spring-2027-schedule"));
+    await page.locator('button[data-vos-view="dated"]').click();
+    assert.equal(await page.locator('button[data-vos-view="dated"]').getAttribute("aria-pressed"),"true");
+    await page.locator('button[data-vos-view="typical"]').click();
+    assert.equal(await page.locator('button[data-vos-view="typical"]').getAttribute("aria-pressed"),"true");
+  }
+  console.log("Spring Code lab ran student code and example 13A offline at eight widths.");
   const name = "Linear_Algebra_Course.zip";
   assert.deepEqual(await download(page, "#vos-la-zip", name), fs.readFileSync(file(name)));
   console.log("Verified the archive panel and the ZIP download on", home);

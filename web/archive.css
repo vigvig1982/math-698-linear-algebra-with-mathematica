@@ -1,16 +1,51 @@
 /* Fits the book-themed Spring 2027 page and also works as a standalone section. */
 .vos-page .vos-archive-jump {
   display: flex;
-  justify-content: flex-end;
-  margin: 3px 0 12px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 20px;
+  flex-wrap: wrap;
+  padding: 7px clamp(12px,1.8cqw,20px);
+  border: 1px solid #a99373;
+  border-inline-start: 4px solid #8a5536;
+  border-radius: 9px;
+  margin: 0 0 clamp(14px,1.7cqw,22px);
+  color: #382b23;
+  background: linear-gradient(108deg,#f5e8d1 0%,#fffaf0 76%);
+  line-height: 1.35;
+}
+.vos-page .vos-archive-jump .vos-archive-title {
+  display: flex;
+  align-items: baseline;
+  gap: 3px 12px;
+  flex-wrap: wrap;
+  color: #402c22;
+  font-weight: 650;
+  text-decoration: none;
+}
+.vos-page .vos-archive-title span {
+  font-size: .93rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #743622;
+  font-weight: 740;
+}
+.vos-page .vos-archive-jump a:hover { text-decoration: underline; }
+.vos-page .vos-archive-jump .vos-lab-jump,
+#past-courses .vos-past-actions a.vos-lab-jump {
+  background: #14574e;
+  color: #fffdf6;
+  text-decoration: none;
+  border: 1px solid #14574e;
+}
+.vos-page .vos-archive-jump .vos-lab-jump {
+  border-radius: 6px;
+  padding: 8px 16px;
   font-size: 1rem;
-  font-weight: 630;
+  font-weight: 650;
 }
-.vos-page .vos-archive-jump a {
-  padding: 5px 6px;
-  color: #632d26;
-  text-underline-offset: 4px;
-}
+.vos-page .vos-archive-jump a.vos-lab-jump:hover,
+#past-courses .vos-past-actions a.vos-lab-jump:hover { background: #0d4038; text-decoration: underline; }
 #past-courses {
   margin-top: 26px;
   scroll-margin-top: 24px;
@@ -99,9 +134,113 @@
 #past-courses .vos-archive-notes p { max-width: 80ch; }
 #past-courses :is(a, summary):hover { text-decoration: underline; }
 #past-courses :is(a, summary):focus-visible { outline: 3px solid #116b64; outline-offset: 3px; }
+#vos-spring-lab {
+  --ink: #222e2b;
+  --wine: #762823;
+  --forest: #14574e;
+  --paper: #fffdf7;
+  --muted: #685c50;
+  --ui: var(--vos-body, "Segoe UI", Arial, sans-serif);
+  --mono: Consolas, "Liberation Mono", monospace;
+  margin: 24px auto 4px;
+  padding: 0 clamp(12px,2.8vw,34px) 22px;
+  border: 1px solid #c5af8c;
+  border-top: 4px solid #14574e;
+  border-radius: 8px;
+  background: #fffaf0;
+  color: var(--ink);
+  font: 430 17px/1.45 var(--ui);
+  color-scheme: light;
+}
+#vos-spring-lab, #vos-spring-lab * {box-sizing: border-box}
+#vos-spring-lab [hidden] {display: none!important}
+#vos-spring-lab #code-lab {
+  max-width: 100%;
+  margin-inline: auto;
+  scroll-margin-top: calc(20px + var(--wp-admin--admin-bar--height,0px));
+  padding-top: clamp(18px,2.5vw,28px);
+}
+#vos-spring-lab #code-lab:focus {outline: none}
+#vos-spring-lab .vos-code-kicker {
+  color: var(--forest);
+  margin: 0 0 9px;
+  font: 700 .88rem/1.4 var(--ui);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+#vos-spring-lab #vos-code-heading {
+  text-wrap: balance;
+  font: 500 clamp(1.9rem,3.4vw,2.75rem)/1.05 var(--vos-display, Georgia, serif);
+  text-transform: none;
+  letter-spacing: -.025em;
+  color: #4d2822;
+  margin: 0;
+}
+#vos-spring-lab #code-lab :is(button, select, textarea) {
+  max-width: 100%;
+  letter-spacing: normal;
+  text-transform: none;
+  box-shadow: none;
+}
+#vos-spring-lab button {
+  border: 0;
+  margin: 0;
+  padding: 3px 0;
+  min-height: 0;
+  border-radius: 0;
+  font: inherit;
+  font-weight: 650;
+  color: var(--wine);
+  background: none;
+  cursor: pointer;
+}
+#vos-spring-lab .wl-input button {color: #fff1cf}
+#vos-spring-lab #wl-run {border-radius: 5px}
+#vos-spring-lab button:not(:disabled):hover {text-decoration: underline; background: transparent}
+#vos-spring-lab #wl-run:hover {background: #531e1d}
+#vos-spring-lab #wl-output pre {
+  background: none;
+  margin: 0;
+  border: 0;
+  text-align: left;
+  text-shadow: none;
+}
+#vos-spring-lab .la-array {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: auto;
+  border: 0;
+  border-inline: 2px solid var(--forest);
+  padding: 2px 6px;
+  color: var(--ink);
+}
+#vos-spring-lab .la-array :is(td,tr,tbody) {
+  padding: 1px 6px;
+  background: transparent;
+  border: 0;
+  white-space: nowrap;
+  text-align: right;
+  font: inherit;
+}
+#vos-spring-lab #wl-guide {border-top: 1px solid #cab697; padding: 14px 0 0}
+#vos-spring-lab #wl-guide summary {display: list-item; color: var(--forest); cursor: pointer}
+#vos-spring-lab #wl-guide dd {margin: 0 0 .6em}
+#vos-spring-lab .vos-schedule-back {display: inline-block; font-size: 1rem}
+#vos-spring-lab .wl-foot {gap: 6px 16px}
 @media (max-width: 760px) {
   #past-courses .vos-archive-book { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .vos-page .vos-archive-jump { justify-content: center; line-height: 1.25; }
+  .vos-page .vos-archive-jump { align-items: flex-start; flex-direction: column; padding-block: 10px; }
+  .vos-page .vos-archive-title span {width: 100%}
+  #vos-spring-lab {margin-inline: -4px; padding-inline: 9px}
+  #vos-spring-lab #code-lab .wl-intro {font-size: 17px}
+  #vos-spring-lab .wl-head, #vos-spring-lab .wl-controls {padding-inline: 10px}
+  #vos-spring-lab .wl-tools {gap: 6px 9px; font-size: 14px}
+}
+@media (max-width: 400px) {
+  #vos-spring-lab .wl-head {flex-wrap: wrap}
+  #vos-spring-lab #wl-select {font-size: 16px; min-width: 0}
+  #vos-spring-lab .wl-tools :is(label,strong) {font-size: 12px}
+  #vos-spring-lab #wl-source {font-size: 16px}
 }
 @media print {
   .vos-page #past-courses, .vos-page .vos-archive-jump { display: none !important; }

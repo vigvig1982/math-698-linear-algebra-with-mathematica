@@ -62,13 +62,19 @@ These routines use floating-point arithmetic. Small residuals can display as zer
 
 The [code lab](templates/code-lab.html) implements a teaching subset of the Wolfram Language. A student can start from a blank program or open an editable copy of any chapter listing. The [interface](web/editor.js) tracks separate drafts in memory and offers a plain-text `.wl` download. Selecting a program never evaluates it. The student chooses **Run code** or presses **Shift + Enter**.
 
-1. [src/book.py](src/book.py) joins the fixed numerical library, interpreter and [worker entry point](web/wl-worker.js) into one UTF-8 resource. Base64 encoding keeps its bytes intact inside the single-file reader and protects the operators from WordPress text formatting. [tests/verify.py](tests/verify.py) checks this payload against the reviewed source.
+1. [src/editor.py](src/editor.py) joins the fixed numerical library, interpreter and [worker entry point](web/wl-worker.js) into one UTF-8 resource. Base64 encoding keeps its bytes intact inside the single-file reader and protects the operators from WordPress text formatting. [tests/verify.py](tests/verify.py) checks this payload against the reviewed source.
 2. The editor decodes that resource into a local worker. Each run sends the student’s text as a message to a fresh worker. The student text never becomes JavaScript source. The worker has no file, networking, shell or browser commands in its supported language. Results are rendered with text nodes, tables and SVG. No code is submitted to a cloud service.
 3. [wl-parser.js](web/wl-parser.js) tokenizes the source and builds a syntax tree with character offsets. It handles lists, indexing, assignments, comments, arithmetic, dot products, comparisons, simple definitions, replacement rules and function calls. [wl-evaluate.js](web/wl-evaluate.js) walks this tree using local scopes and explicit command tables. Source offsets allow the editor to locate an error.
 4. [wl-values.js](web/wl-values.js) implements scalar, complex and list arithmetic. It also handles real polynomials, substitution, linear and quadratic equations and the linear-factor conditions used in Chapter 12. [wl-linear.js](web/wl-linear.js) shares the matrix library used in the guided activities. It adds complex systems through real block matrices, symmetric eigensystems through Jacobi rotations and reconstruction of full SVD factors. Elementary definite integrals use two finite Simpson grids. Plots sample 321 points and break the curve at detected gaps.
 5. The evaluator limits source length to 12,000 characters, token count to 5,000, iterator length to 1,000 and most matrix decompositions to 12 rows and columns. Work, recursion, nesting and output limits apply. **Stop** terminates the worker. The page also terminates the worker after 3.5 seconds. The book needs a browser that permits local blob workers.
 
 Numerical outputs can differ from Mathematica in rounding, chosen bases, expression form and ordering. This implementation covers course examples and a documented range of student programs. It offers neither general symbolic equivalence nor arbitrary Mathematica packages. Readers with licensed access can copy their work into [Mathematica Online](https://www.wolfram.com/mathematica/online/). Opening that link leaves the editor and does not transfer code.
+
+### Use the lab on the Spring 2027 schedule
+
+The [Spring page](https://vignonoussa.com/#code-lab) has an **Open Code lab** shortcut below the two Spring syllabus links. The lab sits in Past courses under the Fall 2026 MATH 698 archive. It shares [the controls](templates/code-panel.html), [editor](web/editor.js) and worker with the book. The [Spring menu](web/spring-programs.js) loads the 28 original code listings from the build. Selecting a chapter example also gives the reader a link to its explanation in the book. The [ebook menu](web/reader-programs.js) instead reads the current listing from each chapter so that guided changes carry into the editor.
+
+The builder embeds the menu data and interpreter in the schedule block. No iframe or remote computation service is needed. Each page keeps drafts in its own tab. Save a .wl file to carry code between pages. The browser tests check the menu, direct links, keyboard shortcut, calculations, draft switching and course ZIP. With the complete schedule preview, they also check the two schedule views.
 
 **Example of a change.** For the eigenline activity, edit the sixth chapter’s prompt, locate case 6 in `web/plots.js` and compare the displayed values with modules `06A` and `06B`. The determinant condition is $1+2m-2m^2=0$. The buttons use $(1\pm\sqrt{3})/2$ directly because a slider with step 0.01 cannot represent either root exactly.
 
@@ -96,7 +102,7 @@ python build.py
 | `Linear_Algebra_Course.zip` | The three learner files above |
 | `SHA256SUMS` | Integrity manifest for the four deliverables |
 | `wordpress.html` | Complete WordPress Custom HTML block for the book |
-| `spring-archive.html` | Self-contained archive card for the Spring 2027 page |
+| `spring-archive.html` | Self-contained archive card and live code lab for the Spring 2027 page |
 
 ## 5. Verify before publishing
 
@@ -134,7 +140,7 @@ python -c "import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('release/Li
 **For a maintainer**, start at the commit you want to restore and run `python build.py`. To restore the exact archived release, use the files checked into `release/`. For a deliberate revision, review the changes in `build/`, copy only the four deliverables and `SHA256SUMS` into `release/` in a working branch, then repeat the tests. The comparison with the prior release is expected to flag intentional edits until the candidate files are in place. Keep the previous commit available for rollback.
 
 1. Save a copy of the current WordPress blocks and check for concurrent edits. The public [ebook](https://vignonoussa.com/linear-algebra-with-mathematica/) uses a blank page template that permits scripts. Use the generated `wordpress.html` in the page’s code editor and preview it. For a site that strips inline scripts, the standalone HTML remains usable as a static page.
-2. For an independent WordPress section, use `spring-archive.html` once and place [the jump link](templates/spring-link.html) above the schedule. On the existing single-block Spring schedule, use the integration command below with an exported copy of that block. Its markers restrict future replacement to the MATH 698 archive. Review any differences before saving.
+2. For an independent WordPress section, use `spring-archive.html` once and place [the jump link](templates/spring-link.html) above the schedule. On the existing single-block Spring schedule, use the integration command below with an exported copy of that block. It replaces the marked MATH 698 archive and recognizes the original archive shortcut above the schedule. Review any differences before saving.
 3. Confirm the current semester’s sections, calendar links and schedule are intact. Test the reader, source links, downloads and the **How this course was archived** disclosure on desktop and mobile. Check the public page after publishing because WordPress can transform inline scripts.
 
 ```sh

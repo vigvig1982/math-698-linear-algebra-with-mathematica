@@ -23,7 +23,22 @@ def integrate(page):
         raise ValueError("Pass only the Spring schedule's single Custom HTML block.")
     block = (ROOT / "build/spring-archive.html").read_text(encoding="utf-8").strip()
     block = block.removeprefix("<!-- wp:html -->").removesuffix("<!-- /wp:html -->").strip()
+    if 'id="spring-2027-schedule"' in page:
+        block = replace_one(block, 'href="https://vignonoussa.com/#spring-2027-schedule"',
+                            'href="#spring-2027-schedule"')
     replacement = START + "\n" + block + "\n" + END
+    jump = (ROOT / "templates/spring-link.html").read_text(encoding="utf-8").strip()
+    if 'id="past-courses"' in page and jump not in page:
+        label = '<a href="#past-courses">Past courses · Linear Algebra with Mathematica ↓</a>'
+        legacy = '<div class="vos-archive-jump">' + label + '</div>'
+        multiline = '<div class="vos-archive-jump">\n  ' + label + '\n</div>'
+        if legacy in page or multiline in page:
+            page = replace_one(page, legacy if legacy in page else multiline, jump)
+        elif 'class="vos-archive-jump"' in page:
+            raise ValueError("The archive navigation has been customized. Preserve it before adding the lab.")
+        else:
+            anchor = '<section aria-labelledby="vos-week-title" class="vos-planner">'
+            page = replace_one(page, anchor, jump + "\n" + anchor)
     if START in page:
         if page.count(START) != 1 or page.count(END) != 1 or page.index(END) < page.index(START):
             raise ValueError("Unpaired archive markers")
@@ -54,7 +69,6 @@ def integrate(page):
         page = replace_one(page, page[start:end], "")
         return replace_one(page, old, replacement)
 
-    jump = (ROOT / "templates/spring-link.html").read_text(encoding="utf-8")
     planner = '<section aria-labelledby="vos-week-title" class="vos-planner">'
     footer = '  </section>\n</div>\n<div class="vos-preview"'
     page = replace_one(page, planner, jump + "\n" + planner)
