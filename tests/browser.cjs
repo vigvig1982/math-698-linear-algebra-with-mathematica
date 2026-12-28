@@ -27,6 +27,7 @@ async function navigation(page) {
   await page.evaluate(() => document.fonts.ready);
   await $("#vos-la[data-ready]").waitFor();
   assert.equal(await $("article:visible").count(), 1);
+  assert.match(await $(".collaboration").innerText(), /In collaboration with Emma Williams/);
   const opening = await $(".opening").boundingBox();
   await page.screenshot({
     path: file("cover.jpg"), type: "jpeg", quality: 90,
@@ -49,6 +50,8 @@ async function navigation(page) {
   await $("article:visible .turn a:last-child").click();
   assert.ok(await $("#project").isVisible());
   await $("article:visible .turn a:last-child").click();
+  assert.ok(await $("#calculator").isVisible());
+  await $("article:visible .turn a:last-child").click();
   assert.ok(await $("#resources").isVisible());
   for (const ext of ["nb", "wl"]) {
     const name = base + "." + ext;
@@ -61,6 +64,114 @@ async function navigation(page) {
   await $(".wordmark").click();
   await $("#book .mainbtn").click();
   console.log("Search, chapter links, downloads and lecture controls passed.");
+}
+
+async function computations(page) {
+  const results = await page.evaluate(() => {
+    let count = 0;
+    const failures = [];
+    for (const block of document.querySelectorAll(".snippet")) {
+      const code = block.querySelector("code"), original = code.textContent;
+      const out = block.querySelector(".la-results");
+      const start = out.textContent;
+      const check = name => {
+        if (!out.querySelector("dl") || /NaN|undefined|Infinity/.test(out.textContent))
+          failures.push([block.dataset.example, name, out.textContent]);
+      };
+      check("initial");
+      for (const input of block.querySelectorAll("input")) {
+        const edit = value => {
+          input.value = value;
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+        };
+        for (let value = +input.min; value <= +input.max; value += +input.step) {
+          edit(String(value));
+          check("edit " + input.id + " = " + value);
+          if (+input.defaultValue !== value && original === code.textContent)
+            failures.push([input.id, "unchanged code", value]);
+          count++;
+        }
+        edit("");
+        if (!out.querySelector(".la-warning") || code.textContent !== original)
+          failures.push([input.id, "invalid input"]);
+        block.querySelector(".la-again").click();
+        if (out.textContent !== start || original !== code.textContent)
+          failures.push([input.id, "reset"]);
+      }
+    }
+    return { count, failures, cells: document.querySelectorAll(".la-console").length };
+  });
+  assert.equal(results.cells, 28);
+  assert.deepEqual(results.failures, []);
+  const $ = s => page.locator(s);
+  await $("#la-num-01B-0").fill("0");
+  await $("#la-num-01B-1").fill("0");
+  assert.match(await $('[data-example="01B"] .la-results').innerText(), /Undefined/);
+  await $('[data-example="01B"] .la-again').click();
+  await page.goto(url(base + ".html") + "#chapter-13");
+  const cell = '[data-example="13A"]';
+  const preview = { style: "#vos-la .mast { visibility: hidden!important }" };
+  await $(cell).screenshot({ ...preview, path: file("cell-13.png") });
+  await $("#la-num-13A-0").fill("6");
+  await $(cell + " .la-go").click();
+  assert.match(await $(cell + " .la-cell-status").textContent(), /Calculated/);
+  assert.match(await $(cell + " code").textContent(), /\{6, 0\}/);
+  assert.equal(await $(cell + " .la-array td").first().innerText(), "6");
+  const saved = await download(page, cell + " .la-savebar button", "Linear_Algebra_13A.txt");
+  assert.match(saved.toString(), /First stretch = 6/);
+  assert.match(saved.toString(), /Positive factor H\n6\t0/);
+  assert.match(saved.toString(), /\{6, 0\}/);
+  await $(cell + " .la-again").click();
+  await $("#chapter-13 .la-tipline a").click();
+  const answer = () => $("#la-matrix-results").innerText();
+  assert.match(await answer(), /\(1, 1\)/);
+  await $('[data-sample="rotation"]').click();
+  assert.match(await answer(), /\(i, −i\)/);
+  await $('[data-sample="singular"]').click();
+  assert.match(await answer(), /One solution/);
+  await $("#la-rhs").fill("3 5");
+  await $("#la-rhs").press("Control+Enter");
+  assert.match(await answer(), /inconsistent/);
+  await $('[data-sample="rect"]').click();
+  assert.match(await answer(), /\(1, 2\)/);
+  await $("#la-rhs").fill("");
+  const matrix = async value => {
+    await $("#la-matrix").fill(value);
+    await $("#la-solve").click();
+    return answer();
+  };
+  assert.match(await matrix("1/3 0\n0 1"), /1\/3/);
+  assert.match(await matrix("0.000001 0\n0 0.000001"), /1\.000000e-12/);
+  for (const invalid of ["", "1/0", "1 2\n3", "1 2 3 4 5 6", "1001", "<script>", "2+3"])
+    await matrix(invalid).then(async () => assert.equal(await $("#la-matrix-results.la-error").count(), 1));
+  await $("#la-matrix-reset").click();
+  assert.match(await answer(), /\(1, 1\)/);
+  await page.setViewportSize({ width: 390, height: 900 });
+  const own = await download(page, "#calculator .la-savebar button", "Linear_Algebra_Matrix.txt");
+  assert.match(own.toString(), /Unique solution\n\(1, 1\)/);
+  assert.ok((await $("#la-matrix").boundingBox()).width > 280);
+  await $("#calculator .matrix-lab").screenshot({ ...preview, path: file("matrix-390.png") });
+  await page.setViewportSize({ width: 1310, height: 820 });
+  await $("#calculator a[href='#project']").click();
+  const pathAtOne = await $(".la-image").getAttribute("d");
+  for (let i = -20; i <= 20; i++) {
+    const t = i/4;
+    await $("#la-shear-control").fill(String(t));
+    const output = await $("#la-shear-output dd").allTextContents();
+    assert.equal(output[1], t ? "1" : "0");
+    assert.equal(output[2], t ? "1" : "2");
+    assert.match(output[6], /^4π/);
+    assert.equal(await $(".la-tip").getAttribute("cx"), String(300+44*t));
+    assert.equal(pathAtOne === await $(".la-image").getAttribute("d"), t === 1);
+  }
+  await $("#la-shear .la-again").click();
+  assert.equal(pathAtOne, await $(".la-image").getAttribute("d"));
+  const sheared = await download(page, "#la-shear .la-savebar button", "Linear_Algebra_Shear.txt");
+  assert.match(sheared.toString(), /t = 1\n/);
+  await $("#la-shear").screenshot({ ...preview, path: file("shear.png") });
+  await $(".wordmark").click();
+  await $("#book .mainbtn").click();
+  console.log("Checked all 28 models,", results.count, "input values, the matrix lab and 41 shear positions.");
 }
 
 async function chapters(page) {
@@ -155,6 +266,7 @@ async function layouts(page) {
   await page.emulateMedia({ media: "print" });
   await page.pdf({ path: file("print-check.pdf"), preferCSSPageSize: true, printBackground: true });
   assert.equal(await page.locator(".chapter:visible").count(), 14);
+  assert.equal(await page.locator(".la-console:visible,.matrix-lab:visible,#calculator:visible").count(), 0);
   assert.equal(await page.locator(".practice details:visible").count(), 0);
   await page.emulateMedia({ media: "screen" });
   console.log("Checked ten widths, deep linking and the print view.");
@@ -166,6 +278,7 @@ async function archive(page) {
   await page.goto(url(home) + "#past-courses");
   const card = page.locator("#vos-math-698");
   await card.waitFor();
+  assert.match(await card.locator(".vos-collaboration").innerText(), /Emma Williams/);
   await page.evaluate(() => document.fonts.ready);
   assert.equal(await card.locator('a[href="' + links.repository + '"]').count(), 1);
   assert.equal(await card.locator('a[href="' + links.ebook + '"]').count(), 1);
@@ -197,6 +310,7 @@ async function run() {
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
     await navigation(page);
+    await computations(page);
     await chapters(page);
     await diagrams(page);
     await layouts(page);

@@ -39,7 +39,7 @@ def experiment(index):
 
 def example(key, expectation):
     return (
-        f'<div class="snippet"><div class="codetop"><span>In [{key}] &nbsp; · &nbsp; Wolfram Language</span>'
+        f'<div class="snippet" data-example="{key}"><div class="codetop"><span>In [{key}] &nbsp; · &nbsp; Wolfram Language</span>'
         f'<button class="copy" type="button" aria-label="Copy input {key}">Copy code</button></div>\n'
         f'<pre tabindex="0"><code>{escape(EXAMPLES[key])}</code></pre></div>\n'
         f'<p class="expect"><b>What to expect</b> {escape(expectation)}</p>'
@@ -117,7 +117,8 @@ def body(nb, wl):
         contents.append(f'<section><div class="cap">Part {part}</div><h3>{title}</h3>' + "".join(rows) + "</section>")
     pages = [
         template("cover", opening=experiment(0), chapter_list="\n".join(contents)),
-        *lessons, recordings(), read("templates/project.html"), resources(nb, wl),
+        *lessons, recordings(), template("project", shear=read("templates/shear.html")),
+        read("templates/calculator.html"), resources(nb, wl),
     ]
     return template("reader", mark=read("assets/mark.svg").strip(),
                     chapter_menu="\n".join(menu), pages="\n".join(pages))
@@ -132,11 +133,12 @@ def wordpress(nb, wl):
         fonts.append(f'@font-face{{font-family:"{family}";font-style:normal;font-weight:{weight};'
                      f'font-display:swap;src:url("{url}") format("woff2")}}')
     return "\n".join([
-        "<!-- wp:html -->", "<style>", *fonts, read("web/book.css"), "</style>",
+        "<!-- wp:html -->", "<style>", *fonts, read("web/book.css"), read("web/compute.css"), "</style>",
         body(nb, wl), "<script>", "(function () {", '"use strict";',
         'const root = document.getElementById("vos-la");',
         "if (!root || root.dataset.ready) return;",
-        read("web/plots.js"), read("web/reader.js"), "})();", "</script>",
+        read("web/plots.js"), read("web/algebra.js"), read("web/examples.js"),
+        read("web/workbench.js"), read("web/reader.js"), "})();", "</script>",
         "<!-- Font credits and licenses", read("assets/FONT-LICENSES.txt"), "-->",
         "<!-- /wp:html -->", "",
     ])

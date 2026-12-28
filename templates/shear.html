@@ -1,0 +1,29 @@
+<section id="la-shear" class="matrix-lab">
+  <p class="cap">Final experiment</p>
+  <h3>Follow the image of the unit circle</h3>
+  <p>The dashed circle is the input. The green curve is its image. Both axes use the same scale. Try <i>t</i> = 0, 1 and −1.</p>
+  <svg viewBox="0 0 600 312" role="img" aria-label="Unit circle and its image under B(t)" aria-describedby="la-shear-output">
+    <defs>
+      <pattern id="la-lattice" width="22" height="22" x="300" y="156" patternUnits="userSpaceOnUse">
+        <path d="M22 0H0V22" stroke="#ded8be" fill="none"/>
+      </pattern>
+    </defs>
+    <rect width="600" height="312" fill="url(#la-lattice)"/>
+    <path d="M16 156H584M300 10V302" fill="none" stroke="#80796c" stroke-width="1.5"/>
+    <g fill="#454035" font-family="Georgia,serif" font-size="17" text-anchor="middle">
+      <text x="585" y="146">x</text><text x="316" y="22">y</text>
+      <text x="80" y="177">−5</text><text x="520" y="177">5</text>
+      <text x="284" y="73">2</text><text x="282" y="249">−2</text>
+    </g>
+    <circle cx="300" cy="156" r="44" fill="none" stroke="#8c553a" stroke-width="2.6" stroke-dasharray="6 5"/>
+    <path class="la-image" fill="#19726222" stroke="#105e50" stroke-width="3"/>
+    <line class="la-radius" x1="300" y1="156" stroke="#88352a" stroke-width="3"/>
+    <circle class="la-tip" r="5" fill="#88352a"/>
+  </svg>
+  <div class="la-actions">
+    <label for="la-shear-control"><i>t</i> = <output for="la-shear-control" id="la-shear-t">1</output></label>
+    <input type="range" id="la-shear-control" min="-5" max="5" step="0.25" value="1">
+    <button type="button" class="la-again">Reset</button>
+  </div>
+  <div class="la-results" id="la-shear-output" role="status" aria-live="polite"></div>
+</section>

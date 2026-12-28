@@ -1,4 +1,4 @@
-(* Linear Algebra with Mathematica | Vignon S. Oussa *)
+(* Linear Algebra with Mathematica | Vignon S. Oussa in collaboration with Emma Williams *)
 (* Independent worked examples. Evaluate the Module expressions separately, or evaluate this file to print every result. *)
 
 (* 01 | Scalars and a first notebook *)

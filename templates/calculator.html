@@ -1,0 +1,33 @@
+<article class="reader" id="calculator" tabindex="-1">
+  <p class="cap">Matrix lab &nbsp; / &nbsp; Runs on this device</p>
+  <h2>Try your own matrix</h2>
+  <p class="question">What does the matrix preserve? What does it send to zero?</p>
+  <p>Enter a real matrix with up to five rows and five columns. Separate numbers with spaces or commas, and rows with new lines. Fractions such as 1/3 work too. Add a vector <i>b</i> to solve <i>Ax = b</i>.</p>
+  <div class="matrix-lab">
+    <div class="la-presets" aria-label="Sample matrices">
+      <button type="button" data-sample="basis">Reflection</button>
+      <button type="button" data-sample="singular">Dependent columns</button>
+      <button type="button" data-sample="rotation">Quarter-turn</button>
+      <button type="button" data-sample="rect">Rectangular map</button>
+    </div>
+    <div class="la-entry">
+      <label>Matrix A<textarea id="la-matrix" rows="4" maxlength="550" spellcheck="false" autocomplete="off">1  2
+1  3</textarea></label>
+      <label>Vector b <span>(optional)</span><textarea id="la-rhs" rows="4" maxlength="140" spellcheck="false" autocomplete="off">3
+4</textarea></label>
+    </div>
+    <div class="la-actions">
+      <button type="button" class="la-go" id="la-solve">Calculate</button>
+      <button type="button" id="la-matrix-reset" class="la-again">Reset</button>
+      <span>Ctrl or ⌘ + Enter</span>
+    </div>
+    <div class="la-results" id="la-matrix-results" role="status" aria-live="polite"></div>
+  </div>
+  <details>
+    <summary>How to read the results</summary>
+    <p>The pivot count gives the rank. The kernel basis has one vector for each free variable. When solutions exist, add any linear combination of those vectors to the displayed solution. An empty basis means only the zero vector lies in the kernel.</p>
+    <p>The lab uses real entries of magnitude at most 1,000. It shows complex eigenvalues for 2 × 2 matrices. Singular values are sorted from largest to smallest. The pivot threshold is 10⁻¹¹ times the larger of 1 and the largest absolute entry. Nearly dependent columns can change the numerical rank.</p>
+    <p>Results use floating-point arithmetic. Simple fractions are recognized within numerical tolerance. Choose Save calculation to download your inputs and results as text. Small roundoff in residuals is shown as zero. Check any claim of exact equality by hand or with the Wolfram examples.</p>
+  </details>
+  <div class="turn"><a href="#project">← Final investigation</a><a href="#resources">Notebook and sources →</a></div>
+</article>

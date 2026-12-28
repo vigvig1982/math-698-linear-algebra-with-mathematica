@@ -945,10 +945,10 @@ body:has(#vos-la) .wp-block-post-content>:is(.sharedaddy,.jp-relatedposts,.post-
   margin: 0.65in;
 }
 @media print {
-  body: has(#vos-la) :is(.wp-block-post-content,.wp-site-blocks)>:not(:has(#vos-la)):not(#vos-la) {
+  body:has(#vos-la) :is(.wp-block-post-content,.wp-site-blocks)>:not(:has(#vos-la)):not(#vos-la) {
     display: none!important;
   }
-  body: has(#vos-la),#vos-la {
+  body:has(#vos-la),#vos-la {
     background: white!important;
     color: #171917;
     font-size: 11pt;
@@ -1141,7 +1141,13 @@ body:has(#vos-la) .wp-block-post-content>:is(.sharedaddy,.jp-relatedposts,.post-
   #vos-la #resources .gloss {
     gap: 5pt 12pt;
   }
+  #vos-la #resources p:not(.cap,.credit) {
+    margin: 4pt 0;
+  }
+  #vos-la #resources h3 {
+    margin: 6pt 0 3pt!important;
+  }
   #vos-la #resources .credit {
-    margin-top: 10pt;
+    margin-top: 6pt;
   }
 }

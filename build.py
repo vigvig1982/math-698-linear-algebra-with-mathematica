@@ -41,7 +41,7 @@ def main():
     standalone = (
         '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
-        '<meta name="author" content="Vignon S. Oussa">\n'
+        '<meta name="author" content="Vignon S. Oussa in collaboration with Emma Williams">\n'
         f'<title>{TITLE} · Vignon S. Oussa</title></head><body>\n{wp}</body></html>\n'
     )
     files = {BASE + ".html": standalone.encode(), BASE + ".nb": nb, BASE + ".wl": wl}

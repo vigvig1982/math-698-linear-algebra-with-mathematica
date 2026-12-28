@@ -1,7 +1,7 @@
 (* Content-type: application/vnd.wolfram.mathematica *)
 Notebook[{
 Cell["Linear Algebra with Mathematica", "Title"],
-Cell["Vignon S. Oussa   |   Companion notebooks", "Subtitle"],
+Cell["Vignon S. Oussa in collaboration with Emma Williams", "Subtitle"],
 Cell["Start in a fresh kernel. Evaluate each Input cell with Shift+Enter. Each example has local variables. Change one value, run the cell again, and record a reason for the result.", "Text"],
 Cell["01   Scalars and a first notebook", "Section"],
 Cell["What does multiplying by i do to an arrow? Read a complex number as a point. Use exact arithmetic to separate a mathematical identity from a numerical check.", "Text"],

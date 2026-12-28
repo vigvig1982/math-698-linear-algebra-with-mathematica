@@ -48,7 +48,7 @@ def text(value, style="Text"):
 def notebook():
     cells = [
         text(TITLE, "Title"),
-        text("Vignon S. Oussa   |   Companion notebooks", "Subtitle"),
+        text("Vignon S. Oussa in collaboration with Emma Williams", "Subtitle"),
         text("Start in a fresh kernel. Evaluate each Input cell with Shift+Enter. "
              "Each example has local variables. Change one value, run the cell again, "
              "and record a reason for the result."),

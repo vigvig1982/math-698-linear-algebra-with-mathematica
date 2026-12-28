@@ -1,6 +1,8 @@
 # Linear Algebra with Mathematica
 
-**Vignon S. Oussa · Bridgewater State University · MATH 698 · Fall 2026**
+**Developed by Vignon S. Oussa in collaboration with his student Emma Williams**
+
+Bridgewater State University · MATH 698 · Fall 2026
 
 [Open the interactive book](https://vignonoussa.com/linear-algebra-with-mathematica/) · [Download the course ZIP](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/release/Linear_Algebra_Course.zip) · [How the archive was made](PROCESS.md) · [Spring 2027 archive](https://vignonoussa.com/#past-courses)
 
@@ -10,7 +12,7 @@
 
 When do the vectors $(2,1)$ and $(1,s)$ fail to span the plane? Move the height slider on the cover. Find the value of $s$ where the parallelogram collapses, then explain why the determinant $2s-1$ changes sign there.
 
-Across 14 chapters, the same sequence leads from complex numbers to singular values. Make a prediction, try an experiment, run an example in Mathematica and supply the argument. Familiarity with matrices is useful. No programming background is assumed.
+Across 14 chapters, the same sequence leads from complex numbers to singular values. Make a prediction, try an experiment, change a value in a worked example and supply the argument. Familiarity with matrices is useful. No programming background is assumed.
 
 | Part | Chapters | Investigation |
 | --- | --- | --- |
@@ -21,10 +23,20 @@ Across 14 chapters, the same sequence leads from complex numbers to singular val
 
 The [final investigation](https://vignonoussa.com/linear-algebra-with-mathematica/#project) asks how a shear can change lengths while both eigenvalues stay fixed.
 
+## Calculate offline
+
+All **28 worked examples** run inside the downloaded book. Change the numbers below a code listing. The numerical check and the Wolfram code update together. Choose **Save calculation** for a text copy of your inputs, code and results. **Reset** restores the original example.
+
+- In [Chapter 13](https://vignonoussa.com/linear-algebra-with-mathematica/#chapter-13), change the second stretch from zero to one. Which two maps stop agreeing?
+- In the [matrix lab](https://vignonoussa.com/linear-algebra-with-mathematica/#calculator), enter a real matrix up to 5 × 5. Find its rank, kernel and singular values. Add a right-hand side to solve a system. Try the **Dependent columns** example and change the second entry of the vector from 6 to 5. Why does the system become inconsistent?
+- In the [shear experiment](https://vignonoussa.com/linear-algebra-with-mathematica/#project), move the slider through zero. Compare the image of the unit circle with the singular values and the eigenspace dimension.
+
+The HTML contains its own JavaScript calculations. It needs no account, installation, server or network to compute. The controls support the specified examples. Use a Wolfram environment for arbitrary Wolfram Language programs and exact symbolic work.
+
 ## Use the backup
 
 1. Download and extract [Linear_Algebra_Course.zip](release/Linear_Algebra_Course.zip). Open the **HTML file** in a browser. Its text, fonts, figures, controls and self-checks work offline. Use **Export notes** before leaving the page.
-2. Open the [Mathematica notebook](release/Linear_Algebra_with_Mathematica.nb) in a compatible Wolfram environment. Select an input and press **Shift+Enter**. The [plain Wolfram Language script](content/examples.wl) contains the same 28 examples.
+2. For symbolic exploration, open the optional [Mathematica notebook](release/Linear_Algebra_with_Mathematica.nb) in a compatible Wolfram environment. Select an input and press **Shift+Enter**. The [plain Wolfram Language script](content/examples.wl) contains the same 28 examples.
 3. Connect to the internet for the [three recorded lectures](https://vignonoussa.com/linear-algebra-with-mathematica/#recordings) and reference links. The ZIP preserves the links. The video files remain with their original host.
 
 ## Rebuild or inspect the source
@@ -40,11 +52,12 @@ The build works offline using the Python standard library. It creates `build/` a
 | To change | Start here |
 | --- | --- |
 | Lesson text, hints, answers and teaching sources | [chapters.json](content/chapters.json) |
-| The 28 computations | [examples.wl](content/examples.wl) |
+| The 28 Wolfram listings and matching numerical models | [examples.wl](content/examples.wl) and [examples.js](web/examples.js) |
+| Matrix algorithms, live controls and result downloads | [algebra.js](web/algebra.js), [workbench.js](web/workbench.js) and [compute.css](web/compute.css) |
 | Experiment controls and mathematics | [experiments.json](content/experiments.json) and [plots.js](web/plots.js) |
 | The reader, navigation and note export | [reader.js](web/reader.js) and [book.css](web/book.css) |
 | Page templates, notebook generation and packaging | [templates](templates/), [src](src/) and [build.py](build.py) |
 | The Spring 2027 course listing | [archive template](templates/archive.html), [styles](web/archive.css), [download control](web/archive.js) and [integration](tools/spring.py) |
 | Integrity and functional checks | [tests](tests/) and [SHA256SUMS](release/SHA256SUMS) |
 
-This is a public teaching archive. Student submissions, correspondence, attendance and grades are excluded. The course materials are credited to Vignon S. Oussa. [Font notices](assets/FONT-LICENSES.txt) apply to the bundled fonts. No additional reuse license has been selected for the course materials.
+This is a public teaching archive. Student submissions, correspondence, attendance and grades are excluded. [Font notices](assets/FONT-LICENSES.txt) apply to the bundled fonts. No additional reuse license has been selected for the course materials.

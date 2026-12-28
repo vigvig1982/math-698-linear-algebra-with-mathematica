@@ -40,6 +40,11 @@
   text-transform: uppercase;
   margin: 0;
 }
+#past-courses .vos-archive-book .vos-collaboration {
+  color: #214f40;
+  font-size: 1.1rem;
+  margin: .55rem 0 .8rem;
+}
 #past-courses .vos-archive-book h3 {
   margin: .55rem 0;
   font: 500 clamp(1.6rem, 3vw, 2.25rem)/1.1 "Vos Newsreader", Georgia, serif;

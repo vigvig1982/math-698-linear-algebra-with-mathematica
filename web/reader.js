@@ -139,7 +139,7 @@ all('.export').forEach(b => b.addEventListener('click', () => {
     const note = $('textarea', ch).value.trim();
     if (note) t += '## '+$('h2', ch).innerText.trim()+'\n\n'+note+'\n\n';
   });
-  if (!all('textarea').some(el => el.value.trim())) {
+  if (!all('.chapter textarea').some(el => el.value.trim())) {
     b.textContent = 'Write a note in a chapter first';
     setTimeout(() => b.textContent = 'Export notes', 3200);
     return

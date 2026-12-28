@@ -78,6 +78,11 @@ def main():
 
     nb = members[BASE + ".nb"].decode("ascii")
     wl = members[BASE + ".wl"].decode("ascii")
+    for text_version in (text, card.text_content(), nb, wl):
+        assert "Emma Williams" in text_version
+    assert doc.xpath("//@data-example") == list(EXAMPLES)
+    assert len(doc.xpath('//*[@id="calculator"]')) == 1
+    assert len(doc.xpath('//*[@id="la-shear"]')) == 1
     balanced(nb)
     balanced(wl)
     cells = [line for line in nb.splitlines() if line.startswith("Cell[BoxData[")]
