@@ -1,0 +1,11 @@
+{
+  "films": [
+    "https://www.dropbox.com/scl/fi/o1ad3kj2m2ko4uy94pk1x/Take_1.mp4?rlkey=pxcuhil4rvxhhu6w9mp6jtrcu&raw=1",
+    "https://www.dropbox.com/scl/fi/84chovgveh38965nz5jtj/Take_2.mp4?rlkey=lkfgt1fq0geyg0uyiab1d6u5u&raw=1",
+    "https://www.dropbox.com/scl/fi/r4p2e5xzy8x0q2esqvsy8/Take_3.mp4?rlkey=xihf8j4fidq6dzm5c1hgid6ak&raw=1"
+  ],
+  "week2": "https://vignonoussa.com/real-and-complex-scalars-vector-space-and-subspace-examples-polynomial-spaces-and-coordinate-lists/",
+  "outline": "https://vignonoussa.com/math-698-001-advanced-topics-in-math-fall-2026/",
+  "ebook": "https://vignonoussa.com/linear-algebra-with-mathematica/",
+  "repository": "https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica"
+}

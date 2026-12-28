@@ -1,0 +1,33 @@
+<article id="project" class="reader" tabindex="-1">
+<p class="cap">Final investigation</p>
+<h2>When one entry changes everything</h2>
+<p class="question">Can a shear change the lengths of vectors while leaving both eigenvalues fixed?</p>
+<p>Build a short notebook for a classmate who knows how to multiply matrices. Let B(t) have rows (2,t) and (0,2), where t is real. Open with a prediction for t = 0, 1 and −1. Give exact answers before plotting or approximating them.</p>
+<div class="equation">B(t)(x,y) = (2x + ty, 2y)</div>
+<h3>1. Find what stays fixed</h3>
+<p>Compute the characteristic polynomial and the rank of B(t) − 2I in the two cases t = 0 and t ≠ 0. Explain why the dimension of the eigenspace changes. Test the polynomial (z − 2)² for every t.</p>
+<h3>2. Measure what changes</h3>
+<p>Compute B(t)ᵀB(t). Use its trace and determinant to find its eigenvalues. Take nonnegative square roots. Compare the product of the two singular values to the area scale factor of the map.</p>
+<h3>3. Make the evidence reproducible</h3>
+<p>Show the image of the unit circle for at least three t values using equal axis scales. Include one caption that cites a calculation and one that gives a proof. In a fresh notebook, evaluate your cells from top to bottom, and check that none refers to a previous output by number.</p>
+<details>
+<summary>Hint for the singular values</summary>
+<p>The squared singular values sum to 8 + t² and multiply to 16. What does that tell you about the sum and absolute difference of the singular values themselves?</p>
+</details>
+<details>
+<summary>Check the complete argument</summary>
+<p>The characteristic polynomial is (z − 2)². The matrix B(t) − 2I maps (x,y) to (ty,0), so its square is zero. Its rank is zero at t = 0 and one elsewhere. The eigenspace has dimension two at zero and one otherwise.</p>
+<p>The Gram matrix has rows (4,2t) and (2t,4 + t²). The singular values have product 4, sum √(16 + t²), and difference |t| in decreasing order. They are (√(16 + t²) ± |t|)/2. The enclosed area is 4π for every t, but the ellipse grows longer and thinner as |t| increases. At zero it is a circle of radius 2.</p>
+</details>
+<h3>Before sharing your notebook</h3>
+<ul>
+<li>Define your map, domain, parameter and conventions.</li>
+<li>Show one hand calculation beside its Mathematica check.</li>
+<li>Explain the exceptional value and distinguish an observation from a theorem.</li>
+<li>Label axes, give the scale and acknowledge adapted material.</li>
+</ul>
+<div class="turn">
+<a href="#chapter-14">← Singular values</a>
+<a href="#resources">Notebook and sources →</a>
+</div>
+</article>

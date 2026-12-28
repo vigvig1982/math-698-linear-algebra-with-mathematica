@@ -1,0 +1,39 @@
+<article class="reader chapter" tabindex="-1" data-index="$id" id="chapter-$number">
+  <p class="cap">Part $part &nbsp; / &nbsp; $section</p>
+  <h2><span>$number</span>$title</h2>
+  <p class="question">$question</p>
+  <p class="aim">$goal</p>
+$opening_lectures
+  <p>$concept</p>
+  <div class="equation">$equation</div>
+  <p>$method</p>
+  <h3>$title_a</h3>
+  $example_a
+  $experiment_view
+  <h3>$title_b</h3>
+  <p>$method_b</p>
+  $example_b
+  <section class="check" data-key="$correct">
+    <div class="cap">Quick check</div>
+    <h3>$check</h3>
+    <div class="options">$options</div>
+    <p class="feedback" role="status"></p>
+    <p hidden class="reason">$feedback</p>
+  </section>
+  <section class="practice">
+    <div class="cap">Notebook problem $number</div>
+    <h3>Make the argument</h3>
+    <p>$problem</p>
+    <details><summary>Show a hint</summary><p>$hint</p></details>
+    <details><summary>Read the solution</summary><p>$solution</p></details>
+  </section>
+  <details class="scratch">
+    <summary>Write a prediction or a proof</summary>
+    <label for="la-note-$id">Notes for Chapter $id. Export before leaving. Nothing is sent or saved automatically.</label>
+    <textarea id="la-note-$id" rows="5" autocomplete="off"></textarea>
+    <button class="export">Export all notes</button>
+  </details>
+  <div class="commandlist"><b>Wolfram reference</b>$references</div>
+  <p class="origin">$origin</p>
+  <div class="turn">$previous_link$next_link</div>
+</article>

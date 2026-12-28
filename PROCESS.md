@@ -1,0 +1,119 @@
+# How the MATH 698 course was archived
+
+[Open the book](https://vignonoussa.com/linear-algebra-with-mathematica/) · [Find the archive on the Spring 2027 page](https://vignonoussa.com/#past-courses) · [Return to the repository guide](README.md)
+
+## 1. Establish what the archive represents
+
+The course was **MATH 698-001, Fall 2026**, taught by Vignon S. Oussa at Bridgewater State University. Spring 2027 is where readers find the archive. The original [course outline](https://vignonoussa.com/math-698-001-advanced-topics-in-math-fall-2026/) supplied the sequence of topics. The [opening tutorial and recordings](https://vignonoussa.com/real-and-complex-scalars-vector-space-and-subspace-examples-polynomial-spaces-and-coordinate-lists/) supplied the first two chapters.
+
+The instructor’s seven teaching notebooks and presentation provided examples, notation and questions. OpenAI Codex assisted with reviewing that material, adapting the exposition, writing the interactive diagrams and worked examples, and building and testing the public edition. New practice material, four extension chapters and the final investigation were developed for the ebook. The public source starts with the edited lessons so that the book can be rebuilt without the instructor’s private teaching directory.
+
+| Chapter | Teaching source or extension | What students investigate |
+| --- | --- | --- |
+| 1 | Opening tutorial and recordings | Multiplication by the imaginary unit and the reciprocal of a nonzero scalar |
+| 2 | Opening tutorial and recordings | Closure under linear combinations, affine offsets and polynomial evaluation |
+| 3 | Week 3 notebook | Difference bases and running totals |
+| 4 | Linear operators notebook | Injectivity, range, nullity and free parameters |
+| 5 | Extension | The same reflection in two bases |
+| 6 | Eigenvalues notebook | Invariant directions and the two exact eigenlines |
+| 7 | Calculus of operators notebook | Annihilating polynomials and repeated eigenvalues |
+| 8 | Operator polynomials presentation | Invariant flags and the role of the scalar field |
+| 9 | Inner product notebook | Complex conjugation, integrals and angles between functions |
+| 10 | Gram–Schmidt notebook | Projection, orthogonality and a zero residual |
+| 11 | Extension | Least squares, residuals and adjoints |
+| 12 | Spectral theorem notebook | Normality and orthogonal diagonalization |
+| 13 | Extension | Positive factors and polar decomposition |
+| 14 | Extension | Singular values and the error of a rank-one approximation |
+
+The capstone uses the family $B(t)=\begin{pmatrix}2&t\\0&2\end{pmatrix}$. Its characteristic polynomial stays fixed. The eigenspace dimension drops from two to one away from zero. Students derive the singular values, draw ellipses and explain why the area stays fixed.
+
+## 2. Separate private material from public inputs
+
+During preparation the notebooks were read as text. A cell inventory provided headings, short passages and input previews. The presentation supplied headings and explanatory text after scripts, styles and SVG markup were removed. These previews supported editorial review. They were never published as a dump of the teaching folder.
+
+[tools/review_sources.py](tools/review_sources.py) provides a cleaned, optional version of that review step. It accepts explicit paths and never evaluates the supplied code. The extraction is approximate. Nested boxes, typesetting and graphics require manual interpretation. To see how it works on the **public** companion file, install the test dependencies below and run the following once.
+
+```sh
+python tools/review_sources.py release/Linear_Algebra_with_Mathematica.nb
+```
+
+The output goes into an ignored `review/` directory. The command refuses to overwrite an existing review file. Raw notebooks, cell histories, source filenames, private messages, student work, marks and commercial textbook files are outside the public edition. The acknowledgments are anonymous. The three public video links are the ones used in the original online lessons. Preserving those links cannot guarantee future availability of the recordings.
+
+## 3. Create a single editable source for each item
+
+- [content/chapters.json](content/chapters.json) gives each chapter an integer ID, prompts, two worked explanations, expected results, a zero-based answer index, feedback, a proof problem, a hint, a solution and a short origin label.
+- [content/examples.wl](content/examples.wl) contains labeled `Print` wrappers from `01A` through `14B`. Each wraps an independent `Module`. To edit a computation, change this file once. Keep the labels, the newline before each module and the closing square brackets on their own lines. The build checks the complete order.
+- [content/experiments.json](content/experiments.json) defines each control’s starting value, limits and step. Experiment 0 is the cover. Experiments 1–14 match the chapters. [web/plots.js](web/plots.js) computes and draws their SVG geometry and returns a numerical caption. The plots use browser arithmetic. Chapter 9 uses 2,000 midpoint samples for an approximation. The chapter text explains the mathematical argument separately.
+- [content/lectures.json](content/lectures.json) gives the title, duration, chapter and before/after questions for each video. [content/links.json](content/links.json) holds the public addresses. The videos load on demand. The reader pauses recordings when a student leaves that section.
+- [web/reader.js](web/reader.js) controls navigation, keyboard search, reset, self-check feedback, copying code, printing and note export. Text in the notes fields stays in the current tab until exported. The book has no grading service or account requirement.
+- [templates](templates/) contains the HTML, including the cover, resources and final project. [web/book.css](web/book.css) controls the responsive and print layouts. The two font files and their notices are in [assets](assets/).
+
+**Example of a change.** For the eigenline activity, edit the sixth chapter’s prompt, locate case 6 in `web/plots.js` and compare the displayed values with modules `06A` and `06B`. The determinant condition is $1+2m-2m^2=0$. The buttons use $(1\pm\sqrt{3})/2$ directly because a slider with step 0.01 cannot represent either root exactly.
+
+## 4. Build a fresh copy
+
+Use Python 3.10 or newer from the repository root. The reference build used Python 3.12. No web service or credentials are involved.
+
+```sh
+python build.py
+```
+
+[build.py](build.py) writes only to `build/`. It reads the validated data in [src/course.py](src/course.py), constructs the notebook using [src/notebook.py](src/notebook.py) and assembles the reader with [src/book.py](src/book.py).
+
+1. Extract the 28 module bodies. The same expressions appear in the HTML code blocks and Mathematica input cells. The plain script remains readable as written.
+2. Tokenize the examples and group matching brackets into `RowBox` expressions. Create a fresh text-format `Notebook` with input cells, prompts and explanations. The converter supports the syntax used here. It is a limited writer for these examples.
+3. Escape lesson text, render the templates and include the JavaScript, styles, fonts and font notices. Embed the notebook and script as base64 downloads. The reader turns them into file links locally.
+4. Wrap the WordPress block in a standalone HTML document. Write the HTML, notebook and script into a ZIP in a fixed order with a fixed file date and permissions. The three video files stay online.
+5. Calculate SHA-256 digests of all four deliverables. Generate the Spring 2027 section, embedding the same ZIP in its download button. The course archive therefore still downloads if the repository is temporarily unavailable.
+
+| Output in `build/` | Purpose |
+| --- | --- |
+| `Linear_Algebra_with_Mathematica.html` | Standalone ebook |
+| `Linear_Algebra_with_Mathematica.nb` | Fresh Mathematica companion notebook |
+| `Linear_Algebra_with_Mathematica.wl` | Executable text of all worked examples |
+| `Linear_Algebra_Course.zip` | The three learner files above |
+| `SHA256SUMS` | Integrity manifest for the four deliverables |
+| `wordpress.html` | Complete WordPress Custom HTML block for the book |
+| `spring-archive.html` | Self-contained archive card for the Spring 2027 page |
+
+## 5. Verify before publishing
+
+Run the optional tests from the repository root. The reference checks used Python 3.12 with NumPy and lxml, Node.js 24 and Playwright with Chrome. Only dependency installation needs internet access.
+
+```sh
+python -m pip install -r requirements-test.txt
+python -m tests.verify
+npm install
+npx playwright install chromium
+npm test
+```
+
+An existing Chrome installation can be selected with the `CHROME_PATH` environment variable in place of installing Chromium. The browser suite disables network access for the test page.
+
+- [tests/verify.py](tests/verify.py) checks both manifests and both ZIPs, compares rebuilt members byte for byte with the archived edition and reconstructs the notebook input tokens to check them against all 28 modules. It checks local fragment targets, embedded downloads and public media addresses. Compression libraries can produce different ZIP bytes, so compare the extracted files across environments.
+- [tests/mathematics.py](tests/mathematics.py) checks selected calculations from all 14 chapters independently with NumPy. Examples include 256 real matrices for normality, 50,000 midpoint samples for the two integrals and 81 shear parameters for the capstone. These numerical checks supplement the written proofs.
+- [tests/browser.cjs](tests/browser.cjs) checks chapter search, quiz feedback, hints, solutions, note export, code copying, 824 individual slider positions, reset behavior, print visibility and layouts from 320 to 1,350 pixels. It also checks the archive card and compares the downloaded ZIP bytes with the build. Preview files stay in `build/`.
+- The initial public review also started each of the three recordings and verified playback. Repeat that check online if a video link changes.
+
+**Wolfram validation boundary.** The preparation machine did not have an activated Wolfram kernel. The structural and independent numerical checks do not establish that every cell executes in Mathematica. To complete that runtime check, open the released notebook in an activated installation, start a fresh kernel, evaluate the 28 inputs in order and compare them with the corresponding “What to expect” paragraphs. Then evaluate the `.wl` script in a fresh kernel and compare labels 01A–14B. Equivalent exact forms or sign choices for singular vectors may differ.
+
+## 6. Restore the archive or publish a revision
+
+**For a reader**, [download the release](release/Linear_Algebra_Course.zip), extract it and open the HTML. If the ZIP is damaged, the three files also exist individually in [release/](release/). To verify a downloaded copy against the archive, compare its SHA-256 digest with the line for that filename in [SHA256SUMS](release/SHA256SUMS). From the repository root, for example, run the following.
+
+```sh
+python -c "import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('release/Linear_Algebra_Course.zip').read_bytes()).hexdigest())"
+```
+
+**For a maintainer**, start at the commit you want to restore and run `python build.py`. To restore the exact archived release, use the files checked into `release/`. For a deliberate revision, review the changes in `build/`, copy only the four deliverables and `SHA256SUMS` into `release/` in a working branch, then repeat the tests. The comparison with the prior release is expected to flag intentional edits until the candidate files are in place. Keep the previous commit available for rollback.
+
+1. Save a copy of the current WordPress blocks and check for concurrent edits. The public [ebook](https://vignonoussa.com/linear-algebra-with-mathematica/) uses a blank page template that permits scripts. Use the generated `wordpress.html` in the page’s code editor and preview it. For a site that strips inline scripts, the standalone HTML remains usable as a static page.
+2. For an independent WordPress section, use `spring-archive.html` once and place [the jump link](templates/spring-link.html) above the schedule. On the existing single-block Spring schedule, use the integration command below with an exported copy of that block. Its markers restrict future replacement to the MATH 698 archive. Review any differences before saving.
+3. Confirm the current semester’s sections, calendar links and schedule are intact. Test the reader, source links, downloads and the **How this course was archived** disclosure on desktop and mobile. Check the public page after publishing because WordPress can transform inline scripts.
+
+```sh
+python tools/spring.py path/to/exported-home-block.html
+npm test
+```
+
+[tools/spring.py](tools/spring.py) writes `build/home-preview.html`. The browser suite uses this preview if it exists, otherwise it tests the standalone archive panel. These commands do not post anything, use account tokens or require access to the original course files.

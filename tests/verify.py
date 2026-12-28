@@ -1,0 +1,98 @@
+"""Check the rendered files without opening a Wolfram kernel."""
+
+import json
+import re
+from base64 import b64decode
+from hashlib import sha256
+from zipfile import ZipFile
+
+from lxml import html
+
+from src.course import BASE, EXAMPLES, LINKS, ROOT, ZIP_NAME
+from tests.mathematics import check_math
+
+
+def parse(text):
+    return html.fromstring(text)
+
+
+def check_downloads(doc, files):
+    anchors = doc.xpath("//a[@download]")
+    assert len(anchors) == len(files)
+    for anchor in anchors:
+        payload = anchor.get("href").split(",", 1)[1]
+        assert b64decode(payload, validate=True) == files[anchor.get("download")]
+
+
+def balanced(code):
+    cleaned = re.sub(r'"(?:[^"\\]|\\.)*"|\(\*[\s\S]*?\*\)', "", code)
+    pairs = {")": "(", "]": "[", "}": "{"}
+    stack = []
+    for token in cleaned:
+        if token in pairs.values():
+            stack.append(token)
+        if token in pairs:
+            assert stack.pop() == pairs[token]
+    assert not stack
+
+
+def check_release(folder):
+    expected = {BASE + suffix for suffix in (".nb", ".wl", ".html")}
+    sums = (folder / "SHA256SUMS").read_text("ascii").splitlines()
+    assert {line.split()[1] for line in sums} == expected | {ZIP_NAME}
+    for line in sums:
+        digest, name = line.split()
+        assert sha256((folder / name).read_bytes()).hexdigest() == digest, name
+    with ZipFile(folder / ZIP_NAME) as bundle:
+        assert bundle.testzip() is None
+        assert len(bundle.namelist()) == 3 and set(bundle.namelist()) == expected
+        for name in expected:
+            assert bundle.read(name) == (folder / name).read_bytes(), name
+    print("Checked manifest and ZIP in", folder.name)
+
+
+def main():
+    if not __debug__:
+        raise SystemExit("Run tests without Python optimization.")
+    folder = ROOT / "build"
+    check_release(folder)
+    check_release(ROOT / "release")
+    members = {BASE + ext: (folder / (BASE + ext)).read_bytes() for ext in (".html", ".nb", ".wl")}
+    for name, data in members.items():
+        assert data == (ROOT / "release" / name).read_bytes(), name + " differs from archived edition"
+    text = members[BASE + ".html"].decode("utf-8")
+    doc = parse(text)
+    assert (folder / "wordpress.html").read_text("utf-8") in text
+    ids = doc.xpath("//@id")
+    assert len(ids) == len(set(ids))
+    assert all(target[1:] in ids for target in doc.xpath('//a[starts-with(@href,"#")]/@href'))
+    assert len(doc.xpath('//figure[@data-lab]')) == 15
+    assert len(doc.xpath('//article[@data-index]')) == 14
+    assert doc.xpath("//video/@src") == LINKS["films"]
+    assert LINKS["repository"] in doc.xpath("//a/@href")
+    assert [tag.text_content() for tag in doc.xpath("//pre/code")] == list(EXAMPLES.values())
+    check_downloads(doc, {name: data for name, data in members.items() if not name.endswith(".html")})
+    card = parse((folder / "spring-archive.html").read_text("utf-8"))
+    check_downloads(card, {ZIP_NAME: (folder / ZIP_NAME).read_bytes()})
+    assert LINKS["repository"] + "/blob/main/PROCESS.md" in card.xpath("//a/@href")
+
+    nb = members[BASE + ".nb"].decode("ascii")
+    wl = members[BASE + ".wl"].decode("ascii")
+    balanced(nb)
+    balanced(wl)
+    cells = [line for line in nb.splitlines() if line.startswith("Cell[BoxData[")]
+    assert len(cells) == 28
+    for line, (label, code) in zip(cells, EXAMPLES.items(), strict=True):
+        strings = re.findall(r'"(?:[^"\\]|\\.)*"', line)
+        assert strings[-1] == '"Input"'
+        assert "".join(json.loads(s) for s in strings[:-1]) == "".join(code.split()), label
+        assert code in wl
+        balanced(code)
+    for marker in ("CellChangeTimes", "ExpressionUUID", "NotebookFileOutline", "file:///", "C:\\Users\\"):
+        assert all(marker.encode() not in data for data in members.values())
+    print("14 chapters, 15 experiments, 3 media references, 28 matching examples and all downloads verified.")
+    check_math()
+
+
+if __name__ == "__main__":
+    main()

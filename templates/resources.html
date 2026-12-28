@@ -1,0 +1,39 @@
+<article id="resources" class="reader" tabindex="-1">
+<p class="cap">Companion files</p>
+<h2>Work in Mathematica</h2>
+<p>The sliders run in your browser. To evaluate or edit the Wolfram Language examples, open the notebook in Mathematica or a compatible Wolfram notebook environment. The three lectures and reference links need an internet connection.</p>
+<div class="files">$downloads</div>
+    <h3>Start with a clean calculation</h3>
+<ol>
+<li>Download the .nb file. Open it and choose the section with your chapter number. Each input is independent.</li>
+<li>Click in an input cell and press Shift+Enter. Look for the result immediately below it. If using the .wl text instead, copy one Module expression at a time into a new input cell.</li>
+<li>Change one number, predict the new result and run the cell again. Preserve your reasoning in a text cell. Save your copy with a new name.</li>
+</ol>
+    <h3>Read the notation</h3>
+<dl class="gloss">
+<dt>f[x] and f[x_]</dt>
+<dd>Square brackets enclose arguments. An underscore marks a pattern variable when defining a function, as in f[x_] := x^2.</dd>
+<dt>=, := and ==</dt>
+<dd>Assign now, define with delayed evaluation, or form an equation. Use a semicolon to separate statements within a cell.</dd>
+<dt>{a,b} and m[[i,j]]</dt>
+<dd>Braces build lists. Double brackets select row i, column j. Lists of lists represent matrices by rows.</dd>
+<dt>A . B and A*B</dt>
+<dd>Use dot for matrix multiplication. The asterisk in code multiplies entries of same-shaped lists. In mathematical prose A* denotes the adjoint. In code use ConjugateTranspose[A].</dd>
+<dt>z /. rule</dt>
+<dd>Apply a replacement, such as x /. x -&gt; 3. The original symbol remains available for another calculation.</dd>
+<dt>Exact and approximate</dt>
+<dd>Integers and fractions preserve exactness. N requests a numerical evaluation. Chop may hide small numerical noise. It cannot establish that a symbolic expression vanishes.</dd>
+</dl>
+    <h3>Course and reading</h3>
+<p>Vignon S. Oussa developed these investigations for <a href="$outline" target="_blank" rel="noopener noreferrer">Exploring Linear Algebra with Mathematica</a> at Bridgewater State University in Fall 2026. The book adapts seven class notebooks, the <a href="$week2" target="_blank" rel="noopener noreferrer">opening tutorial and recordings</a> and the presentation on operator polynomials. Additional worked examples develop the later topics in the course plan.</p>
+    <p>For a parallel treatment, read Sheldon Axler, <cite>Linear Algebra Done Right</cite>, second edition, Springer. Use Chapters 1–3 for spaces and maps, Chapters 4–5 for polynomials and eigenstructure, and Chapters 6–7 for inner products and operators.</p>
+    <p>See Wolfram’s <a href="https://reference.wolfram.com/language/tutorial/UsingANotebookInterface.html" target="_blank" rel="noopener noreferrer">notebook introduction</a> and the command references in each chapter. For a first example try <a href="https://reference.wolfram.com/language/ref/Table.html" target="_blank" rel="noopener noreferrer">Table</a>. For the last chapter see <a href="https://reference.wolfram.com/language/ref/SingularValueDecomposition.html" target="_blank" rel="noopener noreferrer">SingularValueDecomposition</a> and <a href="https://reference.wolfram.com/language/ref/Norm.html" target="_blank" rel="noopener noreferrer">Norm</a>.</p>
+    <h3>How the course was built</h3>
+<p>Explore the <a href="$repository">source code on GitHub</a> or follow the <a href="$repository/blob/main/PROCESS.md">step-by-step guide</a> to rebuild the book, check its examples and restore the archive.</p>
+<h3>Keep your notes</h3>
+<p>Notes stay in the current tab only. Export before refreshing or closing the page. Printing includes the chapters, diagrams and questions, with hints and solutions left out.</p>
+<button class="export mainbtn">Export notes</button> <button class="print">Print book</button>
+    <p class="credit">My thanks to everyone who took part in this course and shared the work of turning examples into proofs.</p>
+<div class="turn"><a href="#project">← Final investigation</a><a href="#book">Back to the cover ↑</a>
+</div>
+</article>

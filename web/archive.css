@@ -1,0 +1,103 @@
+/* Fits the book-themed Spring 2027 page and also works as a standalone section. */
+.vos-page .vos-archive-jump {
+  display: flex;
+  justify-content: flex-end;
+  margin: 3px 0 12px;
+  font-size: 1rem;
+  font-weight: 630;
+}
+.vos-page .vos-archive-jump a {
+  padding: 5px 6px;
+  color: #632d26;
+  text-underline-offset: 4px;
+}
+#past-courses {
+  margin-top: 26px;
+  scroll-margin-top: 24px;
+}
+#past-courses .vos-archive-book {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(215px, auto);
+  gap: 16px 32px;
+  align-items: center;
+  color: #352c28;
+  padding: 20px clamp(12px, 2vw, 29px) 15px;
+  border-left: 4px solid #723125;
+  border-block: 1px solid #cfb68f;
+  border-radius: 6px;
+  background: linear-gradient(115deg, #fffdf6ed, #f5efdfde);
+}
+#past-courses .vos-archive-book :is(p, li) {
+  font-size: 1.05rem;
+  line-height: 1.45;
+  margin: .36rem 0;
+}
+#past-courses .vos-archive-book .vos-archive-term {
+  font-size: .88rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  color: #3b6044;
+  text-transform: uppercase;
+  margin: 0;
+}
+#past-courses .vos-archive-book h3 {
+  margin: .55rem 0;
+  font: 500 clamp(1.6rem, 3vw, 2.25rem)/1.1 "Vos Newsreader", Georgia, serif;
+  color: #612521;
+  letter-spacing: -.025em;
+  text-transform: none;
+}
+#past-courses .vos-past-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+#past-courses :is(a, summary) {
+  color: #632d26;
+  text-underline-offset: 3px;
+  font-weight: 630;
+}
+#past-courses .vos-past-actions a {
+  padding: 10px 15px;
+  background: #fffaf0;
+  border-radius: 6px;
+  border: 1px solid #b29472;
+  font-size: 1rem;
+  font-weight: 650;
+  color: #6c2520;
+  text-align: center;
+  text-decoration: none;
+}
+#past-courses .vos-past-actions a:first-child {
+  background: #6c2520;
+  color: white;
+  border-color: #6c2520;
+}
+#past-courses .vos-archive-notes {
+  grid-column: 1 / -1;
+  border-top: 1px solid #d7c3a2;
+  padding-top: 9px;
+}
+#past-courses .vos-archive-notes summary {
+  display: list-item;
+  cursor: pointer;
+  color: #234b40;
+  padding: 4px 0;
+  font-size: 1.07rem;
+}
+#past-courses .vos-archive-notes ol {
+  max-width: 80ch;
+  padding-left: 1.4em;
+  margin: .65em 0;
+}
+#past-courses .vos-archive-notes li { margin: .55em 0; }
+#past-courses .vos-archive-notes p { max-width: 80ch; }
+#past-courses :is(a, summary):hover { text-decoration: underline; }
+#past-courses :is(a, summary):focus-visible { outline: 3px solid #116b64; outline-offset: 3px; }
+@media (max-width: 760px) {
+  #past-courses .vos-archive-book { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .vos-page .vos-archive-jump { justify-content: center; line-height: 1.25; }
+}
+@media print {
+  .vos-page #past-courses, .vos-page .vos-archive-jump { display: none !important; }
+}

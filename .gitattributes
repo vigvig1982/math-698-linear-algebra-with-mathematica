@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.woff2 binary
+*.jpg binary
+*.zip binary
+*.wl text eol=lf
+*.nb text eol=lf
+release/*.html linguist-generated=true
+release/*.wl linguist-generated=true
+release/*.nb linguist-generated=true

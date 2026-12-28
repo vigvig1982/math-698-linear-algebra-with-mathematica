@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Complex scalars and their algebraic laws",
+    "duration": "9:14",
+    "before": "Open a clean notebook and enter I^2. Then predict the form of the reciprocal of 2 + I.",
+    "after": "Multiply your reciprocal by the original number. Write down the assumption needed for the general formula.",
+    "chapter": 1,
+    "anchor": "watch-title"
+  },
+  {
+    "title": "Vector spaces and the first subspace tests",
+    "duration": "13:20",
+    "before": "Compare the equations x₃ = 5x₄ and x₃ = 5x₄ + 1. Pick a point on each before pressing Play.",
+    "after": "Use the same argument on p(3) = 0 and p(3) = 1. Which evaluation rule justifies it?",
+    "chapter": 2,
+    "anchor": "watch-2-title"
+  },
+  {
+    "title": "Complex arithmetic and four subspace decisions",
+    "duration": "41:15",
+    "before": "Have the zero vector and a pair of coordinate vectors ready. Which tests could disprove closure fastest?",
+    "after": "Write one proof of closure and one counterexample. State whether the scalars are real or complex.",
+    "chapter": 2,
+    "anchor": "watch-3-title"
+  }
+]
