@@ -84,7 +84,7 @@ Numerical outputs can differ from Mathematica in rounding, chosen bases, express
 
 The [eight starter inputs](content/starters.json) and the 55 course cells are embedded directly in the reader. [The inline controls](web/inline-cells.js) and the editor use the same worker, so an edit triggers a new calculation on the supplied code. [Course operations](web/wl-course.js) include linear systems with symbolic right-hand sides, roots through cubics, complex two-by-two matrices, sampled real functions, gradients and the planar positivity criterion. [Output rendering](web/wl-output.js) draws the returned data. The [command guide](content/commands.json) includes short programs that can be evaluated offline.
 
-[The offline tests](tests/offline-cells.cjs) run the 55 inputs, eight starters and 71 guide examples in a browser with the network disabled. They compare all 50 projection coefficients with the independent reference table and check the two complex reconstruction norms. A basis may change sign or phase. A requested Wolfram precision above machine precision is flagged in the local output.
+Use `node tests/offline-cells.cjs --wordpress` to check the generated WordPress block in an offline preview. Omit the flag to check the standalone edition. [The offline tests](tests/offline-cells.cjs) run the 55 inputs, eight starters and 71 guide examples in a browser with the network disabled. They compare all 50 projection coefficients with the independent reference table and check the two complex reconstruction norms. A basis may change sign or phase. A requested Wolfram precision above machine precision is flagged in the local output.
 
 ### Use the lab on the Spring 2027 schedule
 
@@ -107,7 +107,7 @@ python build.py
 1. Extract the 28 guided module bodies and add 27 Mathematica cells from the investigations. The same expressions appear in the HTML code blocks and Mathematica input cells. The plain script remains readable as written.
 2. Tokenize the examples and group matching brackets into `RowBox` expressions. Create a fresh text-format `Notebook` with input cells, prompts and explanations. The converter supports the syntax used here. It is a limited writer for these examples.
 3. Escape lesson text, render the templates and include the JavaScript, styles, fonts and font notices. Embed the notebook and script as base64 downloads. The reader turns them into file links locally.
-4. Wrap the WordPress block in a standalone HTML document. Write the HTML, notebook and script into a ZIP in a fixed order with a fixed file date and permissions. The three video files stay online.
+4. Wrap the reader in a standalone HTML document. For WordPress, [encode the same reader and script separately](src/wordpress.py) so the site can display the large block reliably. This copy embeds a smaller 1280 × 608 version of the same silent autumn film. Write the HTML, notebook and script into a ZIP in a fixed order with a fixed file date and permissions. The three optional lecture recordings stay online.
 5. Calculate SHA-256 digests of all four deliverables. Generate the Spring 2027 section, embedding the same ZIP in its download button. The course archive therefore still downloads if the repository is temporarily unavailable.
 
 | Output in `build/` | Purpose |
@@ -118,6 +118,7 @@ python build.py
 | `Linear_Algebra_Course.zip` | The three learner files above |
 | `SHA256SUMS` | Integrity manifest for the four deliverables |
 | `wordpress.html` | Complete WordPress Custom HTML block for the book |
+| `reader-block.html` | Unwrapped reader used in the standalone edition |
 | `spring-archive.html` | Self-contained archive card and live code lab for the Spring 2027 page |
 
 ## 5. Verify before publishing

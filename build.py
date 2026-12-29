@@ -6,6 +6,7 @@ from io import BytesIO
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from src.book import wordpress
+from src.wordpress import for_site
 from src.editor import spring_script
 from src.course import (BASE, LINKS, ROOT, TITLE, COMPANION, ZIP_NAME, check_inputs,
                         data_uri, read, template)
@@ -51,7 +52,8 @@ def main():
     files[ZIP_NAME] = package(files)
     checksums = "".join(f"{sha256(data).hexdigest()}  {name}\n" for name, data in files.items())
     files["SHA256SUMS"] = checksums.encode("ascii")
-    files["wordpress.html"] = wp.encode()
+    files["reader-block.html"] = wp.encode()
+    files["wordpress.html"] = for_site(wp, (ROOT / "assets/autumn-web.mp4").read_bytes()).encode()
     files["spring-archive.html"] = archive_block(files[ZIP_NAME]).encode()
     OUTPUT.mkdir(exist_ok=True)
     for name, data in files.items():

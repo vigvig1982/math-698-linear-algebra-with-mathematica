@@ -62,7 +62,17 @@ def main():
         assert data == (ROOT / "release" / name).read_bytes(), name + " differs from archived edition"
     text = members[BASE + ".html"].decode("utf-8")
     doc = parse(text)
-    assert (folder / "wordpress.html").read_text("utf-8") in text
+    block = (folder / "reader-block.html").read_text("utf-8")
+    assert block in text
+    hosted = (folder / "wordpress.html").read_text("utf-8")
+    payloads = re.findall(r'unpack\("([A-Za-z0-9+/=]+)"\)', hosted)
+    assert len(payloads) == 2
+    markup, script = (b64decode(src, validate=True).decode("utf-8") for src in payloads)
+    assert '<div id="vos-la" class="la-book">' + markup + '</div>' in block
+    js = block.split("<script>", 1)[1].split("</script>", 1)[0]
+    assert re.sub(r'document\.getElementById\("la-film"\)\.src="data:video/mp4;base64,[A-Za-z0-9+/=]+";', '', js) == script
+    video = b64encode((ROOT / "assets/autumn-web.mp4").read_bytes()).decode("ascii")
+    assert "data:video/mp4;base64," + video in hosted
     ids = doc.xpath("//@id")
     assert len(ids) == len(set(ids))
     assert all(target[1:] in ids for target in doc.xpath('//a[starts-with(@href,"#")]/@href'))

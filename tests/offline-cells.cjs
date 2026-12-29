@@ -1,6 +1,12 @@
 // Run all three access paths in the actual HTML with the network disconnected.
 const fs=require("node:fs"),path=require("node:path"),{pathToFileURL}=require("node:url"),assert=require("node:assert/strict"),{chromium}=require("playwright");
-const root=path.resolve(__dirname,'..'),book=path.join(root,'build','Linear_Algebra_with_Mathematica.html');
+const root=path.resolve(__dirname,'..'), build=path.join(root,'build');
+const hosted=process.argv.includes('--wordpress');
+const book=path.join(build,hosted?'wordpress-preview.html':'Linear_Algebra_with_Mathematica.html');
+if(hosted){
+  const block=fs.readFileSync(path.join(build,'wordpress.html'),'utf8');
+  fs.writeFileSync(book,'<!doctype html><html lang="en"><meta charset="utf-8"><body>'+block+'</body></html>');
+}
 const truth=require("./reference.json");
 (async()=>{
   const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||undefined,args:["--disable-gpu","--disable-background-networking"]});
