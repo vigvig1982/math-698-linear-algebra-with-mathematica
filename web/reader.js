@@ -59,6 +59,7 @@ function show(hash, move = true) {
     else a.removeAttribute('aria-current')
   });
   hideMenu(false);
+  root.dispatchEvent(new Event('la-navigate'));
   if (move) {
     const target = dest && chosen.contains(dest) ? dest: chosen;
     target.focus({preventScroll: true});
@@ -89,6 +90,8 @@ all('.lab').forEach(l => {
     const result = plot(svg, n, vals, choice);
     $('figcaption b', l).textContent = result[0];
     $('figcaption span', l).textContent = result[1];
+    l._exactLine=choice;
+    l.dispatchEvent(new Event('la-calculated'));
   }
   ranges.forEach(el => el.addEventListener('input', () => {
     choice = 0;

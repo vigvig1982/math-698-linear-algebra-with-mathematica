@@ -52,6 +52,12 @@ The [classroom models](web/classroom.js) drive the eight experiments and the pro
 - [web/reader.js](web/reader.js) controls navigation, keyboard search, reset, self-check feedback, copying code, printing and note export. Text in the notes fields stays in the current tab until exported. The book has no grading service or account requirement.
 - [templates](templates/) contains the HTML, including the cover, resources and final project. [web/book.css](web/book.css) controls the responsive and print layouts. The two font files and their notices are in [assets](assets/).
 
+### Follow a function from the cover into the assignment
+
+The [opening scene](templates/river.html) uses the same original silent autumn river loop as the Math for Social Dynamics book. The builder embeds both [the video](assets/autumn.mp4) and [the still](assets/evening.webp) for offline use. [The trace](web/season.js) evaluates the function at the selected point and uses the projection coefficients from [the classroom model](web/classroom.js). Choosing a target passes one nonzero coefficient and the selected view to Chapter 10.
+
+The [experiment controls](web/studio.js) read the settings and results from each of the 15 diagrams and eight investigations. They provide comparisons, saved observations and graphical controls for studying the original questions. The CSV in Chapter 10 includes every eighth point on the 4,096-interval integration grid. These presentation features are additions to the web edition. The Mathematica inputs remain in the source notebooks.
+
 ### Run the mathematics on the reader’s device
 
 1. [src/book.py](src/book.py) places the same key on a Wolfram listing and its calculation panel. [web/examples.js](web/examples.js) defines each key’s input labels, bounds, increments, default values, numerical model and edits to the corresponding Wolfram listing. The displayed code starts from the original listing on every edit. Reset restores it.
@@ -131,6 +137,8 @@ An existing Chrome installation can be selected with the `CHROME_PATH` environme
 - [tests/interpreter.py](tests/interpreter.py) executes the 28 examples from `content/examples.wl` in the course interpreter, runs 641 edited versions of the chapter examples and compares 60 additional matrix programs with NumPy. The [editor tests](tests/editor.cjs) exercise typing, all 28 examples, user-defined functions, invalid inputs, worker output, offline plots, draft recovery and downloads in the actual browser.
 - [tests/browser.cjs](tests/browser.cjs) checks 641 input settings across the 28 examples with other fields at their defaults, invalid entries, resets, calculation downloads, the matrix lab and all 41 shear slider positions. It also checks chapter search, quiz feedback, hints, solutions, note export, code copying, 824 individual slider positions, reset behavior, print visibility and layouts from 320 to 1,350 pixels. It verifies the archive card and compares the downloaded ZIP bytes with the build. Preview files stay in `build/`.
 - The initial public review also started each of the three recordings and verified playback. Repeat that check online if a video link changes.
+
+[Offline interaction checks](tests/season.cjs) cover the video loop and reduced motion, ten targets, transfer into Chapter 10, all 513 CSV rows, the 23 comparison panels and the draggable plots.
 
 [Classroom checks](tests/classroom.cjs) test the eight interactive activities, including the two October orbits and the positive square root. The [independent calculations](tests/check_class_math.py) include all 1,331 symmetric matrices in the slider range.
 

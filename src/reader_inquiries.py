@@ -1,7 +1,7 @@
 """The class index and the eight investigations in the reader."""
 from html import escape as e
 from .inquiries import INQUIRIES,more,slug
-from .course import LINKS
+from .course import LINKS,template
 
 def index():
     links=''.join(f'<a href="#class-{n:02}"><b>{n:02}</b><span>{e(a["title"])}<small>{e(a["teaser"])}</small></span><i aria-hidden="true">↗</i></a>' for n,a in INQUIRIES.items())
@@ -26,6 +26,7 @@ def widget(n):
         tip='Project φₖ onto the span of φ₁, φ₃, φ₅, φ₇ and φ₉. Try an odd index, then an even one. Switch to the error curve to compare.' if n==0 else 'Set the ten coefficients of v. Try adding φ₁ to φ₂. Does the error change? The vertical scale fits the current view.'
         controls=numbers([('Function index k',2,1,10)]) if n==0 else numbers([('φ'+str(j).translate(str.maketrans('0123456789','₀₁₂₃₄₅₆₇₈₉')),int(j==2),-2,2,0.1) for j in range(1,11)])
         bar=actions([('both','Function and projection'),('residual','Error curve')]+([('odd','Odd terms only'),('zero','Clear')] if n else []))
+        if not n:return template('river',graph=graph,bar=bar,controls=controls)
         view=bar+'<div class="nb-legend"></div>'+graph+controls
         if n: view+='<details class="nb-coords"><summary>Inspect the five coefficients and residual tests</summary><div></div></details>'
     if n==3:

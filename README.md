@@ -22,7 +22,13 @@ These edited materials pair the classroom questions with reproducible calculatio
 
 ## Start with a question
 
-How closely can five functions approximate a sixth? On the cover, change the index of the target function and inspect the error curve. Why does it vanish for each odd index? In [Chapter 10](https://vignonoussa.com/linear-algebra-with-mathematica/#class-10), change all ten coefficients and test your explanation.
+How closely can five functions approximate a sixth? Select one of the ten homework graphs on the cover. Drag across the plot or focus it and use the arrow keys. Switch to **Error curve** and open [Chapter 10](https://vignonoussa.com/linear-algebra-with-mathematica/#class-10) with the link below the distance. Your function and view carry over.
+
+Try **φ₂**, choose **Pin to compare**, then select **φ₁ + φ₂**. The input changes, yet the residual stays the same. Which part of the input already belongs to the target space? Use **Download samples** to check the values at 513 points. The book uses a finer grid for the integral.
+
+Every chapter experiment has **Sweep** for a slider and **Restore pinned** for a saved comparison. Choose **Add both to notes** to record the settings and conclusions. Use **Export notes** before closing the tab. The notes and comparisons stay in the browser for the session.
+
+**Pause scene** stops the silent autumn loop and the moving point. **Hide graph** leaves the river in view. Readers who prefer reduced motion start with a still image. These controls work offline.
 
 Across 14 chapters, the same sequence leads from complex numbers to singular values. Make a prediction, try an experiment, change a value in a worked example and supply the argument. Familiarity with matrices is useful. No programming background is assumed.
 

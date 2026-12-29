@@ -145,18 +145,20 @@ const classroomModels = (() => {
   }
   const green='#095c53',red='#922f26',gold='#a36317';
   $$('.nb-widget',root).forEach(fig=>{
-    const n=+fig.dataset.inquiry, inputs=$$('input',fig),svg=$('svg',fig);
+    const n=+fig.dataset.inquiry, inputs=$$('input',fig),svg=$('svg.nb-graph',fig);
     const info=(a,b)=>{$('figcaption strong',fig).textContent=a;$('figcaption span',fig).textContent=b};
     const ready=v=>inputs.forEach((el,j)=>el.value=v[j]);
     const practice=[[1,1,2],[1,2,1],[2,1,1]], start=classroomModels.october;
     let a=start, mode='both', exact=false;
     const show=()=>{
       const vals=inputs.map(x=>+x.value);
+      fig._model={matrix:a.map(row=>row.slice()),recorded:a===start,vals,exact,mode};
       inputs.forEach((el,i)=>$('output',el.parentElement).textContent=(n===9&&exact)?'7303/17897':N(vals[i]));
       if(n===0||n===10){
         const x=n?vals:Array.from({length:10},(_,j)=>+(j+1===vals[0]));
         const {coef,errors,norm,dots}=classroomModels.projection(x);
         const err=mode==='residual',limit=scale(err?dots.map(p=>p[3]):dots.flatMap(p=>[p[1],p[2]]));
+        fig._samples={dots,limit,err,norm,coef,errors};
         const chart=axes(svg,err?'Difference between the function and its projection':'Function and projection onto the span of the odd-indexed functions',-limit,limit);
         if(err)chart.curve(dots,3,gold);
         else {chart.curve(dots,1,green,'',4);chart.curve(dots,2,red,'8 6',2.8)}
@@ -275,6 +277,11 @@ const classroomModels = (() => {
         const re=-(8+r)*s,im=-13*s;
         info(s?'Normality fails':'Normal and not self-adjoint',s?'The upper-right entry of AA* − A*A is approximately '+N(re)+(im<0?' − ':' + ')+N(Math.abs(im))+'i. Equal off-diagonal moduli alone do not suffice.':'The commutator vanishes. The first diagonal entry is imaginary.');
       }
+      fig.dispatchEvent(new Event('la-calculated'));
+    };
+    fig._loadModel=saved=>{
+      a=saved.recorded?start:saved.matrix.map(r=>r.slice());
+      mode=saved.mode;exact=saved.exact;ready(saved.vals);show()
     };
     inputs.forEach(el=>el.addEventListener('input',()=>{
       if(n===13)if(exact)if(el!==inputs[3]){

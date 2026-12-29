@@ -1,0 +1,49 @@
+#vos-la .run-tools,#vos-la .run-shortcuts{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:17px 0 4px}
+#vos-la :is(.run-tools,.run-shortcuts) :is(button,select){border:1px solid #b5c9bf;border-radius:5px;font:600 15px/1.28 var(--ui);padding:8px 11px;background:#f4f8f1;color:#164a44;max-width:100%;transition:background .2s,border-color .2s}
+#vos-la .run-tools select{max-width:min(185px,100%);background:#fffcf4;font-size:15px;padding-block:7px}
+#vos-la .run-tools button.play-lab{background:#125d56;border-color:#125d56;color:#fff;padding-inline:15px}
+#vos-la .run-tools button.play-lab[aria-pressed=true]{background:var(--wine)}
+#vos-la :is(.run-tools,.run-shortcuts) button:is(:hover,:focus-visible),#vos-la .run-tools .pin-run[aria-pressed=true]{background:#ffe8bc;color:#66291a;text-decoration:none;border-color:#dfa057}
+#vos-la .run-note:not(:empty){margin-top:8px;font:500 15px/1.38 var(--ui);color:var(--muted)}
+#vos-la .chapter .run-note button{color:var(--forest);text-decoration:underline}
+#vos-la .run-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 5px}
+#vos-la .run-cell{border-radius:7px;background:#fff9ec;border:1px solid #ddccaf;padding:12px;min-width:0;overflow-wrap:anywhere;font:400 16px/1.38 var(--ui)}
+#vos-la .run-cell:last-child{background:#f4f8f3;border-color:#b7c9bf}
+#vos-la .run-cell strong{font-weight:680;color:var(--wine)}
+#vos-la .run-cell:last-child strong{color:var(--forest)}
+#vos-la .run-cell small{display:block;line-height:1.36;margin:3px 0 8px;white-space:normal}
+#vos-la .run-cell .snapshot{display:block;width:100%;height:auto;max-height:195px;margin:5px 0 10px}
+#vos-la .math-view{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px;background:#f3ede1;margin-top:15px;border-radius:7px;color:#173b35;font:400 16px/1.3 var(--ui);font-variant-numeric:tabular-nums}
+#vos-la .view-lines{flex:1;display:flex;gap:14px 22px;align-items:start;flex-wrap:wrap}
+#vos-la .math-view :is(small,b,strong){display:block;line-height:1.35;font-family:var(--ui)}
+#vos-la .math-view small{font-weight:500;color:#664f3e;font-size:14px}
+#vos-la .math-view strong{font-weight:635;font-size:17px;margin-top:2px}
+#vos-la .math-view .run-grid{display:flex;gap:13px;align-items:center;color:#105b52}
+#vos-la .run-grid>div{display:grid;grid-template-columns:repeat(var(--columns),auto);text-align:right;border:solid #93745a;border-width:0 1.6px;padding:3px 10px;gap:2px 15px;border-radius:7px;font:500 18px/1.2 Cambria,serif}
+#vos-la .math-view .unit-dial{width:152px;height:auto;cursor:crosshair}
+#vos-la .math-view.math-7{display:grid;gap:12px}
+#vos-la .math-7 .view-lines{justify-content:space-between}
+#vos-la .math-view .modes{border-top:1px solid #c7b7a5;padding-top:11px}
+#vos-la .signed-areas,#vos-la .comm-track{width:100%}
+#vos-la .signed-areas .view-lines{justify-content:space-between}
+#vos-la .balance,#vos-la .comm-track{position:relative;overflow:hidden;height:10px;border-radius:6px;background:#096659;margin:0 0 9px}
+#vos-la .balance i,#vos-la .comm-track i{display:block;height:100%;background:#a43a22}
+#vos-la .balance:after{content:"";position:absolute;height:100%;width:3px;top:0;left:calc(50% - 1.5px);background:white}
+#vos-la .comm-track{background:#d3c8b8;margin-bottom:0}
+#vos-la .math-12 .view-lines{flex-basis:100%}
+#vos-la .chapter .nb-widget .touch-help{font-size:15px;color:#665649;line-height:1.38}
+#vos-la .nb-widget .sensitive{cursor:crosshair;touch-action:pan-y}
+#vos-la .nb-widget[data-inquiry="6"] .sensitive{cursor:grab;touch-action:none}
+#vos-la .nb-widget[data-inquiry="6"] .sensitive:active{cursor:grabbing}
+#vos-la .run-shortcuts{margin:5px 0 15px}
+#vos-la .run-shortcuts button{padding:6px 13px}
+@media(max-width:635px){
+ #vos-la .run-pair{grid-template-columns:1fr}
+ #vos-la .run-cell .snapshot{max-height:150px}
+ #vos-la .math-view{padding:11px}
+ #vos-la .math-view .view-lines{gap:10px 14px}
+ #vos-la .math-view strong{font-size:16px}
+ #vos-la .math-view .unit-dial{max-width:112px}
+ #vos-la :is(.run-tools,.run-shortcuts) :is(button,select){font-size:14px;padding:8px 9px}
+}
+@media print{#vos-la :is(.run-tools,.run-note,.run-shortcuts,.run-pair,.touch-help){display:none!important}#vos-la .math-view{background:none;break-inside:avoid}}

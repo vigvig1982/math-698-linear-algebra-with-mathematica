@@ -2,7 +2,7 @@
 
 import json
 import re
-from base64 import b64decode
+from base64 import b64decode, b64encode
 from hashlib import sha256
 from zipfile import ZipFile
 
@@ -69,6 +69,10 @@ def main():
     assert len(doc.xpath('//figure[@data-lab]')) == 15
     assert len(doc.xpath('//article[@data-index]')) == 14
     assert doc.xpath("//video/@src") == LINKS["films"]
+    assert len(doc.xpath('//video[@id="la-film" and @muted and @loop and @playsinline]')) == 1
+    for kind, asset in (("video/mp4", "autumn.mp4"), ("image/webp", "evening.webp")):
+        payload = b64encode((ROOT / "assets" / asset).read_bytes()).decode("ascii")
+        assert text.count(f"data:{kind};base64," + payload) == 1, asset
     assert LINKS["repository"] in doc.xpath("//a/@href")
     assert [tag.text_content() for tag in doc.xpath('//div[contains(@class,"snippet")]/pre/code')] == list(EXAMPLES.values())
     check_downloads(doc, {name: data for name, data in members.items() if not name.endswith(".html")})

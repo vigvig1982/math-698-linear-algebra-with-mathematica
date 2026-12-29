@@ -142,13 +142,14 @@ def wordpress(nb, wl):
                      f'font-display:swap;src:url("{url}") format("woff2")}}')
     return "\n".join([
         "<!-- wp:html -->", "<style>", *fonts, read("web/book.css"), read("web/compute.css"),
-        read("web/editor.css"), read("web/classroom.css"), "</style>",
+        read("web/editor.css"), read("web/classroom.css"), read("web/studio.css"), read("web/season.css").replace("LA_POSTER",data_uri("image/webp",(ROOT / "assets/evening.webp").read_bytes())), "</style>",
         body(nb, wl), "<script>", "(function () {", '"use strict";',
         'const root = document.getElementById("vos-la");',
         "if (!root || root.dataset.ready) return;",
+        'document.getElementById("la-film").src="'+data_uri("video/mp4",(ROOT / "assets/autumn.mp4").read_bytes())+'";',
         read("web/plots.js"), read("web/algebra.js"), read("web/examples.js"),
         read("web/workbench.js"), f'const wlWorkerCode = "{payload}";',
-        editor_script(), read("web/classroom.js"), read("web/reader.js"), "})();", "</script>",
+        editor_script(), read("web/classroom.js"), read("web/reader.js"), read("web/season.js"), read("web/studio.js"), "})();", "</script>",
         "<!-- Font credits and licenses", read("assets/FONT-LICENSES.txt"), "-->",
         "<!-- /wp:html -->", "",
     ])
