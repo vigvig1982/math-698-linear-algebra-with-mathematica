@@ -68,6 +68,10 @@ def main():
     assert all(target[1:] in ids for target in doc.xpath('//a[starts-with(@href,"#")]/@href'))
     assert len(doc.xpath('//figure[@data-lab]')) == 15
     assert len(doc.xpath('//article[@data-index]')) == 14
+    # WordPress can parse a compact less-than comparison as markup and
+    # escape a following logical operator in the inline cover script.
+    for script in doc.xpath("//script/text()"):
+        assert not re.search(r"<\d+&&", script), "Space the comparison for WordPress"
     assert doc.xpath("//video/@src") == LINKS["films"]
     assert len(doc.xpath('//video[@id="la-film" and @muted and @loop and @playsinline]')) == 1
     for kind, asset in (("video/mp4", "autumn.mp4"), ("image/webp", "evening.webp")):

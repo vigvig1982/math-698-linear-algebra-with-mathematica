@@ -89,7 +89,7 @@
   const a=Array.from({length:91},(_,j)=>phi(k,j/90)),m=Math.max(...a.map(Math.abs));
   button.setAttribute('aria-label','Select function '+sub(k));
   button.innerHTML='<svg viewBox="0 0 75 36" aria-hidden="true"><path d="M1 18h73" stroke="currentColor" opacity=".35"/><polyline fill="none" stroke="currentColor" stroke-width="2.15" points="'+a.map((v,i)=>(i*.8+1.5).toFixed(2)+','+(18-15*v/m).toFixed(2)).join(' ')+'"/></svg>'+sub(k);
-  button.onclick=()=>{input.value=k;input.dispatchEvent(new Event('input',{bubbles:true}));if(innerWidth<700&&!mq.matches&&scene.getBoundingClientRect().bottom<130)wrap.scrollIntoView({block:'center'})};
+  button.onclick=()=>{input.value=k;input.dispatchEvent(new Event('input',{bubbles:true}));if(700 > innerWidth)if(!mq.matches)if(130 > scene.getBoundingClientRect().bottom)wrap.scrollIntoView({block:'center'})};
   shelf.appendChild(button)
  }
  fig.addEventListener('la-calculated',()=>{held=false;draw();reveal(true)});
