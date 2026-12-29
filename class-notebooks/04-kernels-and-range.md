@@ -2,7 +2,7 @@
 
 **Vignon S. Oussa · Bridgewater State University · MATH 698 · Fall 2026**
 
-[Download the Mathematica notebook](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/04-kernels-and-range.nb) · [Wolfram Language source](04-kernels-and-range.wl) · [Book chapter 4](https://vignonoussa.com/linear-algebra-with-mathematica/#chapter-04) · [All seven notebooks](README.md)
+[Download the Mathematica notebook](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/04-kernels-and-range.nb) · [Wolfram Language source](04-kernels-and-range.wl) · [Book chapter 4](https://vignonoussa.com/linear-algebra-with-mathematica/#chapter-04) · [All eight notebooks](README.md)
 
 Specify a map by its values on a basis. Use coefficients in the target space to test injectivity, then describe the range and examine a deliberately dependent example.
 

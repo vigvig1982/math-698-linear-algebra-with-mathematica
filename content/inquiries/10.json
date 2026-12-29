@@ -1,0 +1,49 @@
+{
+  "id": 10,
+  "source": "Gram–Schmidt",
+  "title": "Project a ten-dimensional space onto five functions",
+  "teaser": "Revisit the homework. Plot a function and its closest approximation, then isolate the error.",
+  "lead": "Begin where the notebook begins its function experiment. On [0,1] take f(t) = t exp(t), g(t) = t cos(t) and h(t) = t² sin(t). Use the integral of the product as the inner product. Orthonormalize f and g. How much work remains to project every combination af + bg + ch onto their span?",
+  "formula": "φₖ(t) = (−1)ᵏ tᵏ cos(2πt/k) sin(2πt/k),   1 ≤ k ≤ 10",
+  "bridge": "For the homework, take V to be the real span of all ten functions above. Let U be the span of φ₁, φ₃, φ₅, φ₇ and φ₉. Compute the orthogonal projection from V onto U and plot elements of both spaces. The index selects a function. It says nothing about orthogonality.",
+  "investigation": [
+    "Prove that the list really has ten independent functions. For the three-function warm-up, express the projection using only f, g and the projection of h.",
+    "Compute the images of all ten φₖ. Which five columns of your coordinate matrix can you write down in advance? Predict the image of φ₂ before plotting it.",
+    "Compare v, its projection and their difference. Test all five inner products of the residual with the generators of U. Prove idempotence and explain why this is the unique closest point in U."
+  ],
+  "hint": "At zero, the first nonzero term of φₖ is (−1)ᵏ(2π/k)tᵏ⁺¹. For the projection, put uⱼ = φ₂ⱼ₋₁ and solve ⟨v − ∑ⱼ cⱼuⱼ, uᵢ⟩ = 0 for all five indices.",
+  "answer": [
+    "The lowest power in any nontrivial linear combination comes from the smallest active index. It cannot cancel. Thus dim V = 10 and dim U = 5. In the warm-up, linearity gives P(af + bg + ch) = af + bg + cP(h).",
+    "Let Gᵢⱼ = ⟨uᵢ,uⱼ⟩ and Hᵢₖ = ⟨uᵢ,φₖ⟩. Independence makes G positive definite since cᵀGc is the squared norm of ∑ⱼ cⱼuⱼ. Solve GC = H. The 5 × 10 matrix C converts V coordinates to U coordinates. Its odd columns form the identity. Simply deleting even coefficients would send φ₂ to zero, which is wrong.",
+    "For φ₂ the five coordinates are approximately (0.101891, −1.835363, 9.117567, −15.733982, 8.535733). The residual has norm about 0.00899187. An exact check is also possible. The product φ₂φ₁ equals −t³(cos(2πt) − cos(6πt))/8. Integration by parts gives ⟨φ₂,φ₁⟩ = −1/(12π²), so the projection cannot vanish.",
+    "The projection fixes U, so projecting again changes nothing. For any u in U, the residual v − Pv is perpendicular to Pv − u. Hence ‖v − u‖² = ‖v − Pv‖² + ‖Pv − u‖², with equality to the minimum only at u = Pv."
+  ],
+  "deliver": "Give the full coordinate map and two plots, one for v and Pv and one for the residual on its own scale. Include the five orthogonality tests and the argument for uniqueness.",
+  "cells": [
+    {
+      "title": "Start with three functions and two orthonormal directions",
+      "code": "Module[{t, f, g, h, u, r, w, ph, a = 1, b = -1, c = 2, v, p},\n  f = t*Exp[t]; g = t*Cos[t]; h = t^2*Sin[t];\n  u = f/Sqrt[Integrate[f^2,{t,0,1}]];\n  r = g - Integrate[g*u,{t,0,1}]*u;\n  w = r/Sqrt[Integrate[r^2,{t,0,1}]];\n  ph = Integrate[h*u,{t,0,1}]*u + Integrate[h*w,{t,0,1}]*w;\n  v = a*f + b*g + c*h;\n  p = a*f + b*g + c*ph;\n  {FullSimplify[Integrate[(v-p)*{f,g},{t,0,1}]],\n   Plot[Evaluate[{v,p}],{t,0,1}, PlotLegends -> {\"v\",\"Pv\"}]}\n]",
+      "result": "The two inner products vanish. Change a and b, leaving c fixed. The difference v − Pv stays the same."
+    },
+    {
+      "title": "Compute all ten columns of the projection",
+      "code": "Module[{t, i, j, k, s, odd, u, h, g, c, x, v, p, error},\n  s = Table[(-1)^k*t^k*Cos[2*Pi*t/k]*Sin[2*Pi*t/k],{k,1,10}];\n  odd = {1,3,5,7,9};\n  u = Part[s,odd];\n  h = Table[NIntegrate[Evaluate[Part[u,i]*Part[s,j]],{t,0,1},\n    WorkingPrecision -> 45, AccuracyGoal -> 30, PrecisionGoal -> 30],\n    {i,1,5},{j,1,10}];\n  g = Part[h,All,odd];\n  c = LinearSolve[g,h];\n  x = UnitVector[10,2];\n  v = x . s;\n  p = (c . x) . u;\n  error = Table[NIntegrate[Evaluate[(v-p)*Part[u,i]],{t,0,1},\n    WorkingPrecision -> 35, AccuracyGoal -> 20, PrecisionGoal -> 18],\n    {i,1,5}];\n  {MatrixForm[N[c,8]], N[error,5],\n   Plot[Evaluate[{v,p}],{t,0,1}, PlotLegends -> {\"v\",\"Pv\"}],\n   Plot[Evaluate[v-p],{t,0,1}, PlotRange -> All]}\n]",
+      "result": "The input vector selects φ₂. Replace it by any ten real coefficients. The second output tests the residual independently against the five generators."
+    }
+  ],
+  "slug": "gram-schmidt",
+  "context": "Split a vector into its projection and residual. Use the same construction on functions, then solve the ten-function projection assignment with five target directions.",
+  "warmup": "Project (0,1) onto the line spanned by (−2,3). Draw the two summands and show that their dot product vanishes. Repeat the construction for a randomly chosen pair. What happens if the vectors are parallel or the first one is zero?",
+  "followup": [
+    {
+      "title": "Repeat the planar construction with a random pair",
+      "code": "Module[{u,v,p,r,q},\n  {u,v} = RandomInteger[{-4,4},{2,2}];\n  If[u . u == 0, {u,v,\"ZeroDirection\"},\n    p = ((u . v)/(u . u))*u;\n    r = v - p;\n    If[r . r == 0, {u,v,p,r,\"Dependent\"},\n      q = {Normalize[u],Normalize[r]};\n      {u,v,p,r,Simplify[q . Transpose[q]],\n       Graphics[{Blue,Arrow[{{0,0},p}],Darker[Red],Arrow[{p,v}],\n         Black,Thin,Arrow[{{0,0},v}]},Axes -> True,\n         PlotRange -> 6,AspectRatio -> 1]}]]\n]",
+      "result": "The two colored arrows add to the original vector. A zero direction or a zero residual requires a separate case before normalization."
+    },
+    {
+      "title": "Move the coefficients of the three functions",
+      "code": "Module[{t,a,b,c},\n  Manipulate[\n    Plot[a*t*Exp[t]+b*t*Cos[t]+c*t^2*Sin[t],{t,0,1},\n      PlotRange -> All, AxesLabel -> {\"t\",\"v\"}],\n    {{a,1},-2,2},{{b,-1},-2,2},{{c,1},-2,2}]\n]",
+      "result": "Set c to zero to stay in the two-dimensional target space. Increasing c changes the component perpendicular to that space."
+    }
+  ]
+}

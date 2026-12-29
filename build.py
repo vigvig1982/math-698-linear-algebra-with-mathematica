@@ -7,7 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from src.book import wordpress
 from src.editor import spring_script
-from src.course import (BASE, LINKS, ROOT, TITLE, WOLFRAM, ZIP_NAME, check_inputs,
+from src.course import (BASE, LINKS, ROOT, TITLE, COMPANION, ZIP_NAME, check_inputs,
                         data_uri, read, template)
 from src.notebook import notebook
 
@@ -39,7 +39,7 @@ def archive_block(course_zip):
 def main():
     check_inputs()
     nb = notebook().encode("ascii")
-    wl = WOLFRAM.encode("ascii")
+    wl = COMPANION.encode("ascii")
     wp = wordpress(nb, wl)
     standalone = (
         '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">\n'

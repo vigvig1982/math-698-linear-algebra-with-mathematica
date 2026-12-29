@@ -240,7 +240,7 @@
       "Factor",
       "Eigenvalues"
     ],
-    "origin": "Calculus of operators notebook · polynomial identities"
+    "origin": "Calculus of operators and October 20–22 class notebooks · polynomial identities and a missing eigenvalue"
   },
   {
     "id": 8,
@@ -414,10 +414,10 @@
   },
   {
     "id": 13,
-    "short": "Polar decomposition",
+    "short": "Positivity and polar form",
     "title": "Positive operators and polar form",
     "question": "Can we separate a deformation into stretching and a rigid motion?",
-    "goal": "Find the positive square root of A*A. Identify the isometric part and explain what changes when a stretch becomes zero.",
+    "goal": "Classify positive operators in the real plane. Find the positive square root of A*A and explain what happens to its isometric factor when a stretch becomes zero.",
     "concept": "A positive semidefinite operator H is self-adjoint with ⟨Hx,x⟩ ≥ 0 for every x. In an orthonormal eigenbasis its eigenvalues are nonnegative. Replace each eigenvalue by its nonnegative square root to get the unique positive semidefinite square root. Since ⟨A* A x,x⟩ = ‖Ax‖², this procedure applies to A*A.",
     "equation": "H = (A* A)¹ᐟ²   ·   A = UH",
     "method": "Consider A with rows (0,−1) and (3,0). Its columns are perpendicular with lengths 3 and 1. Thus AᵀA = diag(9,1), H = diag(3,1), and AH⁻¹ is the quarter-turn U. A unit vector first changes length under H and then rotates without another change of length.",
@@ -441,9 +441,11 @@
     "commands": [
       "MatrixPower",
       "Inverse",
-      "DiagonalMatrix"
+      "DiagonalMatrix",
+      "ForAll",
+      "Reduce"
     ],
-    "origin": "Positive operators and polar decomposition · course extension"
+    "origin": "Positive operators notebook · real matrices and square roots. Polar decomposition extends the class investigation."
   },
   {
     "id": 14,

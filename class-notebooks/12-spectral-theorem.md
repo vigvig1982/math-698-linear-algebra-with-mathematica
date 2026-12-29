@@ -2,7 +2,7 @@
 
 **Vignon S. Oussa · Bridgewater State University · MATH 698 · Fall 2026**
 
-[Download the Mathematica notebook](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/12-spectral-theorem.nb) · [Wolfram Language source](12-spectral-theorem.wl) · [Book chapter 12](https://vignonoussa.com/linear-algebra-with-mathematica/#chapter-12) · [All seven notebooks](README.md)
+[Download the Mathematica notebook](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/12-spectral-theorem.nb) · [Wolfram Language source](12-spectral-theorem.wl) · [Book chapter 12](https://vignonoussa.com/linear-algebra-with-mathematica/#chapter-12) · [All eight notebooks](README.md)
 
 Solve the real self-adjoint and normal equations, return to the complex case and reconstruct a particular normal matrix from an orthonormal eigenbasis.
 

@@ -1,0 +1,47 @@
+{
+  "id": 9,
+  "source": "Inner products",
+  "title": "Find a function perpendicular to a polynomial",
+  "teaser": "Construct a whole family of orthogonal polynomials and explain the stationary angles.",
+  "lead": "The notebook moves from complex coordinate lists to an angle between curves. It then reverses the question. Given the alternating polynomial below, can you design a nonzero function perpendicular to it? Use the real integral inner product on [0,1].",
+  "formula": "p(t) = 1 − t + t² − t³ + ⋯ + t⁸ − t⁹",
+  "investigation": [
+    "Plot p. Explain why it is positive on [0,1) without relying on the plot. Predict whether any nonzero polynomial that stays nonnegative on [0,1] can be orthogonal to p.",
+    "Try g(t) = t − a. Choose a by integrating exactly. Repeat with t² − b, then describe every polynomial of degree at most two that is orthogonal to p.",
+    "Return to the notebook’s vector experiment. For nonzero real vectors u,v in the plane, classify the stationary configurations of F = (u·v)²/(‖u‖²‖v‖²). Why does scaling either vector change nothing?"
+  ],
+  "hint": "Write (1 + t)p(t) as a difference of powers. Define mⱼ = ∫₀¹ tʲp(t) dt. For the last question, hold both lengths fixed and change the angle θ.",
+  "answer": [
+    "The geometric sum gives (1 + t)p(t) = 1 − t¹⁰. A nonzero nonnegative polynomial is positive on some open subinterval, so its inner product with p is positive.",
+    "The moments are m₀ = 1627/2520, m₁ = 7303/27720 and m₂ = 4247/27720. Thus a = m₁/m₀ = 7303/17897 and b = m₂/m₀ = 4247/17897. The two resulting polynomials are independent. The functional h ↦ ⟨h,p⟩ is nonzero on a three-dimensional space, so these two polynomials span its kernel.",
+    "For nonzero vectors, F = cos²θ. Its angular derivative is −sin(2θ). The minima occur at perpendicular pairs and the maxima at parallel or antiparallel pairs. There is no radial dependence, and a zero vector makes the quotient undefined."
+  ],
+  "deliver": "Write an exact integral equal to zero. Mark where the integrand changes sign and explain how the positive and negative contributions cancel.",
+  "cells": [
+    {
+      "title": "Turn the integral into a linear system",
+      "code": "Module[{t, k, j, p, moments, a, b, g, h},\n  p = Sum[(-1)^k*t^k, {k,0,9}];\n  moments = Table[Integrate[t^j*p,{t,0,1}], {j,0,2}];\n  {a,b} = Rest[moments]/First[moments];\n  g = t - a;\n  h = t^2 - b;\n  {moments, g, h, Integrate[p*{g,h},{t,0,1}],\n   Plot[Evaluate[p*g],{t,0,1}, Filling -> Axis]}\n]",
+      "result": "Both integrals vanish exactly. The graph shows the cancellation for the linear choice."
+    },
+    {
+      "title": "Generate two polynomials once and keep the draw",
+      "code": "Module[{t, k, exponents, coeff, pair, h, r},\n  exponents = RandomInteger[{0,10},{2,10}];\n  coeff = RandomInteger[{-3,3},{2,10}];\n  pair = Expand[Table[Part[coeff,k] . (t^Part[exponents,k]), {k,1,2}]];\n  h = Integrate[First[pair]^2, {t,0,1}];\n  If[h == 0, pair,\n    r = Last[pair] - Integrate[First[pair]*Last[pair],{t,0,1}]*First[pair]/h;\n    {pair, Expand[r], Integrate[First[pair]*r,{t,0,1}],\n     Plot[Evaluate[pair],{t,0,1}]}]\n]",
+      "result": "The coefficients are drawn once so the plot and integral can use the same polynomials. The first polynomial may vanish, and the residual can vanish if the pair is dependent."
+    }
+  ],
+  "slug": "inner-products",
+  "context": "Fix the conjugation convention in complex coordinate space. Integrate to measure an angle between functions, generate polynomials and construct orthogonal partners for a prescribed polynomial.",
+  "warmup": "Take ⟨x,y⟩ = ∑ⱼ xⱼ conjugate(yⱼ). Why is the ordinary dot product of (1,i) with itself a poor test for length? Next take f(t) = t² and g(t) = t cos(t). Find the angle from the integral inner product on [0,1] and explain why the integral uses the entire interval.",
+  "followup": [
+    {
+      "title": "Find the stationary values of the squared cosine",
+      "code": "Module[{x,y,z,w,u,v,f,vars},\n  u = {x,y}; v = {z,w}; vars = {x,y,z,w};\n  f = (u . v)^2/((u . u)*(v . v));\n  {Map[Factor,D[f,{vars}]],\n   FullSimplify[f /. {z -> -y, w -> x},\n     Assumptions -> x^2 + y^2 > 0],\n   FullSimplify[f /. {z -> x, w -> y},\n     Assumptions -> x^2 + y^2 > 0]}\n]",
+      "result": "The two substitutions give zero and one. Use the angle argument to see that there are no other stationary configurations for nonzero vectors."
+    },
+    {
+      "title": "Keep the conjugate in the second slot",
+      "code": "Module[{u,v,k,x,y,a,b},\n  u = Table[a[k],{k,1,5}]; v = Table[b[k],{k,1,5}];\n  {x,y} = RandomComplex[{-2-2*I,2+2*I},{2,3}];\n  {u . Conjugate[v], x, y, x . Conjugate[y],\n   Conjugate[y . Conjugate[x]], Norm[x], Norm[y]}\n]",
+      "result": "Each run shows the two lists used in the calculation. Compare the last two complex inner products and check that both norms are real and nonnegative."
+    }
+  ]
+}

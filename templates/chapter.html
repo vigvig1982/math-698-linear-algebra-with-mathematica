@@ -4,6 +4,8 @@
   <p class="question">$question</p>
   <p class="aim">$goal</p>
 $opening_lectures
+  $prompt_link
+  $prep
   <p>$concept</p>
   <div class="equation">$equation</div>
   <p>$method</p>
@@ -22,12 +24,13 @@ $opening_lectures
     <p hidden class="reason">$feedback</p>
   </section>
   <section class="practice">
-    <div class="cap">Notebook problem $number</div>
+    <div class="cap">$practice_label $number</div>
     <h3>Make the argument</h3>
     <p>$problem</p>
     <details><summary>Show a hint</summary><p>$hint</p></details>
     <details><summary>Read the solution</summary><p>$solution</p></details>
   </section>
+  $investigation
   <details class="scratch">
     <summary>Write a prediction or a proof</summary>
     <label for="la-note-$id">Notes for Chapter $id. Export before leaving. Nothing is sent or saved automatically.</label>

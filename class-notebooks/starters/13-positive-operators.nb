@@ -1,0 +1,26 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["Which real 2 \:00d7 2 matrices are positive?", "Title"],
+Cell["Linear Algebra with Mathematica \:00b7 Class investigation 13", "Subtitle"],
+Cell["Name __________________________       Date __________________", "Text"],
+Cell["Read the questions first. Make a prediction before evaluating the starting cell. Work inside its Module or extend a copy in a new input cell. Record any random draw as a fixed example before testing it.", "Text"],
+Cell["Starting question", "Section"],
+Cell["Test the symmetric matrix with rows (1,2) and (2,1) on the two coordinate vectors and on (1,\:22121). Does a positive diagonal guarantee positivity?", "Text"],
+Cell["Investigation", "Section"],
+Cell["Suppose a matrix passes the test on both coordinate axes. Could it still fail along a diagonal? In the December notebook a positive operator is self-adjoint and satisfies \:27e8Tv,v\:27e9 \:2265 0 for every vector v. The word positive here allows zero.", "Text"],
+Cell["T = ((a,b),(b,d))     \:00b7     q(x,y) = ax\:00b2 + 2bxy + dy\:00b2", "Text"],
+Cell["Use the standard inner product on \:211d\:00b2. The pairs above are the rows of T. The class calculation starts with four entries and imposes T = T\:1d40. This leaves three real parameters. The next step is to eliminate x and y from the inequality q(x,y) \:2265 0.", "Text"],
+Cell["1. Begin with rows (a,b) and (c,d). Solve the symmetry condition and expand (Tv) \:00b7 v. What can you infer by testing the axes? What does an answer from Reduce that still contains x or y tell you?", "Text"],
+Cell["2. When a > 0, complete the square in x. Treat a = 0 separately. Find necessary and sufficient conditions on a, b and d. Compare your answer with the smaller eigenvalue.", "Text"],
+Cell["3. The notebook ends by asking for S and T with S\:00b2 = T. Use the book\:2019s example with rows (5,4) and (4,5). Construct the positive square root. Can another square root give the same square? What changes at a zero eigenvalue?", "Text"],
+Cell["In your notebook   Give the classification, including the case a = 0. Record a matrix that fails away from the axes and exhibit S\:00b2 = T for a positive example.", "Text"],
+Cell["My prediction", "Section"],
+Cell["Which case should be exceptional? Why?", "Text"],
+Cell["My calculations", "Section"],
+Cell[BoxData[RowBox[{"Module","[",RowBox[{RowBox[{"{",RowBox[{"a",",","b",",","c",",","d",",","x",",","y",",","m",",","v"}],"}"}],",","m","=",RowBox[{"{",RowBox[{RowBox[{"{",RowBox[{"a",",","b"}],"}"}],",",RowBox[{"{",RowBox[{"c",",","d"}],"}"}]}],"}"}],";","v","=",RowBox[{"{",RowBox[{"x",",","y"}],"}"}],";",RowBox[{"{",RowBox[{"m","-",RowBox[{"Transpose","[","m","]"}],",",RowBox[{"Expand","[",RowBox[{RowBox[{"(",RowBox[{"m",".","v"}],")"}],".","v"}],"]"}]}],"}"}]}],"]"}]], "Input"],
+Cell["Evidence and argument", "Section"],
+Cell["Explain the calculation. State a general claim with its hypotheses. Give a proof or find a counterexample. Distinguish a numerical check from an exact conclusion.", "Text"],
+Cell["Reproducibility check", "Section"],
+Cell["Save your work under a new name. Restart the kernel and evaluate the cells in order. Check that every symbol is defined, every plot is labeled and every stated result can be reproduced.", "Text"],
+Cell["Adapted from the teaching notebooks of Vignon S. Oussa, Bridgewater State University, MATH 698, Fall 2026.", "SmallText"]
+}, WindowTitle -> "Investigation 13-positive-operators", StyleDefinitions -> "Default.nb"]

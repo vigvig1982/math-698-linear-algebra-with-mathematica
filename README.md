@@ -6,22 +6,23 @@ Bridgewater State University · MATH 698 · Fall 2026
 
 [Open the interactive book](https://vignonoussa.com/linear-algebra-with-mathematica/) · [Download the course ZIP](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/release/Linear_Algebra_Course.zip) · [How the archive was made](PROCESS.md) · [Spring 2027 archive](https://vignonoussa.com/#past-courses)
 
-[![The opening experiment shows two vectors and the parallelogram they span. Its signed area changes as the height slider moves.](assets/cover.jpg)](https://vignonoussa.com/linear-algebra-with-mathematica/)
+[![The book opens with a function and its projection onto a span of five functions.](assets/cover.jpg)](https://vignonoussa.com/linear-algebra-with-mathematica/)
 
-## Work through the [seven class notebooks](class-notebooks/README.md)
+## Work through the [eight class investigations](class-notebooks/README.md)
 
-[Download all seven notebooks and Wolfram Language files](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/MATH_698_Class_Notebooks.zip) or read the lessons directly on GitHub. For classroom use, [start with the seven student workbooks](class-notebooks/starters).
+[Download all eight notebooks and Wolfram Language files](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/MATH_698_Class_Notebooks.zip) or read the lessons directly on GitHub. For classroom use, [start with the eight student workbooks](class-notebooks/starters).
 
 - **Bases and linear maps.** [Translate a basis and find the exceptional shifts](class-notebooks/03-bases-and-coordinates.md), then [recover a linear map from the four images recorded in class](class-notebooks/04-kernels-and-range.md).
 - **Eigenvalues and operators.** [Follow an arrow and its image](class-notebooks/06-eigenlines.md). [Recover the eigenvalues of a random 3 × 3 matrix](class-notebooks/07-operator-polynomials.md) and find a starting vector that hides some of them.
 - **Geometry of functions.** [Construct a polynomial orthogonal to a prescribed one](class-notebooks/09-inner-products.md). [Compute the projection from ten functions onto five](class-notebooks/10-gram-schmidt.md) and plot the residual.
 - **Spectral theorem.** [Classify complex normal matrices of order two](class-notebooks/12-spectral-theorem.md) and check the eigenbasis of a matrix chosen in class.
+- **Positive operators.** [Classify positive real matrices of order two](class-notebooks/13-positive-operators.md), test the boundary case and construct a positive square root.
 
-These edited materials pair the classroom questions with reproducible calculations, hints and mathematical arguments. The original 14-chapter book and its bundled downloads remain available below.
+These edited materials pair the classroom questions with reproducible calculations, hints and mathematical arguments. The 14-chapter classroom edition brings together nine teaching notebooks. The October calculation in [Chapter 7](https://vignonoussa.com/linear-algebra-with-mathematica/#class-07) shows why a polynomial can miss an eigenvalue and introduce an extra root. [Chapter 13](https://vignonoussa.com/linear-algebra-with-mathematica/#class-13) follows the December investigation from the transpose to a test in every direction.
 
 ## Start with a question
 
-When do the vectors $(2,1)$ and $(1,s)$ fail to span the plane? Move the height slider on the cover. Find the value of $s$ where the parallelogram collapses, then explain why the determinant $2s-1$ changes sign there.
+How closely can five functions approximate a sixth? On the cover, change the index of the target function and inspect the error curve. Why does it vanish for each odd index? In [Chapter 10](https://vignonoussa.com/linear-algebra-with-mathematica/#class-10), change all ten coefficients and test your explanation.
 
 Across 14 chapters, the same sequence leads from complex numbers to singular values. Make a prediction, try an experiment, change a value in a worked example and supply the argument. Familiarity with matrices is useful. No programming background is assumed.
 
@@ -64,7 +65,7 @@ The HTML contains its own JavaScript calculations. It needs no account, installa
 ## Use the backup
 
 1. Download and extract [Linear_Algebra_Course.zip](release/Linear_Algebra_Course.zip). Open the **HTML file** in a browser. Its text, fonts, figures, controls and self-checks work offline. Use **Export notes** before leaving the page.
-2. For symbolic exploration, open the optional [Mathematica notebook](release/Linear_Algebra_with_Mathematica.nb) in a compatible Wolfram environment. Select an input and press **Shift+Enter**. The [plain Wolfram Language script](content/examples.wl) contains the same 28 examples.
+2. For symbolic exploration, open the optional [Mathematica notebook](release/Linear_Algebra_with_Mathematica.nb) in a compatible Wolfram environment. Select an input and press **Shift+Enter**. The [full Wolfram Language script](release/Linear_Algebra_with_Mathematica.wl) contains all 28 guided examples and 27 additional investigation cells. The additional cells use full Mathematica.
 3. Connect to the internet for the [three recorded lectures](https://vignonoussa.com/linear-algebra-with-mathematica/#recordings) and reference links. The ZIP preserves the links. The video files remain with their original host.
 
 ## Rebuild or inspect the source
@@ -73,12 +74,14 @@ With Python 3.10 or newer, run this from the root of the repository.
 
 ```sh
 python build.py
+python classwork.py
 ```
 
-The build works offline using the Python standard library. It creates `build/` and leaves the checked-in [release](release/) untouched. For the material behind each chapter, validation commands, WordPress installation and recovery steps, read [PROCESS.md](PROCESS.md).
+The build works offline using the Python standard library. The first command creates `build/`. The second regenerates `class-notebooks/` and its ZIP. Both leave the checked-in [release](release/) untouched. For the material behind each chapter, validation commands, WordPress installation and recovery steps, read [PROCESS.md](PROCESS.md).
 
 | To change | Start here |
 | --- | --- |
+| Classroom questions, experiments and starter notebooks | [inquiries](content/inquiries/), [interactive models](web/classroom.js), [student inputs](starter.py) and [notebook builder](classwork.py) |
 | Lesson text, hints, answers and teaching sources | [chapters.json](content/chapters.json) |
 | Editable code, menu, output and plots | [panel](templates/code-panel.html), [shared builder](src/editor.py), [editor.js](web/editor.js) and [editor.css](web/editor.css) |
 | Parsing, arithmetic, linear algebra and evaluation | [parser](web/wl-parser.js), [values](web/wl-values.js), [linear algebra](web/wl-linear.js), [evaluator](web/wl-evaluate.js) and [worker](web/wl-worker.js) |

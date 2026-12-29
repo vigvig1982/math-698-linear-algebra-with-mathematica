@@ -2,7 +2,7 @@
 
 **Vignon S. Oussa · Bridgewater State University · MATH 698 · Fall 2026**
 
-[Download the Mathematica notebook](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/09-inner-products.nb) · [Wolfram Language source](09-inner-products.wl) · [Book chapter 9](https://vignonoussa.com/linear-algebra-with-mathematica/#chapter-09) · [All seven notebooks](README.md)
+[Download the Mathematica notebook](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/09-inner-products.nb) · [Wolfram Language source](09-inner-products.wl) · [Book chapter 9](https://vignonoussa.com/linear-algebra-with-mathematica/#chapter-09) · [All eight notebooks](README.md)
 
 Fix the conjugation convention in complex coordinate space. Integrate to measure an angle between functions, generate polynomials and construct orthogonal partners for a prescribed polynomial.
 

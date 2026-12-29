@@ -1,0 +1,42 @@
+{
+  "id": 6,
+  "source": "Understanding eigenvalues",
+  "title": "From moving arrows to an exact eigenline",
+  "teaser": "Move the images of the two coordinate vectors. Recover the invariant lines algebraically.",
+  "lead": "In the notebook, two arrows show the standard basis and two more show where a matrix sends them. Start with the picture. If both basis arrows move off their own lines, could some other line still map into itself?",
+  "formula": "A(x,y) = (ax + by, cx + dy)",
+  "investigation": [
+    "Change the four entries. Describe each image as a column. Before computing a root, find a matrix that preserves every line and one that preserves no real line.",
+    "Return to A with rows (1,2) and (1,3). Write a candidate direction as v = (1,m). Eliminate λ from Av = λv. Then recover λ from each slope and check both coordinates exactly.",
+    "Explain the direction that a slope misses. Construct a matrix with exactly one invariant line and make that line vertical. What would a search over all finite slopes report?"
+  ],
+  "hint": "In the equation Av = λv, the first component supplies λ = a + bm. Test e₂ separately. An image of zero still lies on the starting line.",
+  "answer": [
+    "A scalar matrix preserves every line. A real quarter-turn has no real eigenline. In general c + dm = m(a + bm), so the slope solves bm² + (a − d)m − c = 0. The vertical line is invariant exactly when b = 0.",
+    "For the class matrix, 2m² − 2m − 1 = 0 gives m = (1 ± √3)/2. The two stretches are λ = 1 + 2m = 2 ± √3. Substitution in the second component works because 1 + 3m = m(1 + 2m).",
+    "With rows (1,0) and (1,1), the slope equation reads −1 = 0. Yet Ae₂ = e₂. The vertical line is the only invariant line. A slope search alone misses it."
+  ],
+  "deliver": "Save one picture and the exact equations it suggests. Distinguish the slope of an eigenline from its eigenvalue.",
+  "cells": [
+    {
+      "title": "Move the images of the basis vectors",
+      "code": "Module[{a,b,c,d},\n  Manipulate[\n    Graphics[{Thin, Gray, Arrow[{{0,0},{1,0}}],\n      Arrow[{{0,0},{0,1}}], Thick, Blue, Arrow[{{0,0},{a,c}}],\n      Darker[Red], Arrow[{{0,0},{b,d}}]},\n      Axes -> True, PlotRange -> 4, AspectRatio -> 1],\n    {{a,1},-3,3}, {{b,2},-3,3}, {{c,1},-3,3}, {{d,3},-3,3}]\n]",
+      "result": "The moving endpoints are the columns (a,c) and (b,d). Set b = 0 and check the vertical axis."
+    },
+    {
+      "title": "Derive the two eigenlines independently",
+      "code": "Module[{a = {{1,2},{1,3}}, m, t, v, slopes, j},\n  v = {1,m};\n  slopes = m /. Solve[Det[{v, a . v}] == 0, m];\n  {Expand[Det[a - t*IdentityMatrix[2]]],\n   Table[FullSimplify[{m, 1 + 2*m, a . v - (1 + 2*m)*v}\n     /. m -> Part[slopes,j]], {j,1,Length[slopes]}]}\n]",
+      "result": "Each row gives a slope, its stretch and the exact zero residual. The characteristic polynomial supplies an independent check."
+    }
+  ],
+  "slug": "eigenlines",
+  "context": "Vary the images of a basis, compute a characteristic polynomial and pair each root with a direction. Compare an exact substitution with what you see in the arrow diagram.",
+  "warmup": "For the matrix with rows (1,2) and (1,3), begin with an arrow through (1,m). Its image is (1 + 2m, 1 + 3m). Before solving the equation, predict the signs of the slopes of the two invariant lines.",
+  "followup": [
+    {
+      "title": "Draw the eigenvectors and their images together",
+      "code": "Module[{a = {{1,2},{1,3}}, v, j},\n  v = {{1,(1-Sqrt[3])/2},{1,(1+Sqrt[3])/2}};\n  Graphics[Table[{\n    Blue, Thick, Arrow[{{0,0},Part[v,j]}],\n    Darker[Red], Thin, Arrow[{{0,0},a . Part[v,j]}]},\n    {j,1,2}], Axes -> True, PlotRange -> 6, AspectRatio -> 1]\n]",
+      "result": "The blue arrows show the chosen eigenvectors. The thin red arrows show their images. One direction contracts and the other expands."
+    }
+  ]
+}

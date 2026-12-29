@@ -1,9 +1,10 @@
-"""Generate a text-format Mathematica notebook from the 28 worked examples."""
+"""Generate the guided examples and the full class investigations."""
 
 import json
 import re
 
 from .course import CHAPTERS, EXAMPLES, TITLE
+from .inquiries import INQUIRIES, statements, more
 
 
 def quote(text):
@@ -45,11 +46,23 @@ def text(value, style="Text"):
     return f'Cell[{quote(value)}, "{style}"]'
 
 
+def wl_cell(code):
+    return 'Cell[BoxData[' + boxes(code) + '], "Input"]'
+
+def inquiry_cells(a):
+    cells=[text(a["title"], "Subsection")]
+    cells += [text(p) for p in statements(a)]
+    cells += [text("Write your prediction here before you evaluate the next cells.", "Text")]
+    for item in more(a):
+        cells.extend([text(item["title"], "Subsubsection"), wl_cell(item["code"]), text(item["result"])])
+    cells.extend([text("A hint", "Subsubsection"),text(a["hint"])])
+    return cells
+
 def notebook():
     cells = [
         text(TITLE, "Title"),
         text("Vignon S. Oussa in collaboration with Emma Williams", "Subtitle"),
-        text("Start in a fresh kernel. Evaluate each Input cell with Shift+Enter. "
+        text("MATH 698 · Fall 2026 · Classroom edition. The eight longer investigations follow the examples in Chapters 3, 4, 6, 7, 9, 10, 12 and 13. Arguments are collected at the end. Start in a fresh kernel. Evaluate each Input cell with Shift+Enter. "
              "Each example has local variables. Change one value, run the cell again, "
              "and record a reason for the result."),
     ]
@@ -74,6 +87,8 @@ def notebook():
             text(ch["problem"]),
             text("Write your prediction and argument here. Insert a new input cell to test a case."),
         ])
+        if ch['id'] in INQUIRIES:
+            cells.extend(inquiry_cells(INQUIRIES[ch['id']]))
     cells.extend([
         text("Final investigation", "Section"),
         text("Study the matrix with rows (2,t) and (0,2). Compare the cases t = 0 and t = 1. "
@@ -81,6 +96,10 @@ def notebook():
              "annihilates the matrix, and its singular values. State exactly which "
              "conclusions persist for all real t."),
     ])
+    cells.append(text("Arguments for the eight class investigations", "Section"))
+    for a in INQUIRIES.values():
+        cells.append(text(a["title"], "Subsection"))
+        cells.extend(text(p) for p in a["answer"])
     return ('(* Content-type: application/vnd.wolfram.mathematica *)\nNotebook[{\n'
             + ",\n".join(cells)
             + '\n}, WindowTitle -> "Linear Algebra with Mathematica", StyleDefinitions -> "Default.nb"]\n')

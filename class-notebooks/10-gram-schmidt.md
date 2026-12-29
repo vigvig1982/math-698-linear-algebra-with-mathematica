@@ -2,7 +2,7 @@
 
 **Vignon S. Oussa · Bridgewater State University · MATH 698 · Fall 2026**
 
-[Download the Mathematica notebook](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/10-gram-schmidt.nb) · [Wolfram Language source](10-gram-schmidt.wl) · [Book chapter 10](https://vignonoussa.com/linear-algebra-with-mathematica/#chapter-10) · [All seven notebooks](README.md)
+[Download the Mathematica notebook](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/10-gram-schmidt.nb) · [Wolfram Language source](10-gram-schmidt.wl) · [Book chapter 10](https://vignonoussa.com/linear-algebra-with-mathematica/#chapter-10) · [All eight notebooks](README.md)
 
 Split a vector into its projection and residual. Use the same construction on functions, then solve the ten-function projection assignment with five target directions.
 

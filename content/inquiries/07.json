@@ -1,0 +1,51 @@
+{
+  "id": 7,
+  "source": "Calculus of operators · October 20 and 22",
+  "title": "Can one vector reveal every eigenvalue?",
+  "teaser": "Why does the class polynomial have a root at −2/3 when the eigenvalues are 0, 1 and 2?",
+  "lead": "The October notebook ends with a surprise. A polynomial built from a random matrix has roots 0, 2 and −2/3. Mathematica returns 2, 1 and 0 for the eigenvalues. Where did the extra root come from? What happened to 1?",
+  "formula": "K = [ v   Cv   C²v ]      ·      p(t) = t + t² − ¾t³",
+  "investigation": [
+    "Check the relation and factor p. Find the first dependence among v, Cv and C²v. Which factor of p can you discard? Compute p(C)e₃ and explain what this tells you about p(C).",
+    "Predict what will change if you start from e₁ + e₃. Form K again. When K is invertible, solve Kc = C³v and set q(t) = t³ − c₃t² − c₂t − c₁. Prove that q is the characteristic polynomial.",
+    "Return to the two-dimensional matrix M with rows (3,4) and (2,1). The notebook uses 1 + 4t/5 − t²/5. Why do both roots occur as eigenvalues here? Find a separate eigenvector for each root.",
+    "Repeat the class challenge with a new random integer matrix of order three. Record the draw and the vector. Use Eigenvalues only after you have said which roots your calculation justifies."
+  ],
+  "hint": "Every iterate of e₁ has third coordinate zero. Which eigenline lies outside that plane? For the new vector, write the matrix of C in the ordered basis v, Cv, C²v. Its first two columns are e₂ and e₃.",
+  "answer": [
+    "The first relation is C²v = 2Cv. Since v and Cv are independent, the shortest monic polynomial for this vector is m(t) = t(t − 2). Factoring gives p(t) = −m(t)(3t + 2)/4. Multiplying m by any polynomial still kills v. This choice introduces the extra root −2/3.",
+    "The orbit spans the plane z = 0. In that plane (1,−1,0) and (1,1,0) have eigenvalues 0 and 2. Meanwhile Ce₃ = e₃, so p(C)e₃ = p(1)e₃ = 5e₃/4. The starting vector misses the entire eigenline for 1. These three independent eigenvectors also rule out −2/3.",
+    "For v = (1,0,1) the columns are (1,0,1), (1,1,1) and (2,2,1). Now det K = −1 and c = (0,−2,3). This gives q(t) = t³ − 3t² + 2t = t(t − 1)(t − 2).",
+    "In general q(C) commutes with C. If it kills v, it also kills Cv and C²v. In the orbit basis the matrix has rows (0,0,c₁), (1,0,c₂) and (0,1,c₃). Expanding its characteristic determinant gives q(t), including multiplicities. A singular K only certifies the relation on the span of the orbit.",
+    "For M, e₁ and Me₁ form a basis and M²e₁ = 5e₁ + 4Me₁. The notebook polynomial is −(t − 5)(t + 1)/5. Applying M − 5I to (2,1) and M + I to (1,−1) gives zero in each case. The same starting vector cannot satisfy both eigenvector equations.",
+    "For the additional practice matrix, e₁ gives c = (−4,1,4) and q(t) = (t − 4)(t − 1)(t + 1). Starting at (1,1,1) reduces the first relation to t − 4. Changing a vector can change which part of the spectrum the orbit detects."
+  ],
+  "deliver": "Reconcile the two lists in the October calculation. Save one full-rank trial and one shorter orbit, together with the relation and its justification.",
+  "cells": [
+    {
+      "title": "Reproduce the October discrepancy",
+      "code": "Module[{m = {{1,1,0},{1,1,0},{0,0,1}}, v = {1,0,0},\n  k, j, t, p, pm},\n  k = Transpose[Table[MatrixPower[m,j] . v,{j,0,2}]];\n  p = t + t^2 - 3*t^3/4;\n  pm = m + MatrixPower[m,2] - 3*MatrixPower[m,3]/4;\n  {k, MatrixRank[k], NullSpace[k], Factor[p],\n   pm . v, pm . {0,0,1}, Eigenvalues[m]}\n]",
+      "result": "K has rank two. Its null space contains (0,−2,1). The polynomial kills the starting vector but sends e₃ to (0,0,5/4). Compare its three roots with the three eigenvalues."
+    },
+    {
+      "title": "Bring the missing direction into the orbit",
+      "code": "Module[{m = {{1,1,0},{1,1,0},{0,0,1}}, v = {1,0,1},\n  k, c, t, q},\n  k = Transpose[{v, m . v, m . m . v}];\n  If[Det[k] == 0, {MatrixRank[k], NullSpace[k]},\n    c = LinearSolve[k, MatrixPower[m,3] . v];\n    q = t^3 - c . {1,t,t^2};\n    {k, Det[k], c, Factor[q],\n     Expand[q - Det[t*IdentityMatrix[3] - m]], Eigenvalues[m]}]\n]",
+      "result": "The determinant is −1. The cubic now vanishes at 0, 1 and 2, and subtraction of the characteristic polynomial gives zero."
+    },
+    {
+      "title": "Rehearse the method on a fixed matrix",
+      "code": "Module[{a = {{1,1,2},{1,2,1},{2,1,1}}, v = {1,0,0},\n  k, c, q, r, j, t},\n  k = Transpose[{v, a . v, a . a . v}];\n  If[Det[k] == 0, {k, MatrixRank[k], NullSpace[k]},\n    c = LinearSolve[k, a . a . a . v];\n    q = t^3 - c . {1,t,t^2};\n    r = a . a . a - Part[c,3]*(a . a) -\n      Part[c,2]*a - Part[c,1]*IdentityMatrix[3];\n    {k, Det[k], c, Factor[q], r, Eigenvalues[a]}]\n]",
+      "result": "With e₁ the determinant is −5. With (1,1,1) the rank falls to one. In the singular case the cell returns relations among the columns."
+    },
+    {
+      "title": "Repeat the original random-matrix challenge",
+      "code": "Module[{a, v = {1,0,0}, k, c, t, q, j, result},\n  a = RandomInteger[{0,1},{3,3}];\n  k = Transpose[Table[MatrixPower[a,j] . v, {j,0,2}]];\n  result = If[MatrixRank[k] == 3,\n    c = LinearSolve[k, MatrixPower[a,3] . v];\n    q = t^3 - c . {1,t,t^2};\n    {Factor[q], Solve[q == 0,t],\n     Expand[q - Det[t*IdentityMatrix[3] - a]]},\n    {MatrixRank[k], NullSpace[k]}];\n  {a, v, result, Eigenvalues[a]}\n]",
+      "result": "This repeats the binary draw from October. For a larger range change {0,1} to {1,4}. If K has full rank the polynomial difference is zero. Otherwise inspect NullSpace[k], keep the matrix and try a new vector. Eigenvalues retains multiplicities."
+    }
+  ],
+  "slug": "operator-polynomials",
+  "context": "The October 20 and 22 notebook revisits the two triangular matrices and the orbit of (1,0). Its final binary draw gives a polynomial whose roots disagree with Eigenvalues. Reproduce that calculation and locate the missing direction.",
+  "warmup": "Compare A with rows (2,1), (0,3) and B with rows (2,1), (0,2). Compute A² − 5A + 6I, B − 2I and (B − 2I)². What can you deduce from the values of a polynomial at the eigenvalues alone?",
+  "followup": [],
+  "bridge": "Call the binary matrix from class C to distinguish it from the triangular examples. Its rows are (1,1,0), (1,1,0) and (0,0,1). Starting with v = e₁ gives Cv = (1,1,0), C²v = (2,2,0) and C³v = (4,4,0). The recorded relation is Cv + C²v − ¾C³v = 0."
+}

@@ -2,9 +2,9 @@
 
 **Vignon S. Oussa · Bridgewater State University · MATH 698 · Fall 2026**
 
-[Download the Mathematica notebook](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/07-operator-polynomials.nb) · [Wolfram Language source](07-operator-polynomials.wl) · [Book chapter 7](https://vignonoussa.com/linear-algebra-with-mathematica/#chapter-07) · [All seven notebooks](README.md)
+[Download the Mathematica notebook](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/07-operator-polynomials.nb) · [Wolfram Language source](07-operator-polynomials.wl) · [Book chapter 7](https://vignonoussa.com/linear-algebra-with-mathematica/#chapter-07) · [All eight notebooks](README.md)
 
-Compare two triangular matrices, derive a polynomial from successive powers applied to one vector and repeat the experiment on a random matrix of order three.
+The October 20 and 22 notebook revisits the two triangular matrices and the orbit of (1,0). Its final binary draw gives a polynomial whose roots disagree with Eigenvalues. Reproduce that calculation and locate the missing direction.
 
 ## Starting experiment
 
@@ -36,25 +36,60 @@ The determinant is 2, the coefficients are {5,4}, and q factors as (t − 5)(t +
 
 ## Class investigation
 
-The class exercise ends with a challenge. Generate an integer matrix of order three and recover its eigenvalues from a dependence among successive images of one vector. Save Eigenvalues for the last line. The essential question is when your chosen vector sees the whole space.
+The October notebook ends with a surprise. A polynomial built from a random matrix has roots 0, 2 and −2/3. Mathematica returns 2, 1 and 0 for the eigenvalues. Where did the extra root come from? What happened to 1?
 
-**K = [ v   Av   A²v ]        Kc = A³v**
+**K = [ v   Cv   C²v ]      ·      p(t) = t + t² − ¾t³**
 
-1. First revisit the class matrix M with rows (3,4) and (2,1). The notebook writes p(t) = 1 + 4t/5 − t²/5. Explain why p(M)v = 0 for v = e₁. Find a separate eigenvector for each root. Could this same v serve for both?
+Call the binary matrix from class C to distinguish it from the triangular examples. Its rows are (1,1,0), (1,1,0) and (0,0,1). Starting with v = e₁ gives Cv = (1,1,0), C²v = (2,2,0) and C³v = (4,4,0). The recorded relation is Cv + C²v − ¾C³v = 0.
 
-2. For a 3 × 3 draw A, form K. When K is invertible, solve for c and set q(t) = t³ − c₃t² − c₂t − c₁. Why does q(A) kill a basis? Prove that this cubic is the characteristic polynomial.
+1. Check the relation and factor p. Find the first dependence among v, Cv and C²v. Which factor of p can you discard? Compute p(C)e₃ and explain what this tells you about p(C).
 
-3. Keep A fixed and change v. If K loses rank, identify the first dependence. Decide which roots you can justify. Repeat with a fresh random matrix, recording both A and v so another reader can reproduce the experiment.
+2. Predict what will change if you start from e₁ + e₃. Form K again. When K is invertible, solve Kc = C³v and set q(t) = t³ − c₃t² − c₂t − c₁. Prove that q is the characteristic polynomial.
 
-**In your notebook**  Submit a successful recovery and a failed attempt. Explain the rank test, include the polynomial and compare the roots with Mathematica’s final check.
+3. Return to the two-dimensional matrix M with rows (3,4) and (2,1). The notebook uses 1 + 4t/5 − t²/5. Why do both roots occur as eigenvalues here? Find a separate eigenvector for each root.
+
+4. Repeat the class challenge with a new random integer matrix of order three. Record the draw and the vector. Use Eigenvalues only after you have said which roots your calculation justifies.
+
+**In your notebook**  Reconcile the two lists in the October calculation. Save one full-rank trial and one shorter orbit, together with the relation and its justification.
 
 <details><summary>Show a hint</summary>
 
-The operator q(A) commutes with A. In the ordered basis v, Av, A²v, the first two columns of the new matrix are e₂ and e₃. What is the third column?
+Every iterate of e₁ has third coordinate zero. Which eigenline lies outside that plane? For the new vector, write the matrix of C in the ordered basis v, Cv, C²v. Its first two columns are e₂ and e₃.
 
 </details>
 
 ## Calculations and checks
+
+### Reproduce the October discrepancy
+
+~~~wolfram
+Module[{m = {{1,1,0},{1,1,0},{0,0,1}}, v = {1,0,0},
+  k, j, t, p, pm},
+  k = Transpose[Table[MatrixPower[m,j] . v,{j,0,2}]];
+  p = t + t^2 - 3*t^3/4;
+  pm = m + MatrixPower[m,2] - 3*MatrixPower[m,3]/4;
+  {k, MatrixRank[k], NullSpace[k], Factor[p],
+   pm . v, pm . {0,0,1}, Eigenvalues[m]}
+]
+~~~
+
+K has rank two. Its null space contains (0,−2,1). The polynomial kills the starting vector but sends e₃ to (0,0,5/4). Compare its three roots with the three eigenvalues.
+
+### Bring the missing direction into the orbit
+
+~~~wolfram
+Module[{m = {{1,1,0},{1,1,0},{0,0,1}}, v = {1,0,1},
+  k, c, t, q},
+  k = Transpose[{v, m . v, m . m . v}];
+  If[Det[k] == 0, {MatrixRank[k], NullSpace[k]},
+    c = LinearSolve[k, MatrixPower[m,3] . v];
+    q = t^3 - c . {1,t,t^2};
+    {k, Det[k], c, Factor[q],
+     Expand[q - Det[t*IdentityMatrix[3] - m]], Eigenvalues[m]}]
+]
+~~~
+
+The determinant is −1. The cubic now vanishes at 0, 1 and 2, and subtraction of the characteristic polynomial gives zero.
 
 ### Rehearse the method on a fixed matrix
 
@@ -77,7 +112,7 @@ With e₁ the determinant is −5. With (1,1,1) the rank falls to one. In the si
 
 ~~~wolfram
 Module[{a, v = {1,0,0}, k, c, t, q, j, result},
-  a = RandomInteger[{1,4},{3,3}];
+  a = RandomInteger[{0,1},{3,3}];
   k = Transpose[Table[MatrixPower[a,j] . v, {j,0,2}]];
   result = If[MatrixRank[k] == 3,
     c = LinearSolve[k, MatrixPower[a,3] . v];
@@ -89,15 +124,21 @@ Module[{a, v = {1,0,0}, k, c, t, q, j, result},
 ]
 ~~~
 
-An invertible K gives a cubic and a zero polynomial difference. Solve lists distinct roots, while Eigenvalues retains multiplicities. If K is singular, reuse the printed matrix and try another v.
+This repeats the binary draw from October. For a larger range change {0,1} to {1,4}. If K has full rank the polynomial difference is zero. Otherwise inspect NullSpace[k], keep the matrix and try a new vector. Eigenvalues retains multiplicities.
 
 <details><summary>Read the mathematical argument</summary>
 
-For M, M²v = 5v + 4Mv. Factoring the notebook polynomial gives −(t − 5)(t + 1)/5. The two eigenvectors can be taken as (2,1) and (1,−1), respectively. The starting vector (1,0) is neither. A factored product killing v does not say that each factor kills v.
+The first relation is C²v = 2Cv. Since v and Cv are independent, the shortest monic polynomial for this vector is m(t) = t(t − 2). Factoring gives p(t) = −m(t)(3t + 2)/4. Multiplying m by any polynomial still kills v. This choice introduces the extra root −2/3.
 
-If K is invertible, q(A)v = 0 implies q(A)Aʲv = Aʲq(A)v = 0 for j = 1,2. In this basis the rows of A are (0,0,c₁), (1,0,c₂), (0,1,c₃). Expanding det(tI − A) in these coordinates gives exactly q(t), including multiplicities.
+The orbit spans the plane z = 0. In that plane (1,−1,0) and (1,1,0) have eigenvalues 0 and 2. Meanwhile Ce₃ = e₃, so p(C)e₃ = p(1)e₃ = 5e₃/4. The starting vector misses the entire eigenline for 1. These three independent eigenvectors also rule out −2/3.
 
-For the practice matrix below with v = e₁, c = (−4,1,4), so q(t) = (t − 4)(t − 1)(t + 1). With v = (1,1,1), Av = 4v. The first relation now gives only t − 4. A first dependence determines the polynomial on the span of the orbit. Other eigenvalues can be invisible.
+For v = (1,0,1) the columns are (1,0,1), (1,1,1) and (2,2,1). Now det K = −1 and c = (0,−2,3). This gives q(t) = t³ − 3t² + 2t = t(t − 1)(t − 2).
+
+In general q(C) commutes with C. If it kills v, it also kills Cv and C²v. In the orbit basis the matrix has rows (0,0,c₁), (1,0,c₂) and (0,1,c₃). Expanding its characteristic determinant gives q(t), including multiplicities. A singular K only certifies the relation on the span of the orbit.
+
+For M, e₁ and Me₁ form a basis and M²e₁ = 5e₁ + 4Me₁. The notebook polynomial is −(t − 5)(t + 1)/5. Applying M − 5I to (2,1) and M + I to (1,−1) gives zero in each case. The same starting vector cannot satisfy both eigenvector equations.
+
+For the additional practice matrix, e₁ gives c = (−4,1,4) and q(t) = (t − 4)(t − 1)(t + 1). Starting at (1,1,1) reduces the first relation to t − 4. Changing a vector can change which part of the spectrum the orbit detects.
 
 </details>
 

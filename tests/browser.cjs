@@ -199,7 +199,7 @@ async function chapters(page) {
     if (n === 6) {
       for (const root of [1, 2]) {
         await $('button[data-line="' + root + '"]').click();
-        assert.match(await $("figcaption").textContent(), /align/);
+        assert.match(await $(".lab figcaption").textContent(), /align/);
       }
       await $(".reset").click();
     }

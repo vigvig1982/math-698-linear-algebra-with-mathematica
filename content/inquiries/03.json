@@ -1,0 +1,47 @@
+{
+  "id": 3,
+  "source": "Week 3",
+  "title": "Can a common shift destroy a basis?",
+  "teaser": "Shift four vectors by the same amount, then try the same operation on polynomials.",
+  "lead": "Begin with the standard basis e₁, …, e₄ of ℝ⁴. Add the same vector w to every basis vector. You can shift a picture without changing its shape. Can you shift these four arrows without changing their independence?",
+  "formula": "B(w)c = c + (c₁ + c₂ + c₃ + c₄)w",
+  "investigation": [
+    "Put the shifted vectors in the columns of B. Find every w for which the columns become dependent. When they do, give a nonzero dependence and describe the range by one equation.",
+    "Start with w = (1, −2, 1, s). Predict the exceptional s before moving the control. Change the first three entries and test your rule again.",
+    "In the space of polynomials of degree at most three, add t³ to each of 1, t, t², t³. Find the coordinates of a₀ + a₁t + a₂t² + a₃t³ in this new list. What happens if you subtract t³ instead?"
+  ],
+  "hint": "Let h(c) be the sum of the coordinates of c. Apply h to B(w)c. If B(w)c = 0, which line must contain c?",
+  "answer": [
+    "Write h for the coordinate sum. Then h(Bc) = (1 + h(w))h(c). Unless h(w) = −1, the equation Bc = 0 forces h(c) = 0 and then c = 0. On the exceptional hyperplane, w is nonzero and Bw = 0. Every kernel vector is a multiple of w.",
+    "When h(w) = −1 every image has coordinate sum zero, and every vector with sum zero is fixed. Thus the range is precisely that three-dimensional hyperplane. For the displayed family the exceptional value is s = −1.",
+    "The polynomial shift has coordinates w = (0,0,0,1). Comparing coefficients gives (a₀, a₁, a₂, (a₃ − a₀ − a₁ − a₂)/2). Subtracting t³ instead makes the fourth polynomial zero. The remaining three are independent."
+  ],
+  "deliver": "Give the dependence for one singular shift and prove that your criterion works in any finite dimension.",
+  "cells": [
+    {
+      "title": "Translate the four columns",
+      "code": "Module[{w = {1, -2, 1, -1}, b, j},\n  b = Transpose[Table[Part[IdentityMatrix[4], j] + w, {j, 1, 4}]];\n  {Det[b], MatrixRank[b], b . w, NullSpace[b]}\n]",
+      "result": "The determinant is zero, the rank is three and w belongs to the kernel. Compare spans if NullSpace chooses another multiple of w."
+    },
+    {
+      "title": "Compare the polynomial coefficients",
+      "code": "Module[{t, a0, a1, a2, a3, b1, b2, b3, b4, p, basis, c},\n  basis = {1, t, t^2, t^3} + t^3;\n  p = a0 + a1*t + a2*t^2 + a3*t^3;\n  c = {b1, b2, b3, b4};\n  Solve[Thread[CoefficientList[Expand[p - c . basis], t] ==\n    ConstantArray[0,4]], c]\n]",
+      "result": "Check the fourth rule against the coefficient of t³. All four basis elements contribute to it."
+    }
+  ],
+  "slug": "bases-and-coordinates",
+  "context": "Solve for coordinates in a difference basis. Add a redundant generator, shift all basis elements by one vector and test the same idea on polynomials. The last experiment passes from abstract basis symbols to rectangular matrices.",
+  "warmup": "For B = (e₁ − e₂, e₂ − e₃, e₃ − e₄, e₄), solve Bc = x with columns in the listed order. Why are the coefficients running totals? Adjoin the vector (1,1,1,1) to the standard basis. Find all representations of x and explain the extra free parameter.",
+  "followup": [
+    {
+      "title": "Change the dimensions of an abstract map",
+      "code": "Module[{b, x, j, k, m, v, small, large, kernel},\n  small = Table[b[j,k],{j,1,5},{k,1,6}];\n  m = Table[b[j,k],{j,1,47},{k,1,25}];\n  v = Table[k^2/3,{k,1,25}];\n  large = Expand[m . (73*v) - 73*(m . v)];\n  kernel = Table[b[j,k],{j,1,3},{k,1,5}];\n  {small . Table[x[k],{k,1,6}], Dimensions[m],\n   Union[large], Dimensions[kernel], 5 - MatrixRank[kernel]}\n]",
+      "result": "The 47 × 25 example tests scaling by 73. In the 3 × 5 example the symbolic rank is generic. Specializing the coefficients can increase nullity. Construct one such specialization."
+    },
+    {
+      "title": "Recover the free coefficients in a spanning list",
+      "code": "Module[{identity, spanning, x, a, b, c, d, s, vars, space, x1, x2, x3, x4},\n  identity = IdentityMatrix[4];\n  spanning = Transpose[Append[identity,{1,1,1,1}]];\n  vars = {a,b,c,d,s};\n  x = {x1,x2,x3,x4};\n  space = {{2,1,0,0,0},{0,0,7,1,0},{0,0,0,0,1}};\n  {Solve[Thread[spanning . vars == x], {a,b,c,d}],\n   MatrixRank[space], NullSpace[Transpose[space]]}\n]",
+      "result": "The fifth coefficient s is arbitrary. For a separate example in five dimensions, impose x₁ = 2x₂ and x₃ = 7x₄. The three displayed rows give a direct sum of lines since coordinates two, four and five recover their coefficients."
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 **Vignon S. Oussa · Bridgewater State University · MATH 698 · Fall 2026**
 
-[Download the Mathematica notebook](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/03-bases-and-coordinates.nb) · [Wolfram Language source](03-bases-and-coordinates.wl) · [Book chapter 3](https://vignonoussa.com/linear-algebra-with-mathematica/#chapter-03) · [All seven notebooks](README.md)
+[Download the Mathematica notebook](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/03-bases-and-coordinates.nb) · [Wolfram Language source](03-bases-and-coordinates.wl) · [Book chapter 3](https://vignonoussa.com/linear-algebra-with-mathematica/#chapter-03) · [All eight notebooks](README.md)
 
 Solve for coordinates in a difference basis. Add a redundant generator, shift all basis elements by one vector and test the same idea on polynomials. The last experiment passes from abstract basis symbols to rectangular matrices.
 

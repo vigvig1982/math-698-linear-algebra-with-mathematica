@@ -2,7 +2,7 @@
 
 **Vignon S. Oussa · Bridgewater State University · MATH 698 · Fall 2026**
 
-[Download the Mathematica notebook](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/06-eigenlines.nb) · [Wolfram Language source](06-eigenlines.wl) · [Book chapter 6](https://vignonoussa.com/linear-algebra-with-mathematica/#chapter-06) · [All seven notebooks](README.md)
+[Download the Mathematica notebook](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/06-eigenlines.nb) · [Wolfram Language source](06-eigenlines.wl) · [Book chapter 6](https://vignonoussa.com/linear-algebra-with-mathematica/#chapter-06) · [All eight notebooks](README.md)
 
 Vary the images of a basis, compute a characteristic polynomial and pair each root with a direction. Compare an exact substitution with what you see in the arrow diagram.
 

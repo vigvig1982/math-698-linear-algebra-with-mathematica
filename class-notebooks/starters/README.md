@@ -19,3 +19,5 @@ The numbers correspond to chapters in *Linear Algebra with Mathematica*. Each ac
 - [Project a ten-dimensional space onto five functions](10-gram-schmidt.nb)
 
 - [Classify the complex normal matrices of order two](12-spectral-theorem.nb)
+
+- [Which real 2 × 2 matrices are positive?](13-positive-operators.nb)

@@ -20,8 +20,33 @@ Module[{m = {{3, 4}, {2, 1}}, v = {1, 0}, t, orbit},
 ]
 ];
 
-(* Rehearse the method on a fixed matrix *)
+(* Reproduce the October discrepancy *)
 Print["07.3   ",
+Module[{m = {{1,1,0},{1,1,0},{0,0,1}}, v = {1,0,0},
+  k, j, t, p, pm},
+  k = Transpose[Table[MatrixPower[m,j] . v,{j,0,2}]];
+  p = t + t^2 - 3*t^3/4;
+  pm = m + MatrixPower[m,2] - 3*MatrixPower[m,3]/4;
+  {k, MatrixRank[k], NullSpace[k], Factor[p],
+   pm . v, pm . {0,0,1}, Eigenvalues[m]}
+]
+];
+
+(* Bring the missing direction into the orbit *)
+Print["07.4   ",
+Module[{m = {{1,1,0},{1,1,0},{0,0,1}}, v = {1,0,1},
+  k, c, t, q},
+  k = Transpose[{v, m . v, m . m . v}];
+  If[Det[k] == 0, {MatrixRank[k], NullSpace[k]},
+    c = LinearSolve[k, MatrixPower[m,3] . v];
+    q = t^3 - c . {1,t,t^2};
+    {k, Det[k], c, Factor[q],
+     Expand[q - Det[t*IdentityMatrix[3] - m]], Eigenvalues[m]}]
+]
+];
+
+(* Rehearse the method on a fixed matrix *)
+Print["07.5   ",
 Module[{a = {{1,1,2},{1,2,1},{2,1,1}}, v = {1,0,0},
   k, c, q, r, j, t},
   k = Transpose[{v, a . v, a . a . v}];
@@ -35,9 +60,9 @@ Module[{a = {{1,1,2},{1,2,1},{2,1,1}}, v = {1,0,0},
 ];
 
 (* Repeat the original random-matrix challenge *)
-Print["07.4   ",
+Print["07.6   ",
 Module[{a, v = {1,0,0}, k, c, t, q, j, result},
-  a = RandomInteger[{1,4},{3,3}];
+  a = RandomInteger[{0,1},{3,3}];
   k = Transpose[Table[MatrixPower[a,j] . v, {j,0,2}]];
   result = If[MatrixRank[k] == 3,
     c = LinearSolve[k, MatrixPower[a,3] . v];

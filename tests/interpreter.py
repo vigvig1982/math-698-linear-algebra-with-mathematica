@@ -58,7 +58,7 @@ console.log(JSON.stringify(programs.map(code=>runWL(code).text)));
         fields = json.loads(actual.replace("{", "[").replace("}", "]").replace("*^", "e"))
         for a, b in zip(fields, reference, strict=True):
             np.testing.assert_allclose(a, b, rtol=2e-9, atol=1e-9)
-    print("Interpreter passed the complete .wl file, 641 edited cases and 60 NumPy comparisons.")
+    print("Interpreter passed the 28 guided examples in content/examples.wl, 641 edited cases and 60 NumPy comparisons.")
 
 
 if __name__ == "__main__":

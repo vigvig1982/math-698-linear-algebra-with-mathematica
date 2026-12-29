@@ -1,6 +1,7 @@
 """Render the four parts, SVG controls, lectures and companion downloads."""
 
 from html import escape
+from .reader_inquiries import index, widget, inquiry, INQUIRIES
 
 from .editor import editor_script, worker_payload
 from .course import (BASE, CHAPTERS, EXAMPLES, LABS, LECTURES, LINKS, PARTS,
@@ -69,7 +70,11 @@ def chapter(ch, part, section):
     opening = '<a class="mini" href="#recordings">Watch the opening recordings →</a>'
     docs = "https://reference.wolfram.com/language/ref/"
     return template(
-        "chapter", **fields, number=number, part=part, section=section,
+        "chapter", **fields, investigation=inquiry(i),
+        prompt_link=f'<a href="#class-{number}" class="nb-jump">Class investigation &nbsp; ↓ &nbsp; {escape(INQUIRIES[i]["title"])}</a>' if i in INQUIRIES else (
+          '<p class="nb-extra">Book extension · Developed from the Fall 2026 course plan</p>' if i in (5,11,14) else ""),
+        prep=experiment(0).replace("Opening experiment","Start in the plane") if i==3 else "",
+        practice_label="Warm-up" if i in INQUIRIES else "Notebook problem", number=number, part=part, section=section,
         opening_lectures=opening if i <= 2 else "", options=options,
         previous_link=previous, next_link=following, experiment_view=experiment(i),
         example_a=example(number + "A", ch["result_a"]),
@@ -118,7 +123,7 @@ def body(nb, wl):
         menu.append(f'<div class="navgroup"><b>{part} &nbsp; {title}</b>' + "".join(links) + "</div>")
         contents.append(f'<section><div class="cap">Part {part}</div><h3>{title}</h3>' + "".join(rows) + "</section>")
     pages = [
-        template("cover", opening=experiment(0), chapter_list="\n".join(contents)),
+        template("cover", opening=widget(0), class_index=index(), chapter_list="\n".join(contents)),
         *lessons, recordings(), template("project", shear=read("templates/shear.html")),
         read("templates/calculator.html"), template("code-lab", controls=read("templates/code-panel.html").rstrip()), resources(nb, wl),
     ]
@@ -137,13 +142,13 @@ def wordpress(nb, wl):
                      f'font-display:swap;src:url("{url}") format("woff2")}}')
     return "\n".join([
         "<!-- wp:html -->", "<style>", *fonts, read("web/book.css"), read("web/compute.css"),
-        read("web/editor.css"), "</style>",
+        read("web/editor.css"), read("web/classroom.css"), "</style>",
         body(nb, wl), "<script>", "(function () {", '"use strict";',
         'const root = document.getElementById("vos-la");',
         "if (!root || root.dataset.ready) return;",
         read("web/plots.js"), read("web/algebra.js"), read("web/examples.js"),
         read("web/workbench.js"), f'const wlWorkerCode = "{payload}";',
-        editor_script(), read("web/reader.js"), "})();", "</script>",
+        editor_script(), read("web/classroom.js"), read("web/reader.js"), "})();", "</script>",
         "<!-- Font credits and licenses", read("assets/FONT-LICENSES.txt"), "-->",
         "<!-- /wp:html -->", "",
     ])

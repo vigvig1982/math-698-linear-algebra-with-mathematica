@@ -1,10 +1,10 @@
-# Seven investigations from MATH 698
+# Eight investigations from MATH 698
 
 **Vignon S. Oussa · Bridgewater State University · MATH 698 · Fall 2026**
 
 What can a single vector tell us about a matrix? When can five functions reproduce a sixth? These questions come from the Mathematica work in *Exploring Linear Algebra with Mathematica*. Each investigation includes the setup, an experiment, a problem to pursue independently and a mathematical argument for comparison.
 
-[Download all seven notebooks and source files](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/MATH_698_Class_Notebooks.zip) · [Open the interactive book](https://vignonoussa.com/linear-algebra-with-mathematica/) · [Fall 2026 syllabus](https://vignonoussa.com/math-698-001-advanced-topics-in-math-fall-2026/)
+[Download all eight notebooks and source files](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/MATH_698_Class_Notebooks.zip) · [Open the interactive book](https://vignonoussa.com/linear-algebra-with-mathematica/) · [Fall 2026 syllabus](https://vignonoussa.com/math-698-001-advanced-topics-in-math-fall-2026/)
 
 For a new class, use the [student notebooks](starters). Each contains a starting cell and questions, with the worked arguments kept in the reference edition. The solutions are public, so change the data or the task for an unseen assessment.
 
@@ -21,6 +21,7 @@ The chapter numbers follow the book. Select a question to read the lesson on Git
 | 09 | [Find a function perpendicular to a polynomial](09-inner-products.md) | [Start .nb](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/starters/09-inner-products.nb) | [Download .nb](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/09-inner-products.nb) | [Read .wl](09-inner-products.wl) |
 | 10 | [Project a ten-dimensional space onto five functions](10-gram-schmidt.md) | [Start .nb](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/starters/10-gram-schmidt.nb) | [Download .nb](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/10-gram-schmidt.nb) | [Read .wl](10-gram-schmidt.wl) |
 | 12 | [Classify the complex normal matrices of order two](12-spectral-theorem.md) | [Start .nb](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/starters/12-spectral-theorem.nb) | [Download .nb](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/12-spectral-theorem.nb) | [Read .wl](12-spectral-theorem.wl) |
+| 13 | [Which real 2 × 2 matrices are positive?](13-positive-operators.md) | [Start .nb](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/starters/13-positive-operators.nb) | [Download .nb](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/13-positive-operators.nb) | [Read .wl](13-positive-operators.wl) |
 
 ## Work through a notebook
 
@@ -30,9 +31,9 @@ The chapter numbers follow the book. Select a question to read the lesson on Git
 
 ## About this edition
 
-These are edited teaching materials. They retain the examples and problems from seven class notebooks. The challenge to recover eigenvalues of a random 3 × 3 matrix and the assignment on projecting ten functions onto five come directly from class. The warm-ups, sample runs, hints and reference arguments include new material for independent study.
+These are edited teaching materials. They retain the examples and problems from nine source notebooks. Chapter 7 combines two versions of the operator lesson. Chapter 13 begins with the positive operator problem and extends the study to polar decomposition. The challenge to recover eigenvalues of a random 3 × 3 matrix and the assignment on projecting ten functions onto five come directly from class. The warm-ups, sample runs, hints and reference arguments include new material for independent study.
 
-The edits replace previous-output references with named quantities, separate fresh draws from fixed examples and correct algebra where needed. In particular, a polynomial relation for one vector need not hold on the full space. Chapter 7 explains how to check that the orbit spans.
+The edits replace previous-output references with named quantities, separate fresh draws from fixed examples and correct algebra where needed. In particular, a polynomial relation for one vector need not hold on the full space. Chapter 7 retains the October calculation that produces −2/3, explains the discrepancy and recovers the missing eigenvalue 1. Chapter 13 introduces a universal quantifier to test the quadratic form in every direction.
 
 The notebook inputs were checked against the paired source files. Key calculations were checked independently. The new Mathematica cells still need a run in an activated Wolfram kernel. The browser lab in the book supports a smaller set of commands.
 

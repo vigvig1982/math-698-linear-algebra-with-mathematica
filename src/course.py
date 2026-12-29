@@ -46,6 +46,9 @@ blocks = re.findall(r'^Print\["(\d\d[AB])   ",\n(Module\[.*?^\])\n\];$', WOLFRAM
 if [key for key, _ in blocks] != [f"{i:02}{k}" for i in range(1, 15) for k in "AB"]:
     raise ValueError("Expected 28 ordered Module blocks, from 01A through 14B")
 EXAMPLES = dict(blocks)
+from .inquiries import INQUIRIES, additions, code_order
+COMPANION = WOLFRAM + additions()
+ALL_INPUTS = code_order(CHAPTERS, EXAMPLES)
 
 
 def check_inputs():

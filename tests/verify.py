@@ -8,7 +8,7 @@ from zipfile import ZipFile
 
 from lxml import html
 
-from src.course import BASE, EXAMPLES, LINKS, ROOT, ZIP_NAME
+from src.course import ALL_INPUTS, BASE, EXAMPLES, LINKS, ROOT, ZIP_NAME
 from tests.mathematics import check_math
 
 
@@ -70,7 +70,7 @@ def main():
     assert len(doc.xpath('//article[@data-index]')) == 14
     assert doc.xpath("//video/@src") == LINKS["films"]
     assert LINKS["repository"] in doc.xpath("//a/@href")
-    assert [tag.text_content() for tag in doc.xpath("//pre/code")] == list(EXAMPLES.values())
+    assert [tag.text_content() for tag in doc.xpath('//div[contains(@class,"snippet")]/pre/code')] == list(EXAMPLES.values())
     check_downloads(doc, {name: data for name, data in members.items() if not name.endswith(".html")})
     card = parse((folder / "spring-archive.html").read_text("utf-8"))
     check_downloads(card, {ZIP_NAME: (folder / ZIP_NAME).read_bytes()})
@@ -100,8 +100,8 @@ def main():
     balanced(nb)
     balanced(wl)
     cells = [line for line in nb.splitlines() if line.startswith("Cell[BoxData[")]
-    assert len(cells) == 28
-    for line, (label, code) in zip(cells, EXAMPLES.items(), strict=True):
+    assert len(cells) == len(ALL_INPUTS)
+    for line, (label, code) in zip(cells, ALL_INPUTS.items(), strict=True):
         strings = re.findall(r'"(?:[^"\\]|\\.)*"', line)
         assert strings[-1] == '"Input"'
         assert "".join(json.loads(s) for s in strings[:-1]) == "".join(code.split()), label
@@ -109,7 +109,10 @@ def main():
         balanced(code)
     for marker in ("CellChangeTimes", "ExpressionUUID", "NotebookFileOutline", "file:///", "C:\\Users\\"):
         assert all(marker.encode() not in data for data in members.values())
-    print("14 chapters, 15 experiments, 3 media references, 28 matching examples and all downloads verified.")
+    assert len(doc.xpath('//*[@data-inquiry]')) == 9
+    assert len(doc.xpath('//section[@class="nb-work"]')) == 8
+    assert [e.text_content() for e in doc.xpath('//div[@class="nb-code"]/pre/code')] == [v for k,v in ALL_INPUTS.items() if k not in EXAMPLES]
+    print("14 chapters, 8 class investigations, 3 media references,",len(ALL_INPUTS),"matching examples and all downloads verified.")
     check_math()
 
 

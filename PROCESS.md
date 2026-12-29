@@ -6,7 +6,7 @@
 
 Vignon S. Oussa developed *Linear Algebra with Mathematica* in collaboration with his student **Emma Williams**. The course was **MATH 698-001, Fall 2026**, taught by Vignon S. Oussa at Bridgewater State University. Spring 2027 is where readers find the archive. The original [course outline](https://vignonoussa.com/math-698-001-advanced-topics-in-math-fall-2026/) supplied the sequence of topics. The [opening tutorial and recordings](https://vignonoussa.com/real-and-complex-scalars-vector-space-and-subspace-examples-polynomial-spaces-and-coordinate-lists/) supplied the first two chapters.
 
-The instructor’s seven teaching notebooks and presentation provided examples, notation and questions. OpenAI Codex assisted with reviewing that material, adapting the exposition, writing the interactive diagrams, browser calculations and worked examples, and building and testing the public edition. New practice material, four extension chapters and the final investigation were developed for the ebook. The public source starts with the edited lessons so that the book can be rebuilt without the instructor’s private teaching directory.
+The instructor’s nine teaching notebooks and presentation provided examples, notation and questions. OpenAI Codex assisted with reviewing that material, adapting the exposition, writing the interactive diagrams, browser calculations and worked examples, and building and testing the public edition. New practice material, three extension chapters, a polar decomposition section and the final investigation were developed for the ebook. The public source starts with the edited lessons so that the book can be rebuilt without the instructor’s private teaching directory.
 
 | Chapter | Teaching source or extension | What students investigate |
 | --- | --- | --- |
@@ -16,20 +16,20 @@ The instructor’s seven teaching notebooks and presentation provided examples, 
 | 4 | Linear operators notebook | Injectivity, range, nullity and free parameters |
 | 5 | Extension | The same reflection in two bases |
 | 6 | Eigenvalues notebook | Invariant directions and the two exact eigenlines |
-| 7 | Calculus of operators notebook | Annihilating polynomials and repeated eigenvalues |
+| 7 | Calculus of operators and the October 20 and 22 notebook | Annihilating polynomials, repeated eigenvalues and a binary matrix whose orbit misses an eigenvalue |
 | 8 | Operator polynomials presentation | Invariant flags and the role of the scalar field |
 | 9 | Inner product notebook | Complex conjugation, integrals and angles between functions |
 | 10 | Gram–Schmidt notebook | Projection, orthogonality and a zero residual |
 | 11 | Extension | Least squares, residuals and adjoints |
 | 12 | Spectral theorem notebook | Normality and orthogonal diagonalization |
-| 13 | Extension | Positive factors and polar decomposition |
+| 13 | Positive operators notebook and an extension | Real positive matrices, square roots and polar decomposition |
 | 14 | Extension | Singular values and the error of a rank-one approximation |
 
 The capstone uses the family $B(t)=\begin{pmatrix}2&t\\0&2\end{pmatrix}$. Its characteristic polynomial stays fixed. The eigenspace dimension drops from two to one away from zero. Students derive the singular values, draw ellipses and explain why the area stays fixed.
 
 ## 2. Separate private material from public inputs
 
-During preparation the notebooks were read as text. A cell inventory provided headings, short passages and input previews. The presentation supplied headings and explanatory text after scripts, styles and SVG markup were removed. These previews supported editorial review. They were never published as a dump of the teaching folder.
+The October class notebook and the December positive operators notebook were read in Wolfram Cloud without changing them. The other seven notebooks were read as text. A cell inventory provided headings, short passages and input previews. The presentation supplied headings and explanatory text after scripts, styles and SVG markup were removed. These previews supported editorial review. They were never published as a dump of the teaching folder.
 
 [tools/review_sources.py](tools/review_sources.py) provides a cleaned, optional version of that review step. It accepts explicit paths and never evaluates the supplied code. The extraction is approximate. Nested boxes, typesetting and graphics require manual interpretation. To see how it works on the **public** companion file, install the test dependencies below and run the following once.
 
@@ -41,9 +41,13 @@ The output goes into an ignored `review/` directory. The command refuses to over
 
 ## 3. Create a single editable source for each item
 
+The eight [investigations](content/inquiries/) combine overlapping sources by chapter. The October binary example retains the polynomial with roots 0, 2 and −2/3. The edited solution distinguishes a redundant factor from a missing direction. Chapter 13 retains the real classification and the final square-root problem. Its solution adds a universal quantifier and treats a zero diagonal entry separately.
+
+The [classroom models](web/classroom.js) drive the eight experiments and the projection on the cover. Run `python classwork.py` to produce the standalone reference notebooks, student workbooks, Markdown lessons, Wolfram scripts and collection ZIP. The [workbook writer](starter.py) supplies the starting cells.
+
 - [content/chapters.json](content/chapters.json) gives each chapter an integer ID, prompts, two worked explanations, expected results, a zero-based answer index, feedback, a proof problem, a hint, a solution and a short origin label.
 - [content/examples.wl](content/examples.wl) contains labeled `Print` wrappers from `01A` through `14B`. Each wraps an independent `Module`. This file supplies the original code for all three formats. When a formula or an adjustable value changes, update its browser model too. Keep the labels, the newline before each module and the closing square brackets on their own lines. The build checks the complete order.
-- [content/experiments.json](content/experiments.json) defines each control’s starting value, limits and step. Experiment 0 is the cover. Experiments 1–14 match the chapters. [web/plots.js](web/plots.js) computes and draws their SVG geometry and returns a numerical caption. The plots use browser arithmetic. Chapter 9 uses 2,000 midpoint samples for an approximation. The chapter text explains the mathematical argument separately.
+- [content/experiments.json](content/experiments.json) defines each control’s starting value, limits and step. Experiment 0 is the plane warm-up in Chapter 3. The cover now draws on Chapter 10. Experiments 1–14 match the chapters. [web/plots.js](web/plots.js) computes and draws their SVG geometry and returns a numerical caption. The plots use browser arithmetic. Chapter 9 uses 2,000 midpoint samples for an approximation. The chapter text explains the mathematical argument separately.
 - [content/lectures.json](content/lectures.json) gives the title, duration, chapter and before/after questions for each video. [content/links.json](content/links.json) holds the public addresses. The videos load on demand. The reader pauses recordings when a student leaves that section.
 - [web/reader.js](web/reader.js) controls navigation, keyboard search, reset, self-check feedback, copying code, printing and note export. Text in the notes fields stays in the current tab until exported. The book has no grading service or account requirement.
 - [templates](templates/) contains the HTML, including the cover, resources and final project. [web/book.css](web/book.css) controls the responsive and print layouts. The two font files and their notices are in [assets](assets/).
@@ -88,7 +92,7 @@ python build.py
 
 [build.py](build.py) writes only to `build/`. It reads the validated data in [src/course.py](src/course.py), constructs the notebook using [src/notebook.py](src/notebook.py) and assembles the reader with [src/book.py](src/book.py).
 
-1. Extract the 28 module bodies. The same expressions appear in the HTML code blocks and Mathematica input cells. The plain script remains readable as written.
+1. Extract the 28 guided module bodies and add 27 Mathematica cells from the investigations. The same expressions appear in the HTML code blocks and Mathematica input cells. The plain script remains readable as written.
 2. Tokenize the examples and group matching brackets into `RowBox` expressions. Create a fresh text-format `Notebook` with input cells, prompts and explanations. The converter supports the syntax used here. It is a limited writer for these examples.
 3. Escape lesson text, render the templates and include the JavaScript, styles, fonts and font notices. Embed the notebook and script as base64 downloads. The reader turns them into file links locally.
 4. Wrap the WordPress block in a standalone HTML document. Write the HTML, notebook and script into a ZIP in a fixed order with a fixed file date and permissions. The three video files stay online.
@@ -113,6 +117,7 @@ python -m pip install -r requirements-test.txt
 python -m tests.verify
 python -m tests.engine
 python -m tests.interpreter
+python tests/check_class_math.py
 npm install
 npx playwright install chromium
 npm test
@@ -120,14 +125,16 @@ npm test
 
 An existing Chrome installation can be selected with the `CHROME_PATH` environment variable in place of installing Chromium. The browser suite disables network access for the test page.
 
-- [tests/verify.py](tests/verify.py) checks both manifests and both ZIPs, compares rebuilt members byte for byte with the archived edition and reconstructs the notebook input tokens to check them against all 28 modules. It checks local fragment targets, embedded downloads and public media addresses. Compression libraries can produce different ZIP bytes, so compare the extracted files across environments.
+- [tests/verify.py](tests/verify.py) checks both manifests and both ZIPs, compares rebuilt members byte for byte with the archived edition and reconstructs the notebook input tokens to check them against all 55 modules. It checks local fragment targets, embedded downloads and public media addresses. Compression libraries can produce different ZIP bytes, so compare the extracted files across environments.
 - [tests/mathematics.py](tests/mathematics.py) checks selected calculations from all 14 chapters independently with NumPy. Examples include 256 real matrices for normality, 50,000 midpoint samples for the two integrals and 81 shear parameters for the capstone. These numerical checks supplement the written proofs.
 - [tests/engine.py](tests/engine.py) feeds 250 deterministic real matrices to the same JavaScript used in the book. It checks ranks, solution residuals, kernel bases, determinants, inverses, singular values, reconstruction and the leading approximation against NumPy. It also checks 81 shears and reference results for all 28 default lessons. Set the environment variable `NODE` to the Node executable if needed.
-- [tests/interpreter.py](tests/interpreter.py) executes the whole Wolfram script in the course interpreter, runs 641 edited versions of the chapter examples and compares 60 additional matrix programs with NumPy. The [editor tests](tests/editor.cjs) exercise typing, all 28 examples, user-defined functions, invalid inputs, worker output, offline plots, draft recovery and downloads in the actual browser.
+- [tests/interpreter.py](tests/interpreter.py) executes the 28 examples from `content/examples.wl` in the course interpreter, runs 641 edited versions of the chapter examples and compares 60 additional matrix programs with NumPy. The [editor tests](tests/editor.cjs) exercise typing, all 28 examples, user-defined functions, invalid inputs, worker output, offline plots, draft recovery and downloads in the actual browser.
 - [tests/browser.cjs](tests/browser.cjs) checks 641 input settings across the 28 examples with other fields at their defaults, invalid entries, resets, calculation downloads, the matrix lab and all 41 shear slider positions. It also checks chapter search, quiz feedback, hints, solutions, note export, code copying, 824 individual slider positions, reset behavior, print visibility and layouts from 320 to 1,350 pixels. It verifies the archive card and compares the downloaded ZIP bytes with the build. Preview files stay in `build/`.
 - The initial public review also started each of the three recordings and verified playback. Repeat that check online if a video link changes.
 
-**Wolfram validation boundary.** The preparation machine did not have an activated Wolfram kernel. The structural and independent numerical checks do not establish that every cell executes in Mathematica. To complete that runtime check, open the released notebook in an activated installation, start a fresh kernel, evaluate the 28 inputs in order and compare them with the corresponding “What to expect” paragraphs. Then evaluate the `.wl` script in a fresh kernel and compare labels 01A–14B. Equivalent exact forms or sign choices for singular vectors may differ.
+[Classroom checks](tests/classroom.cjs) test the eight interactive activities, including the two October orbits and the positive square root. The [independent calculations](tests/check_class_math.py) include all 1,331 symmetric matrices in the slider range.
+
+**Wolfram validation boundary.** The preparation machine did not have an activated Wolfram kernel. The structural and independent numerical checks do not establish that every cell executes in Mathematica. To complete that runtime check, open the released notebook in an activated installation, start a fresh kernel, evaluate the 55 inputs in order and compare them with the corresponding “What to expect” paragraphs. Then evaluate the `.wl` script in a fresh kernel and compare the 28 labels 01A–14B and the additional cells marked N. Equivalent exact forms or sign choices for singular vectors may differ.
 
 ## 6. Restore the archive or publish a revision
 
