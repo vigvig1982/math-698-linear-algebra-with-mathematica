@@ -1,0 +1,25 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["Can one vector reveal every eigenvalue?", "Title"],
+Cell["Linear Algebra with Mathematica \:00b7 Class investigation 07", "Subtitle"],
+Cell["Name __________________________       Date __________________", "Text"],
+Cell["Read the questions first. Make a prediction before evaluating the starting cell. Work inside its Module or extend a copy in a new input cell. Record any random draw as a fixed example before testing it.", "Text"],
+Cell["Starting question", "Section"],
+Cell["Compare A with rows (2,1), (0,3) and B with rows (2,1), (0,2). Compute A\:00b2 \:2212 5A + 6I, B \:2212 2I and (B \:2212 2I)\:00b2. What can you deduce from the values of a polynomial at the eigenvalues alone?", "Text"],
+Cell["Investigation", "Section"],
+Cell["Generate an integer matrix of order three and recover its eigenvalues from a dependence among successive images of one vector. Save Eigenvalues for the last line. The essential question is when your chosen vector sees the whole space.", "Text"],
+Cell["K = [ v   Av   A\:00b2v ]        Kc = A\:00b3v", "Text"],
+Cell["1. First revisit the class matrix M with rows (3,4) and (2,1). The notebook writes p(t) = 1 + 4t/5 \:2212 t\:00b2/5. Explain why p(M)v = 0 for v = e\:2081. Find a separate eigenvector for each root. Could this same v serve for both?", "Text"],
+Cell["2. For a 3 \:00d7 3 draw A, form K. When K is invertible, solve for c and set q(t) = t\:00b3 \:2212 c\:2083t\:00b2 \:2212 c\:2082t \:2212 c\:2081. Why does q(A) kill a basis? Prove that this cubic is the characteristic polynomial.", "Text"],
+Cell["3. Keep A fixed and change v. If K loses rank, identify the first dependence. Decide which roots you can justify. Repeat with a fresh random matrix, recording both A and v so another reader can reproduce the experiment.", "Text"],
+Cell["In your notebook   Submit a successful recovery and a failed attempt. Explain the rank test, include the polynomial and compare the roots with Mathematica\:2019s final check.", "Text"],
+Cell["My prediction", "Section"],
+Cell["Which case should be exceptional? Why?", "Text"],
+Cell["My calculations", "Section"],
+Cell[BoxData[RowBox[{"Module","[",RowBox[{RowBox[{"{",RowBox[{"a",",","v","=",RowBox[{"{",RowBox[{"1",",","0",",","0"}],"}"}]}],"}"}],",","a","=",RowBox[{"RandomInteger","[",RowBox[{RowBox[{"{",RowBox[{"1",",","4"}],"}"}],",",RowBox[{"{",RowBox[{"3",",","3"}],"}"}]}],"]"}],";",RowBox[{"{",RowBox[{"a",",","v",",","a",".","v"}],"}"}]}],"]"}]], "Input"],
+Cell["Evidence and argument", "Section"],
+Cell["Explain the calculation. State a general claim with its hypotheses. Give a proof or find a counterexample. Distinguish a numerical check from an exact conclusion.", "Text"],
+Cell["Reproducibility check", "Section"],
+Cell["Save your work under a new name. Restart the kernel and evaluate the cells in order. Check that every symbol is defined, every plot is labeled and every stated result can be reproduced.", "Text"],
+Cell["Adapted from the teaching notebooks of Vignon S. Oussa, Bridgewater State University, MATH 698, Fall 2026.", "SmallText"]
+}, WindowTitle -> "Investigation 07-operator-polynomials", StyleDefinitions -> "Default.nb"]

@@ -1,0 +1,25 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["From moving arrows to an exact eigenline", "Title"],
+Cell["Linear Algebra with Mathematica \:00b7 Class investigation 06", "Subtitle"],
+Cell["Name __________________________       Date __________________", "Text"],
+Cell["Read the questions first. Make a prediction before evaluating the starting cell. Work inside its Module or extend a copy in a new input cell. Record any random draw as a fixed example before testing it.", "Text"],
+Cell["Starting question", "Section"],
+Cell["For the matrix with rows (1,2) and (1,3), begin with an arrow through (1,m). Its image is (1 + 2m, 1 + 3m). Before solving the equation, predict the signs of the slopes of the two invariant lines.", "Text"],
+Cell["Investigation", "Section"],
+Cell["In the notebook, two arrows show the standard basis and two more show where a matrix sends them. Start with the picture. If both basis arrows move off their own lines, could some other line still map into itself?", "Text"],
+Cell["A(x,y) = (ax + by, cx + dy)", "Text"],
+Cell["1. Change the four entries. Describe each image as a column. Before computing a root, find a matrix that preserves every line and one that preserves no real line.", "Text"],
+Cell["2. Return to A with rows (1,2) and (1,3). Write a candidate direction as v = (1,m). Eliminate \:03bb from Av = \:03bbv. Then recover \:03bb from each slope and check both coordinates exactly.", "Text"],
+Cell["3. Explain the direction that a slope misses. Construct a matrix with exactly one invariant line and make that line vertical. What would a search over all finite slopes report?", "Text"],
+Cell["In your notebook   Save one picture and the exact equations it suggests. Distinguish the slope of an eigenline from its eigenvalue.", "Text"],
+Cell["My prediction", "Section"],
+Cell["Which case should be exceptional? Why?", "Text"],
+Cell["My calculations", "Section"],
+Cell[BoxData[RowBox[{"Module","[",RowBox[{RowBox[{"{",RowBox[{"a","=",RowBox[{"{",RowBox[{RowBox[{"{",RowBox[{"1",",","2"}],"}"}],",",RowBox[{"{",RowBox[{"1",",","3"}],"}"}]}],"}"}],",","m",",","v"}],"}"}],",","v","=",RowBox[{"{",RowBox[{"1",",","m"}],"}"}],";",RowBox[{"{",RowBox[{"v",",","a",".","v"}],"}"}]}],"]"}]], "Input"],
+Cell["Evidence and argument", "Section"],
+Cell["Explain the calculation. State a general claim with its hypotheses. Give a proof or find a counterexample. Distinguish a numerical check from an exact conclusion.", "Text"],
+Cell["Reproducibility check", "Section"],
+Cell["Save your work under a new name. Restart the kernel and evaluate the cells in order. Check that every symbol is defined, every plot is labeled and every stated result can be reproduced.", "Text"],
+Cell["Adapted from the teaching notebooks of Vignon S. Oussa, Bridgewater State University, MATH 698, Fall 2026.", "SmallText"]
+}, WindowTitle -> "Investigation 06-eigenlines", StyleDefinitions -> "Default.nb"]

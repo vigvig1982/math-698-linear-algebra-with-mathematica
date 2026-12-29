@@ -1,0 +1,26 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["Recover a map from four images", "Title"],
+Cell["Linear Algebra with Mathematica \:00b7 Class investigation 04", "Subtitle"],
+Cell["Name __________________________       Date __________________", "Text"],
+Cell["Read the questions first. Make a prediction before evaluating the starting cell. Work inside its Module or extend a copy in a new input cell. Record any random draw as a fixed example before testing it.", "Text"],
+Cell["Starting question", "Section"],
+Cell["In bases e\:2081,\:2026,e\:2084 and f\:2081,\:2026,f\:2085 write T(e\:2096) = \:2211\:2c7c A\:2c7c\:2096 f\:2c7c. First use the four columns of the 4 \:00d7 4 identity and append a row of ones. Explain which target coordinate is forced by the others. Then switch to the matrix recorded in class.", "Text"],
+Cell["Investigation", "Section"],
+Cell["In class, a random draw supplied the coefficients of four abstract images T(e\:2096) in a basis f\:2081, \:2026, f\:2085. Here is that draw. Read it by columns. For instance, T(e\:2081) = 2f\:2081 + 3f\:2082 \:2212 2f\:2083 \:2212 3f\:2084 + 2f\:2085.", "Text"],
+Cell["T(\:03b1\:2081e\:2081 + \:22ef + \:03b1\:2084e\:2084) = \:2211\:2c7c (A\:03b1)\:2c7c f\:2c7c", "Text"],
+Cell["A =\n  2    2    1    0\n  3    2   -3    3\n -2   -3    0   -1\n -3    2    1    3\n  2    0    0    0", "Text"],
+Cell["1. Build \:2211\:2096 \:03b1\:2096T(e\:2096) in Mathematica. Extract the coefficient of each f\:2c7c and set all five equal to zero. Which property of the f\:2c7c makes this an equivalent problem?", "Text"],
+Cell["2. Find a nonzero y such that A\:1d40y = 0. Use it to give a necessary and sufficient condition on b for Ax = b. Is f\:2085 in the range?", "Text"],
+Cell["3. Draw another 5 \:00d7 4 matrix with integer entries from \:22123 through 3. Then deliberately replace the last column by the sum of the first two. Predict how the kernel changes. Which conclusion about surjectivity survives every draw?", "Text"],
+Cell["In your notebook   Keep the matrix you generated. Explain one successful preimage calculation and give one impossible target with a proof.", "Text"],
+Cell["My prediction", "Section"],
+Cell["Which case should be exceptional? Why?", "Text"],
+Cell["My calculations", "Section"],
+Cell[BoxData[RowBox[{"Module","[",RowBox[{RowBox[{"{","a","}"}],",","a","=",RowBox[{"{",RowBox[{RowBox[{"{",RowBox[{"2",",","2",",","1",",","0"}],"}"}],",",RowBox[{"{",RowBox[{"3",",","2",",","-","3",",","3"}],"}"}],",",RowBox[{"{",RowBox[{"-","2",",","-","3",",","0",",","-","1"}],"}"}],",",RowBox[{"{",RowBox[{"-","3",",","2",",","1",",","3"}],"}"}],",",RowBox[{"{",RowBox[{"2",",","0",",","0",",","0"}],"}"}]}],"}"}],";",RowBox[{"{",RowBox[{RowBox[{"Dimensions","[","a","]"}],",",RowBox[{"Transpose","[","a","]"}]}],"}"}]}],"]"}]], "Input"],
+Cell["Evidence and argument", "Section"],
+Cell["Explain the calculation. State a general claim with its hypotheses. Give a proof or find a counterexample. Distinguish a numerical check from an exact conclusion.", "Text"],
+Cell["Reproducibility check", "Section"],
+Cell["Save your work under a new name. Restart the kernel and evaluate the cells in order. Check that every symbol is defined, every plot is labeled and every stated result can be reproduced.", "Text"],
+Cell["Adapted from the teaching notebooks of Vignon S. Oussa, Bridgewater State University, MATH 698, Fall 2026.", "SmallText"]
+}, WindowTitle -> "Investigation 04-kernels-and-range", StyleDefinitions -> "Default.nb"]

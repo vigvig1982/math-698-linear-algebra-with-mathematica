@@ -8,6 +8,17 @@ Bridgewater State University · MATH 698 · Fall 2026
 
 [![The opening experiment shows two vectors and the parallelogram they span. Its signed area changes as the height slider moves.](assets/cover.jpg)](https://vignonoussa.com/linear-algebra-with-mathematica/)
 
+## Work through the [seven class notebooks](class-notebooks/README.md)
+
+[Download all seven notebooks and Wolfram Language files](https://github.com/vigvig1982/math-698-linear-algebra-with-mathematica/raw/refs/heads/main/class-notebooks/MATH_698_Class_Notebooks.zip) or read the lessons directly on GitHub. For classroom use, [start with the seven student workbooks](class-notebooks/starters).
+
+- **Bases and linear maps.** [Translate a basis and find the exceptional shifts](class-notebooks/03-bases-and-coordinates.md), then [recover a linear map from the four images recorded in class](class-notebooks/04-kernels-and-range.md).
+- **Eigenvalues and operators.** [Follow an arrow and its image](class-notebooks/06-eigenlines.md). [Recover the eigenvalues of a random 3 × 3 matrix](class-notebooks/07-operator-polynomials.md) and find a starting vector that hides some of them.
+- **Geometry of functions.** [Construct a polynomial orthogonal to a prescribed one](class-notebooks/09-inner-products.md). [Compute the projection from ten functions onto five](class-notebooks/10-gram-schmidt.md) and plot the residual.
+- **Spectral theorem.** [Classify complex normal matrices of order two](class-notebooks/12-spectral-theorem.md) and check the eigenbasis of a matrix chosen in class.
+
+These edited materials pair the classroom questions with reproducible calculations, hints and mathematical arguments. The original 14-chapter book and its bundled downloads remain available below.
+
 ## Start with a question
 
 When do the vectors $(2,1)$ and $(1,s)$ fail to span the plane? Move the height slider on the cover. Find the value of $s$ where the parallelogram collapses, then explain why the determinant $2s-1$ changes sign there.

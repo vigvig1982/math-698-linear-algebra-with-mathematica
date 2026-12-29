@@ -1,0 +1,26 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["Project a ten-dimensional space onto five functions", "Title"],
+Cell["Linear Algebra with Mathematica \:00b7 Class investigation 10", "Subtitle"],
+Cell["Name __________________________       Date __________________", "Text"],
+Cell["Read the questions first. Make a prediction before evaluating the starting cell. Work inside its Module or extend a copy in a new input cell. Record any random draw as a fixed example before testing it.", "Text"],
+Cell["Starting question", "Section"],
+Cell["Project (0,1) onto the line spanned by (\:22122,3). Draw the two summands and show that their dot product vanishes. Repeat the construction for a randomly chosen pair. What happens if the vectors are parallel or the first one is zero?", "Text"],
+Cell["Investigation", "Section"],
+Cell["Begin where the notebook begins its function experiment. On [0,1] take f(t) = t exp(t), g(t) = t cos(t) and h(t) = t\:00b2 sin(t). Use the integral of the product as the inner product. Orthonormalize f and g. How much work remains to project every combination af + bg + ch onto their span?", "Text"],
+Cell["\:03c6\:2096(t) = (\:22121)\:1d4f t\:1d4f cos(2\:03c0t/k) sin(2\:03c0t/k),   1 \:2264 k \:2264 10", "Text"],
+Cell["For the homework, take V to be the real span of all ten functions above. Let U be the span of \:03c6\:2081, \:03c6\:2083, \:03c6\:2085, \:03c6\:2087 and \:03c6\:2089. Compute the orthogonal projection from V onto U and plot elements of both spaces. The index selects a function. It says nothing about orthogonality.", "Text"],
+Cell["1. Prove that the list really has ten independent functions. For the three-function warm-up, express the projection using only f, g and the projection of h.", "Text"],
+Cell["2. Compute the images of all ten \:03c6\:2096. Which five columns of your coordinate matrix can you write down in advance? Predict the image of \:03c6\:2082 before plotting it.", "Text"],
+Cell["3. Compare v, its projection and their difference. Test all five inner products of the residual with the generators of U. Prove idempotence and explain why this is the unique closest point in U.", "Text"],
+Cell["In your notebook   Give the full coordinate map and two plots, one for v and Pv and one for the residual on its own scale. Include the five orthogonality tests and the argument for uniqueness.", "Text"],
+Cell["My prediction", "Section"],
+Cell["Which case should be exceptional? Why?", "Text"],
+Cell["My calculations", "Section"],
+Cell[BoxData[RowBox[{"Module","[",RowBox[{RowBox[{"{",RowBox[{"s",",","k",",","t"}],"}"}],",","s","=",RowBox[{"Table","[",RowBox[{RowBox[{"(",RowBox[{"-","1"}],")"}],"^","k","*","t","^","k","*",RowBox[{"Cos","[",RowBox[{"2","*","Pi","*","t","/","k"}],"]"}],"*",RowBox[{"Sin","[",RowBox[{"2","*","Pi","*","t","/","k"}],"]"}],",",RowBox[{"{",RowBox[{"k",",","1",",","10"}],"}"}]}],"]"}],";",RowBox[{"Plot","[",RowBox[{RowBox[{"Evaluate","[",RowBox[{"Part","[",RowBox[{"s",",",RowBox[{"{",RowBox[{"1",",","2",",","3"}],"}"}]}],"]"}],"]"}],",",RowBox[{"{",RowBox[{"t",",","0",",","1"}],"}"}],",","PlotRange","->","All"}],"]"}]}],"]"}]], "Input"],
+Cell["Evidence and argument", "Section"],
+Cell["Explain the calculation. State a general claim with its hypotheses. Give a proof or find a counterexample. Distinguish a numerical check from an exact conclusion.", "Text"],
+Cell["Reproducibility check", "Section"],
+Cell["Save your work under a new name. Restart the kernel and evaluate the cells in order. Check that every symbol is defined, every plot is labeled and every stated result can be reproduced.", "Text"],
+Cell["Adapted from the teaching notebooks of Vignon S. Oussa, Bridgewater State University, MATH 698, Fall 2026.", "SmallText"]
+}, WindowTitle -> "Investigation 10-gram-schmidt", StyleDefinitions -> "Default.nb"]

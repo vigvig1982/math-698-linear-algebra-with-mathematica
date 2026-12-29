@@ -1,0 +1,25 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["Find a function perpendicular to a polynomial", "Title"],
+Cell["Linear Algebra with Mathematica \:00b7 Class investigation 09", "Subtitle"],
+Cell["Name __________________________       Date __________________", "Text"],
+Cell["Read the questions first. Make a prediction before evaluating the starting cell. Work inside its Module or extend a copy in a new input cell. Record any random draw as a fixed example before testing it.", "Text"],
+Cell["Starting question", "Section"],
+Cell["Take \:27e8x,y\:27e9 = \:2211\:2c7c x\:2c7c conjugate(y\:2c7c). Why is the ordinary dot product of (1,i) with itself a poor test for length? Next take f(t) = t\:00b2 and g(t) = t cos(t). Find the angle from the integral inner product on [0,1] and explain why the integral uses the entire interval.", "Text"],
+Cell["Investigation", "Section"],
+Cell["The notebook moves from complex coordinate lists to an angle between curves. It then reverses the question. Given the alternating polynomial below, can you design a nonzero function perpendicular to it? Use the real integral inner product on [0,1].", "Text"],
+Cell["p(t) = 1 \:2212 t + t\:00b2 \:2212 t\:00b3 + \:22ef + t\:2078 \:2212 t\:2079", "Text"],
+Cell["1. Plot p. Explain why it is positive on [0,1) without relying on the plot. Predict whether any nonzero polynomial that stays nonnegative on [0,1] can be orthogonal to p.", "Text"],
+Cell["2. Try g(t) = t \:2212 a. Choose a by integrating exactly. Repeat with t\:00b2 \:2212 b, then describe every polynomial of degree at most two that is orthogonal to p.", "Text"],
+Cell["3. Return to the notebook\:2019s vector experiment. For nonzero real vectors u,v in the plane, classify the stationary configurations of F = (u\:00b7v)\:00b2/(\:2016u\:2016\:00b2\:2016v\:2016\:00b2). Why does scaling either vector change nothing?", "Text"],
+Cell["In your notebook   Write an exact integral equal to zero. Mark where the integrand changes sign and explain how the positive and negative contributions cancel.", "Text"],
+Cell["My prediction", "Section"],
+Cell["Which case should be exceptional? Why?", "Text"],
+Cell["My calculations", "Section"],
+Cell[BoxData[RowBox[{"Module","[",RowBox[{RowBox[{"{",RowBox[{"p",",","t",",","k"}],"}"}],",","p","=",RowBox[{"Sum","[",RowBox[{RowBox[{"(",RowBox[{"-","1"}],")"}],"^","k","*","t","^","k",",",RowBox[{"{",RowBox[{"k",",","0",",","9"}],"}"}]}],"]"}],";",RowBox[{"{",RowBox[{"p",",",RowBox[{"Plot","[",RowBox[{"p",",",RowBox[{"{",RowBox[{"t",",","0",",","1"}],"}"}]}],"]"}]}],"}"}]}],"]"}]], "Input"],
+Cell["Evidence and argument", "Section"],
+Cell["Explain the calculation. State a general claim with its hypotheses. Give a proof or find a counterexample. Distinguish a numerical check from an exact conclusion.", "Text"],
+Cell["Reproducibility check", "Section"],
+Cell["Save your work under a new name. Restart the kernel and evaluate the cells in order. Check that every symbol is defined, every plot is labeled and every stated result can be reproduced.", "Text"],
+Cell["Adapted from the teaching notebooks of Vignon S. Oussa, Bridgewater State University, MATH 698, Fall 2026.", "SmallText"]
+}, WindowTitle -> "Investigation 09-inner-products", StyleDefinitions -> "Default.nb"]

@@ -1,0 +1,26 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["Classify the complex normal matrices of order two", "Title"],
+Cell["Linear Algebra with Mathematica \:00b7 Class investigation 12", "Subtitle"],
+Cell["Name __________________________       Date __________________", "Text"],
+Cell["Read the questions first. Make a prediction before evaluating the starting cell. Work inside its Module or extend a copy in a new input cell. Record any random draw as a fixed example before testing it.", "Text"],
+Cell["Starting question", "Section"],
+Cell["For a real 2 \:00d7 2 matrix with rows (a,b), (c,d), compare the conditions A\:1d40 = A and AA\:1d40 = A\:1d40A. Explain why a quarter-turn is normal over the reals but has no real eigenvector.", "Text"],
+Cell["Investigation", "Section"],
+Cell["The class notebook first solves a real classification problem, then replaces the transpose by the conjugate transpose. The second step changes the geometry. Write A with rows (a,b) and (c,d), with all four entries complex. Classify the solutions before computing any eigenvectors.", "Text"],
+Cell["Self-adjoint    A* = A          Normal    AA* = A*A", "Text"],
+Cell["With r = \:221a233, the recorded matrix has rows (\:2212148i, \:22128 \:2212 13i) and (r, 3 \:2212 i(148 + 3(r + 8)/13)). The lower-right entry is written in a simplified form.", "Text"],
+Cell["1. Solve the self-adjoint condition first. Multiply out the two products in the normality condition. How many independent equations remain? Recover the two real families when all entries are real.", "Text"],
+Cell["2. Use the exact matrix from the notebook below. Confirm normality and show it is not self-adjoint. Why would a test using the ordinary transpose give the wrong answer?", "Text"],
+Cell["3. For each eigenvalue, solve a homogeneous system, normalize its eigenvector and put the vectors in the columns of Q. Check both Q*Q and Q*AQ. Explain what you would do differently for a repeated eigenvalue.", "Text"],
+Cell["In your notebook   Write the classification with both cases for \:03b4. Give an exact normality check, then report the errors in orthogonality and reconstruction for the computed basis.", "Text"],
+Cell["My prediction", "Section"],
+Cell["Which case should be exceptional? Why?", "Text"],
+Cell["My calculations", "Section"],
+Cell[BoxData[RowBox[{"Module","[",RowBox[{RowBox[{"{",RowBox[{"a",",","b",",","c",",","d",",","m"}],"}"}],",","m","=",RowBox[{"{",RowBox[{RowBox[{"{",RowBox[{"a",",","b"}],"}"}],",",RowBox[{"{",RowBox[{"c",",","d"}],"}"}]}],"}"}],";",RowBox[{"{",RowBox[{"m",",",RowBox[{"Transpose","[","m","]"}],",",RowBox[{"ConjugateTranspose","[","m","]"}]}],"}"}]}],"]"}]], "Input"],
+Cell["Evidence and argument", "Section"],
+Cell["Explain the calculation. State a general claim with its hypotheses. Give a proof or find a counterexample. Distinguish a numerical check from an exact conclusion.", "Text"],
+Cell["Reproducibility check", "Section"],
+Cell["Save your work under a new name. Restart the kernel and evaluate the cells in order. Check that every symbol is defined, every plot is labeled and every stated result can be reproduced.", "Text"],
+Cell["Adapted from the teaching notebooks of Vignon S. Oussa, Bridgewater State University, MATH 698, Fall 2026.", "SmallText"]
+}, WindowTitle -> "Investigation 12-spectral-theorem", StyleDefinitions -> "Default.nb"]

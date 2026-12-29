@@ -1,0 +1,25 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["Can a common shift destroy a basis?", "Title"],
+Cell["Linear Algebra with Mathematica \:00b7 Class investigation 03", "Subtitle"],
+Cell["Name __________________________       Date __________________", "Text"],
+Cell["Read the questions first. Make a prediction before evaluating the starting cell. Work inside its Module or extend a copy in a new input cell. Record any random draw as a fixed example before testing it.", "Text"],
+Cell["Starting question", "Section"],
+Cell["For B = (e\:2081 \:2212 e\:2082, e\:2082 \:2212 e\:2083, e\:2083 \:2212 e\:2084, e\:2084), solve Bc = x with columns in the listed order. Why are the coefficients running totals? Adjoin the vector (1,1,1,1) to the standard basis. Find all representations of x and explain the extra free parameter.", "Text"],
+Cell["Investigation", "Section"],
+Cell["Begin with the standard basis e\:2081, \:2026, e\:2084 of \:211d\:2074. Add the same vector w to every basis vector. You can shift a picture without changing its shape. Can you shift these four arrows without changing their independence?", "Text"],
+Cell["B(w)c = c + (c\:2081 + c\:2082 + c\:2083 + c\:2084)w", "Text"],
+Cell["1. Put the shifted vectors in the columns of B. Find every w for which the columns become dependent. When they do, give a nonzero dependence and describe the range by one equation.", "Text"],
+Cell["2. Start with w = (1, \:22122, 1, s). Predict the exceptional s before testing a value of s. Change the first three entries and test your rule again.", "Text"],
+Cell["3. In the space of polynomials of degree at most three, add t\:00b3 to each of 1, t, t\:00b2, t\:00b3. Find the coordinates of a\:2080 + a\:2081t + a\:2082t\:00b2 + a\:2083t\:00b3 in this new list. What happens if you subtract t\:00b3 instead?", "Text"],
+Cell["In your notebook   Give the dependence for one singular shift and prove that your criterion works in any finite dimension.", "Text"],
+Cell["My prediction", "Section"],
+Cell["Which case should be exceptional? Why?", "Text"],
+Cell["My calculations", "Section"],
+Cell[BoxData[RowBox[{"Module","[",RowBox[{RowBox[{"{",RowBox[{"w","=",RowBox[{"{",RowBox[{"1",",","-","2",",","1",",","0"}],"}"}],",","e",",","j"}],"}"}],",","e","=",RowBox[{"IdentityMatrix","[","4","]"}],";",RowBox[{"Transpose","[",RowBox[{"Table","[",RowBox[{RowBox[{"Part","[",RowBox[{"e",",","j"}],"]"}],"+","w",",",RowBox[{"{",RowBox[{"j",",","1",",","4"}],"}"}]}],"]"}],"]"}]}],"]"}]], "Input"],
+Cell["Evidence and argument", "Section"],
+Cell["Explain the calculation. State a general claim with its hypotheses. Give a proof or find a counterexample. Distinguish a numerical check from an exact conclusion.", "Text"],
+Cell["Reproducibility check", "Section"],
+Cell["Save your work under a new name. Restart the kernel and evaluate the cells in order. Check that every symbol is defined, every plot is labeled and every stated result can be reproduced.", "Text"],
+Cell["Adapted from the teaching notebooks of Vignon S. Oussa, Bridgewater State University, MATH 698, Fall 2026.", "SmallText"]
+}, WindowTitle -> "Investigation 03-bases-and-coordinates", StyleDefinitions -> "Default.nb"]
