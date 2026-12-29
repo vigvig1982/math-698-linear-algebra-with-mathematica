@@ -1,0 +1,33 @@
+<section id="wl-handbook" tabindex="-1">
+  <p class="cap">Offline reference &nbsp; / &nbsp; 55 course cells</p>
+  <h3>Read a Mathematica cell</h3>
+  <div class="wl-primer">
+    <div>
+      <h4>First, predict the output</h4>
+      <pre>Module[{a, v},
+  a = {{1, 2}, {1, 3}};
+  v = {1, 0};
+  {a . v, Det[a]}
+]</pre>
+      <p>Look for the last expression. Here the outer braces ask for two results. The first is the image of a coordinate vector. The second measures the signed area of the image of the unit square.</p>
+      <details><summary>Check the calculation</summary><p>Multiplication picks the first column, (1, 1). The determinant is 1 · 3 − 2 · 1 = 1. The returned list is <samp>{{1, 1}, 1}</samp>. Try replacing the vector by <samp>{0,1}</samp>.</p></details>
+    </div>
+    <div>
+      <h4>Read the punctuation</h4>
+      <dl>
+        <dt>[ ] &nbsp; { } &nbsp; [[ ]]</dt><dd>Call a function, collect a list, or pick a part. The entry <samp>a[[1,2]]</samp> is 2. Indexing starts at 1.</dd>
+        <dt>= &nbsp; == &nbsp; ;</dt><dd>Assign a value, test equality, or separate statements. A final semicolon suppresses the result.</dd>
+        <dt>. &nbsp; * &nbsp; ^</dt><dd>Use a dot for matrix multiplication. On lists, multiplication and powers act entry by entry. Use MatrixPower for repeated matrix multiplication.</dd>
+        <dt>/. &nbsp; → &nbsp; I</dt><dd>Substitute a rule with <samp>x^2 /. x -&gt; 3</samp> to obtain 9. The capital letter I is the imaginary unit.</dd>
+      </dl>
+    </div>
+  </div>
+  <h4>How close is zero?</h4>
+  <p><samp>2.3*^-13</samp> means 2.3 × 10⁻¹³. A residual this small may come from rounding. Compare its size with the input and use the chapter argument for an exact conclusion. The browser uses double precision. The companion files preserve the original Mathematica precision requests.</p>
+  <h4>Find a command</h4>
+  <p>Search a name or an idea such as “kernel” or “angle”. Open a definition and choose <strong>Try example</strong> to run its short program in the editor. Use <strong>Reset</strong> to undo edits to a program.</p>
+  <label for="wl-lookup">Search $count entries</label>
+  <input id="wl-lookup" type="search" placeholder="Search commands and concepts" autocomplete="off">
+  <div id="wl-no-match" hidden>No matching command. Clear the search or try a shorter word.</div>
+  <div class="wl-dictionary">$entries</div>
+</section>

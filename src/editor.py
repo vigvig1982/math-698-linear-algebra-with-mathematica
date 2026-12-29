@@ -8,13 +8,18 @@ from .course import CHAPTERS, EXAMPLES, LINKS, read
 
 def worker_payload():
     worker = "\n".join(read("web/" + file + ".js") for file in (
-        "algebra", "wl-parser", "wl-values", "wl-linear", "wl-evaluate", "wl-worker"))
+        "algebra", "wl-parser", "wl-values", "wl-linear", "wl-course", "wl-evaluate", "wl-worker"))
     return b64encode(worker.encode("utf-8")).decode("ascii")
 
 
 def editor_script(spring=False):
     code = read("web/editor.js")
+    notes = "{}" if spring else read("content/cell-notes.json")
+    code = code.replace("  /* Cell notes */", "  const explanations = " + notes + ";")
+    code = code.replace("  /* Output tools */", read("web/wl-output.js"))
     menu = read("web/spring-programs.js" if spring else "web/reader-programs.js").rstrip()
+    if not spring:
+        menu += "\n" + read("web/inline-cells.js")
     if spring:
         link = ('    back.href = wlBook + (chapter ? "#input-"+key : "#code-lab");\n'
                 '    back.textContent = chapter ? "Read example "+key+" in the ebook ↗" : "Code lab in the ebook ↗";')

@@ -90,11 +90,15 @@ def main():
         assert "Emma Williams" in text_version
     assert doc.xpath("//@data-example") == list(EXAMPLES)
     assert len(doc.xpath('//*[@id="code-lab"]')) == 1
-    assert len(doc.xpath('//a[@class="wl-edit" and @href="#code-lab"]')) == 28
+    starters = json.loads((ROOT / "content/starters.json").read_text("utf8"))
+    assert len(starters) == 8
+    assert len(doc.xpath('//a[@class="wl-edit" and @href="#code-lab"]')) == len(ALL_INPUTS)+len(starters)
+    for k, source in starters.items():
+        assert doc.get_element_by_id("input-"+k).xpath("./pre/code")[0].text_content() == source
     assert LINKS["ebook"] + "#code-lab" in card.xpath("//a/@href")
     worker = re.search(r'const wlWorkerCode = "([A-Za-z0-9+/=]+)";', text)
-    components = ("algebra", "wl-parser", "wl-values", "wl-linear", "wl-evaluate", "wl-worker")
-    expected = b"\n".join((ROOT / "web" / (part + ".js")).read_bytes() for part in components)
+    components = ("algebra", "wl-parser", "wl-values", "wl-linear", "wl-course", "wl-evaluate", "wl-worker")
+    expected = "\n".join((ROOT / "web" / (part + ".js")).read_text("utf8") for part in components).encode("utf8")
     assert worker and b64decode(worker[1], validate=True) == expected
     archive = (folder / "spring-archive.html").read_text("utf-8")
     assert worker[0] in archive

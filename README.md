@@ -41,6 +41,19 @@ Across 14 chapters, the same sequence leads from complex numbers to singular val
 
 The [final investigation](https://vignonoussa.com/linear-algebra-with-mathematica/#project) asks how a shear can change lengths while both eigenvalues stay fixed.
 
+## Run the notebook cells offline
+
+Open the standalone HTML in a modern browser with JavaScript and local web workers enabled. All 28 guided listings, 27 further Mathematica cells and eight student workbook starters run in the book. The code stays on your device. Only the optional lecture recordings and external links need a network connection.
+
+1. Start with a chapter. In a class investigation, choose **Start the student workbook here** to develop a solution before opening the worked programs.
+2. Choose **Run here** to calculate under the cell. For a random draw, **Save result** preserves the input, the output and the samples for any plotted curves. A new run generates a fresh draw.
+3. Use **Edit and run** to change a copy in the code lab. Run with **Shift+Enter**. Save edits as a `.wl` file before closing the tab. Reset restores the selected example.
+4. **Read the code** explains the commands in that cell. The searchable guide in the code lab includes 71 short runnable examples. The notation `2.3*^-13` means 2.3 × 10⁻¹³.
+
+For a first comparison, open 12N2 and check the columns of the eigenvector matrix. The two final outputs measure orthogonality and reconstruction error. Changing an eigenvector's phase need not change the reconstructed matrix.
+
+The local interpreter supports the constructs used in this edition. Its symbolic rules cover specific families of polynomial systems and real quadratic forms. It uses floating-point arithmetic, including for integrals and precision requests. The results can differ from native Mathematica in rounding, basis, factorization and ordering. Consult the written arguments for exact equalities. The original .nb and .wl files preserve all the instructions for full Wolfram evaluation.
+
 ## Write a program
 
 Open the Code lab on the [Spring 2027 schedule](https://vignonoussa.com/#code-lab) or [inside the ebook](https://vignonoussa.com/linear-algebra-with-mathematica/#code-lab). Choose **Blank program** and type the following. Select **Run code** or press **Shift + Enter**.
@@ -54,13 +67,13 @@ x = LinearSolve[a, b];
 
 The output `{{3, 1}, True}` gives a solution and checks it. Change the top left entry to `1/2`. Can you explain why that system has no solution? Use `{Det[a], MatrixRank[a]}` to investigate.
 
-Each of the 28 chapter listings has **Edit and run**. It opens a copy with the current inputs. Change the code, define a function or plot a curve. Each run starts fresh. Each draft lasts until the tab reloads or closes. Choose **Save .wl** to keep your work. No installation or account is required.
+Each course cell has **Edit and run**. It opens a copy with the current inputs. Change the code, define a function or plot a curve. Each run starts fresh. Each draft lasts until the tab reloads or closes. Choose **Save .wl** to keep your work. No installation or account is required.
 
 The lab implements a **subset of the Wolfram Language** in a local browser worker. It uses floating-point arithmetic with limited symbolic operations. The command guide in the book lists the supported forms. For the full language, use the companion notebook with [Mathematica Online](https://www.wolfram.com/mathematica/online/) through a licensed account or a compatible installation.
 
 ## Calculate offline
 
-All **28 worked examples** run inside the downloaded book. Change the numbers below a code listing. The numerical check and the Wolfram code update together. Choose **Save calculation** for a text copy of your inputs, code and results. **Reset** restores the original example.
+The **28 guided examples** also provide numerical controls. Change the numbers below a code listing. The numerical check and the Wolfram code update together. Choose **Save calculation** for a text copy of your inputs, code and results. **Reset** restores the original example.
 
 - In [Chapter 13](https://vignonoussa.com/linear-algebra-with-mathematica/#chapter-13), change the second stretch from zero to one. Which two maps stop agreeing?
 - In the [matrix lab](https://vignonoussa.com/linear-algebra-with-mathematica/#calculator), enter a real matrix up to 5 × 5. Find its rank, kernel and singular values. Add a right-hand side to solve a system. Try the **Dependent columns** example and change the second entry of the vector from 6 to 5. Why does the system become inconsistent?
@@ -71,7 +84,7 @@ The HTML contains its own JavaScript calculations. It needs no account, installa
 ## Use the backup
 
 1. Download and extract [Linear_Algebra_Course.zip](release/Linear_Algebra_Course.zip). Open the **HTML file** in a browser. Its text, fonts, figures, controls and self-checks work offline. Use **Export notes** before leaving the page.
-2. For symbolic exploration, open the optional [Mathematica notebook](release/Linear_Algebra_with_Mathematica.nb) in a compatible Wolfram environment. Select an input and press **Shift+Enter**. The [full Wolfram Language script](release/Linear_Algebra_with_Mathematica.wl) contains all 28 guided examples and 27 additional investigation cells. The additional cells use full Mathematica.
+2. For symbolic exploration, open the optional [Mathematica notebook](release/Linear_Algebra_with_Mathematica.nb) in a compatible Wolfram environment. Select an input and press **Shift+Enter**. The [full Wolfram Language script](release/Linear_Algebra_with_Mathematica.wl) contains all 28 guided examples and 27 additional investigation cells. These files retain the original symbolic and numerical precision settings.
 3. Connect to the internet for the [three recorded lectures](https://vignonoussa.com/linear-algebra-with-mathematica/#recordings) and reference links. The ZIP preserves the links. The video files remain with their original host.
 
 ## Rebuild or inspect the source

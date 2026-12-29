@@ -1,11 +1,22 @@
 """Render the four parts, SVG controls, lectures and companion downloads."""
 
 from html import escape
+from .course import load
 from .reader_inquiries import index, widget, inquiry, INQUIRIES
 
 from .editor import editor_script, worker_payload
 from .course import (BASE, CHAPTERS, EXAMPLES, LABS, LECTURES, LINKS, PARTS,
                      ROOT, data_uri, read, template)
+
+
+def handbook():
+    commands = load("commands")
+    entries = []
+    for cmd, (meaning, demo) in sorted(commands.items()):
+        entries.append(f'<details class="wl-definition" id="ref-{cmd}" tabindex="-1">'
+                       f'<summary>{cmd}</summary><p>{escape(meaning)}</p><samp>{escape(demo)}</samp>'
+                       '<button type="button">Try example ↑</button></details>')
+    return template("handbook", count=len(entries), entries="\n".join(entries))
 
 
 def link(url, label):
@@ -68,7 +79,7 @@ def chapter(ch, part, section):
     following = (f'<a href="#chapter-{i+1:02}">{escape(CHAPTERS[i]["short"])} →</a>'
                  if i < len(CHAPTERS) else '<a href="#project">Final project →</a>')
     opening = '<a class="mini" href="#recordings">Watch the opening recordings →</a>'
-    docs = "https://reference.wolfram.com/language/ref/"
+    docs = "#ref-"
     return template(
         "chapter", **fields, investigation=inquiry(i),
         prompt_link=f'<a href="#class-{number}" class="nb-jump">Class investigation &nbsp; ↓ &nbsp; {escape(INQUIRIES[i]["title"])}</a>' if i in INQUIRIES else (
@@ -79,7 +90,7 @@ def chapter(ch, part, section):
         previous_link=previous, next_link=following, experiment_view=experiment(i),
         example_a=example(number + "A", ch["result_a"]),
         example_b=example(number + "B", ch["result_b"]),
-        references="".join(link(docs + cmd + ".html", cmd) for cmd in ch["commands"]),
+        references="".join(f'<a href="{docs}{cmd}">{cmd}</a>' for cmd in ch["commands"]),
     )
 
 
@@ -125,7 +136,7 @@ def body(nb, wl):
     pages = [
         template("cover", opening=widget(0), class_index=index(), chapter_list="\n".join(contents)),
         *lessons, recordings(), template("project", shear=read("templates/shear.html")),
-        read("templates/calculator.html"), template("code-lab", controls=read("templates/code-panel.html").rstrip()), resources(nb, wl),
+        read("templates/calculator.html"), template("code-lab", handbook=handbook(), controls=read("templates/code-panel.html").rstrip()), resources(nb, wl),
     ]
     return template("reader", mark=read("assets/mark.svg").strip(),
                     chapter_menu="\n".join(menu), pages="\n".join(pages))
@@ -142,7 +153,7 @@ def wordpress(nb, wl):
                      f'font-display:swap;src:url("{url}") format("woff2")}}')
     return "\n".join([
         "<!-- wp:html -->", "<style>", *fonts, read("web/book.css"), read("web/compute.css"),
-        read("web/editor.css"), read("web/classroom.css"), read("web/studio.css"), read("web/season.css").replace("LA_POSTER",data_uri("image/webp",(ROOT / "assets/evening.webp").read_bytes())), "</style>",
+        read("web/editor.css"), read("web/classroom.css"), read("web/cells.css"), read("web/studio.css"), read("web/season.css").replace("LA_POSTER",data_uri("image/webp",(ROOT / "assets/evening.webp").read_bytes())), "</style>",
         body(nb, wl), "<script>", "(function () {", '"use strict";',
         'const root = document.getElementById("vos-la");',
         "if (!root || root.dataset.ready) return;",

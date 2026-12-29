@@ -10,7 +10,7 @@ from src.course import EXAMPLES, WOLFRAM, read
 
 
 def compare():
-    parts = ("algebra", "examples", "wl-parser", "wl-values", "wl-linear", "wl-evaluate")
+    parts = ("algebra", "examples", "wl-parser", "wl-values", "wl-linear", "wl-course", "wl-evaluate")
     program = "\n".join(read(f"web/{name}.js") for name in parts) + "\n"
     program += "const defaults = " + json.dumps(EXAMPLES) + ";\n"
     program += "const file = " + json.dumps(WOLFRAM) + ";\n"

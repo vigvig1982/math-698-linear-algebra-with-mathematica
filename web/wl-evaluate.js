@@ -1,6 +1,6 @@
 /* Execute parsed expressions against a closed set of mathematical operations.
    A fresh lexical environment and a fresh budget are created for every run. */
-function evaluateWL(source) {
+function evaluateWL(source,settings={}) {
   const tree = parseWL(source);
   const v = wlValues(), linear = wlLinear(v);
   const {tick,fail,list,real,complex,symbol,symbolic,sym,expression,number,integer,z,re,im,
@@ -89,39 +89,22 @@ function evaluateWL(source) {
     }
     return substitute(a,map);
   }
-  function numericIntegral(value,spec) {
-    if (!list(spec) || spec.length!==3) fail("Use Integrate[f, {x, lower, upper}] with real bounds.");
-    const name = nameOf(spec[0]), a = number(spec[1]), b = number(spec[2]);
-    const sample = i=>number(substitute(value,new Map([[name,a+(b-a)*i/512]])));
-    const estimates = [2,1].map(step=>{
-      let total = sample(0)+sample(512);
-      for (let i=step;i<512;i+=step) total += sample(i)*(i/step%2 ? 4 : 2);
-      return number(total*(b-a)*step/(3*512));
-    });
-    if (Math.abs(estimates[0]-estimates[1]) > 1e-6*Math.max(1,Math.abs(estimates[1])))
-      fail("The integral did not settle. Check for discontinuities or use a smaller interval.");
-    notices.add("Integrals use numerical quadrature on a finite interval. Check continuity first.");
-    return estimates[1];
+  const course=wlCourse(v,linear,notices),controls=[];
+  function numeric(x,n=11){
+    integer(n,1,100);
+    if(n>15)notices.add("This browser retains machine precision (about 15 significant digits). Higher Wolfram precision settings carry over when you save the source.");
+    const round=t=>Number(t.toPrecision(Math.min(16,n)));
+    return mapped(x,t=>real(t)?round(t):complex(t)?z(round(t.re),round(t.im)):t);
   }
-  function plot(body,spec,env) {
-    if (spec.op!=="list" || spec.args.length!==3) fail("Use Plot[f[x], {x, lower, upper}].");
-    const local = branch(env), name = symbolName(spec.args[0]);
-    const a = number(run(spec.args[1],env)), b = number(run(spec.args[2],env));
-    if (!(b>a) || Math.max(Math.abs(a),Math.abs(b))>1e6) fail("Use increasing bounds between −1,000,000 and 1,000,000.");
-    const ys = [], count = 321;
-    for (let i=0;i<count;i++) {
-      local.set(name,a+(b-a)*i/(count-1));
-      try {
-        const y = number(run(body,local));
-        ys.push(Math.abs(y)>1e12 ? null : y);
-      } catch (e) {
-        if (!/Division by zero|power of zero|finite real number/.test(e.message)) throw e;
-        ys.push(null);
-      }
-    }
-    if (ys.filter(real).length<2) fail("No real curve was found. Check the variable and interval.");
-    notices.add("The graph samples 321 points. Check the function separately near gaps or steep changes.");
-    return {kind:"plot",name,a,b,ys};
+  function takeItems(x,n) {
+    const a=requireList(x);
+    integer(n,-a.length,a.length);
+    return n<0?a.slice(n):a.slice(0,n);
+  }
+  function union(x){
+    const unique=new Map();
+    for (const y of requireList(x))unique.set(format(y),y);
+    return [...unique.values()].sort((a,b)=>real(a)&&real(b)?a-b:format(a).localeCompare(format(b)));
   }
   const other = new Map(Object.entries({
     Length:x=>requireList(x).length, First:x=>part(x,[1]), Last:x=>part(x,[-1]), Dimensions:dimensions,
@@ -152,27 +135,32 @@ function evaluateWL(source) {
       if (total*size(x)>12000) fail("Use a smaller array.");
       return dims.reduceRight((value,d)=>Array(d).fill(value),x);
     },
-    Expand:x=>mapped(x,expand), Factor:x=>mapped(x,factor),
+    Expand:x=>mapped(x,expand), Factor:x=>mapped(x,course.factor),
+    Part:(x,...ii)=>part(x,ii), Rest:x=>requireList(x).slice(1),Take:takeItems,Union:union,
+    UnitVector:(n,k)=>algebra.rows(integer(n,1,500),i=>Number(i+1===integer(k,1,n))),
+    FullSimplify:(x,...opts)=>{
+      if(opts.length)notices.add("Check the stated assumptions before cancelling common factors.");
+      return mapped(x,course.simplify);
+    },
+    Evaluate:x=>x, RandomComplex:course.drawComplex, D:course.diff,
+    Graphics:course.graphics,Arrow:course.arrow,Darker:x=>x,
+    GreaterEqual:(x,y)=>real(x)&&real(y)?x>=y:expression(">=",x,y),
+    ForAll:(vars,test)=>({kind:"all",vars:requireList(vars),test}),
+    MatrixRank:course.rank, NullSpace:course.nullSpace, Eigenvalues:course.eigenvalues,
     CoefficientList:(x,s)=>coefficients(x,nameOf(s)),
     Coefficient:(x,s,n=1)=>coefficients(x,nameOf(s))[integer(n,0,100)]??0,
     Simplify:x=>mapped(x,a=>symbolic(a) && a.op!=="==" ? expand(a) : a),
-    N:(x,n=11)=>{ integer(n,1,16); return mapped(x,t=>real(t) ? Number(t.toPrecision(n)) : t); },
+    N:numeric,
     Chop:(x,eps=1e-10)=>mapped(x,t=>{
       const trim = n=>Math.abs(n)<number(eps) ? 0 : n;
       return complex(t) ? z(trim(t.re),trim(t.im)) : real(t) ? trim(t) : t;
     }),
-    Integrate:numericIntegral, NIntegrate:numericIntegral,
+    Integrate:course.integrate,NIntegrate:course.integrate,
     Solve:(equation,s,domain)=>{
-      const name = nameOf(s);
-      if (domain && domain.name!=="Reals") fail("Only the optional domain Reals is supported.");
-      if (typeof equation==="boolean") return equation ? [[]] : [];
-      if (equation.op!=="==") fail("Solve expects an equation. Use == to compare both sides.");
-      return roots(sub(equation.a,equation.b),name,!!domain);
+      if(domain && domain.name!=="Reals")fail("Only the optional domain Reals is supported.");
+      return course.solve(equation,s,domain);
     },
-    Reduce:(condition,variables,domain)=>{
-      if (domain?.name!=="Reals") fail("Use Reduce[conditions, {variables}, Reals] for linear factors.");
-      return reduceConditions(condition,requireList(variables).map(nameOf));
-    },
+    Reduce:course.reduce,
     MatrixForm:x=>x, TableForm:x=>x, InputForm:x=>x,
     Missing:x=>"Missing ("+String(x)+")",
     Print:(...args)=>{
@@ -189,6 +177,9 @@ function evaluateWL(source) {
   for (const key of ["Coefficient","Solve"]) limits.set(key,[2,3]);
   limits.set("RandomInteger",[0,2]);
   limits.set("Range",[1,3]); limits.set("Reduce",[3,3]); limits.set("Print",[0,24]);
+  for(const k of ["Take","RandomComplex","UnitVector","ForAll","GreaterEqual","D"])limits.set(k,[2,2]);
+  for(const k of ["Graphics","FullSimplify","NullSpace"])limits.set(k,[1,8]);
+  for(const k of ["Part","Integrate","NIntegrate"])limits.set(k,[2,8]);
   function invoke(key,args,env) {
     tick();
     if (definitions.has(key)) {
@@ -199,7 +190,9 @@ function evaluateWL(source) {
       return immediate ? substitute(value,local) : run(body,local);
     }
     const fn = other.get(key) || linear.ops.get(key) || (functions.has(key) && (x=>unary(key,x)));
-    if (!fn || key==="Outer") fail(key+" is outside this editor’s supported commands. Check capitalization or use Mathematica Online.");
+    if(!fn && /^[a-z]/.test(key) && !key.includes("_") && args.length && args.length<=3 && args.every(Number.isInteger)
+      && symbol(locate(env,key).get(key)))return sym(key+"["+args.join(",")+"]");
+    if (!fn || key==="Outer") fail(key+" is outside this editor’s supported commands. Check capitalization and the offline command guide.");
     arity(key,args.length,...(limits.get(key)||[1,1]));
     if (key==="Norm" && args.length===2 && args[1]!=="Frobenius" && args[1]!==2)
       fail("Choose the default norm or the Frobenius norm.");
@@ -247,8 +240,31 @@ function evaluateWL(source) {
       return iterator(key,args,env);
     }
     if (key==="Plot") {
-      arity(key,args.length,2);
-      return plot(args[0],args[1],env);
+      arity(key,args.length,2,9);
+      const spec=args[1];
+      if(spec.op!=="list" || spec.args.length!==3)fail("Use Plot[f,{t,a,b}].");
+      const n=symbolName(spec.args[0]),local=branch(env);local.set(n,sym(n));
+      return course.curve(run(args[0],local),run(spec,local),args.slice(2).map(a=>run(a,local)));
+    }
+    if (key==="Thread") {
+      arity(key,args.length,1);
+      const eq=args[0];
+      if(eq.op!=="==")fail("Use Thread[left == right] with equal-length lists.");
+      const [a,b]=eq.args.map(x=>requireList(run(x,env)));
+      if(a.length!==b.length)fail("Give Thread equal-length lists.");
+      return a.map((x,j)=>equal(x,b[j]));
+    }
+    if (key==="Manipulate") {
+      arity(key,args.length,2,9);
+      const local=branch(env);
+      for (const spec of args.slice(1)){
+        const [init,lo,hi,by]=requireList(run(spec,env)),[variable,start]=requireList(init);
+        const name=nameOf(variable),step=by===undefined?(number(hi)-number(lo))/120:number(by);
+        if(!(number(lo)<number(hi)) || !(step>0) || number(start)<lo || start>hi)fail("Use {{a,start},minimum,maximum} with the start inside the interval.");
+        const value=Object.hasOwn(settings,name)?Math.min(hi,Math.max(lo,number(settings[name]))):start;
+        local.set(name,value);controls.push({name,value,lo,hi,step});
+      }
+      return run(args[0],local);
     }
     if (key==="If") {
       arity(key,args.length,2,3);
@@ -328,6 +344,7 @@ function evaluateWL(source) {
       }
       if (op==="==") return equal(x,y);
       if (op==="!=") return !truth(equal(x,y));
+      if (["<",">",">=","<="].includes(op) && (symbolic(x)||symbolic(y)))return expression(op,x,y);
       if (op==="<") return number(x)<number(y);
       if (op===">") return number(x)>number(y);
       if (op==="<=") return number(x)<=number(y);
@@ -342,20 +359,34 @@ function evaluateWL(source) {
     } finally { depth--; }
   }
   const result=run(tree,global);
-  const response={printed,notes:[...notices],text:""};
-  if (result?.kind==="plot") response.plot=result;
-  else if (result!==null) {
+  const visuals=[];
+  function scan(x){
+    if(list(x))x.forEach(scan);
+    if(x?.kind==="plot" || x?.kind==="graphics")visuals.push(x);
+  }
+  scan(result);
+  if(visuals.length>8)fail("Use up to eight graphics per output.");
+  const response={printed,notes:[...notices],text:"",visuals,controls};
+  if (result!==null && !visuals.includes(result)) {
     response.text=format(result);
-    if (matrix(result) && result.length<=12 && result[0].length<=12)
+    if (matrix(result) && result.length<=12 && result[0].length<=12 && !visuals.length)
       response.matrix=result.map(r=>r.map(format));
   }
-  if (!response.text && !response.plot && !printed.length)
+  if (!response.text && !visuals.length && !printed.length)
     response.notes.push("No visible output. End with an expression without a semicolon.");
+  if(list(result) && result.length<=12){
+    response.pieces=result.map(x=>{
+      if(x?.kind==="plot"||x?.kind==="graphics")return {graphic:visuals.indexOf(x)};
+      if(matrix(x) && x.length<=12 && x[0].length<=12 && x.flat().every(t=>real(t)||complex(t)||symbolic(t)))
+        return {rows:x.map(r=>r.map(format)),text:format(x)};
+      return {text:format(x)};
+    });
+  }
   return response;
 }
 
-function runWL(source) {
-  try { return evaluateWL(source); }
+function runWL(source,settings) {
+  try { return evaluateWL(source,settings); }
   catch (error) {
     const at = Number.isInteger(error.at) ? error.at : 0;
     const lines = source.slice(0,at).split("\n");

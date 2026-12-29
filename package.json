@@ -3,7 +3,7 @@
   "version": "1.2.0",
   "private": true,
   "scripts": {
-    "test": "node tests/browser.cjs && node tests/classroom.cjs && node tests/season.cjs"
+    "test": "node tests/browser.cjs && node tests/classroom.cjs && node tests/season.cjs && node tests/offline-cells.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"

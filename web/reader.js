@@ -51,6 +51,10 @@ drawer.addEventListener('keydown', ev => {
 });
 function show(hash, move = true) {
   const dest = document.getElementById((hash || '#book').slice(1));
+  if (dest?.closest('.nb-commands')) dest.closest('.nb-commands').open=true;
+  if(dest?.classList.contains("wl-definition")){
+    const search=$('#wl-lookup');search.value='';search.dispatchEvent(new Event('input'));dest.open=true;
+  }
   const chosen = pages.find(p => p === dest || p.contains(dest)) || pages[0];
   if (chosen.id !== 'recordings') lectures.forEach(v => v.pause());
   pages.forEach(p => p.hidden = p !== chosen);

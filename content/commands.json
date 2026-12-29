@@ -1,0 +1,286 @@
+{
+  "Abs": [
+    "Magnitude of a real or complex number. For a complex number, square and add its components before taking the square root.",
+    "Abs[3+4 I]"
+  ],
+  "Accumulate": [
+    "Return successive partial sums. The subtraction of neighboring sums recovers the input.",
+    "Accumulate[{2,-1,3,0}]"
+  ],
+  "Append": [
+    "Add one element at the end of a list. Appending a row increases the number of rows by one.",
+    "Append[IdentityMatrix[2],{1,1}]"
+  ],
+  "ArcCos": [
+    "Return the angle in radians whose cosine is the input. Divide by Degree for degrees.",
+    "ArcCos[1/2]/Degree"
+  ],
+  "Arrow": [
+    "Draw the directed segment between two points inside Graphics. Each pair gives horizontal and vertical coordinates.",
+    "Graphics[{Blue,Arrow[{{0,0},{2,1}}]}]"
+  ],
+  "Chop": [
+    "Replace small numerical parts by zero. A small computed value alone cannot prove an exact identity.",
+    "Chop[{10^(-12),10^(-4)}]"
+  ],
+  "Coefficient": [
+    "Read off the multiplier of a specified power. The default is the first power. Other variables can remain symbolic.",
+    "Coefficient[3*x^2+y*x+4,x]"
+  ],
+  "CoefficientList": [
+    "List coefficients from the constant term upward. A missing intermediate power has coefficient zero.",
+    "CoefficientList[2-3*t^2,t]"
+  ],
+  "Conjugate": [
+    "Reverse the sign of the imaginary part. In this course ⟨u,v⟩ is u . Conjugate[v].",
+    "Conjugate[{1+I,2-I}]"
+  ],
+  "ConjugateTranspose": [
+    "Transpose and conjugate each entry to obtain the adjoint in orthonormal coordinates.",
+    "ConjugateTranspose[{{I,2},{1-I,3}}]"
+  ],
+  "ConstantArray": [
+    "Repeat one value. A list of dimensions specifies rows and columns.",
+    "ConstantArray[0,{2,3}]"
+  ],
+  "Cos": [
+    "Evaluate cosine in radians. For angles in degrees, multiply by Degree first.",
+    "Cos[60 Degree]"
+  ],
+  "D": [
+    "Differentiate with respect to a variable. A list inside another list requests the gradient in that order.",
+    "D[x^2*y,{{x,y}}]"
+  ],
+  "Darker": [
+    "Darken a named color in a graphic. The local display uses its own high-contrast shade for each named color.",
+    "Graphics[{Darker[Red],Arrow[{{0,0},{1,2}}]}]"
+  ],
+  "Degree": [
+    "The factor π/180 converts degrees to radians. Dividing radians by Degree reverses the conversion.",
+    "Pi/Degree"
+  ],
+  "Det": [
+    "Compute a square matrix determinant. A zero determinant means the columns are dependent.",
+    "Det[{{1,2},{1,3}}]"
+  ],
+  "Diagonal": [
+    "Extract entries with equal row and column indices, stopping at the shorter dimension.",
+    "Diagonal[{{2,1,3},{4,5,6}}]"
+  ],
+  "DiagonalMatrix": [
+    "Make a square matrix with the supplied entries along its diagonal and zeros elsewhere.",
+    "DiagonalMatrix[{3,1}]"
+  ],
+  "Dimensions": [
+    "Report the lengths along each regular level of a list. For a matrix, rows come first.",
+    "Dimensions[{{1,2,3},{4,5,6}}]"
+  ],
+  "Dot": [
+    "Use a period for the vector product or matrix multiplication. Inner dimensions must agree. For complex vectors insert Conjugate explicitly.",
+    "{{1,2},{3,4}} . {1,-1}"
+  ],
+  "Eigensystem": [
+    "Return eigenvalues followed by the corresponding eigenvectors, each stored as a row. Transpose the second list to put vectors in columns.",
+    "Eigensystem[{{2,1},{1,2}}]"
+  ],
+  "Eigenvalues": [
+    "Compute the scalars λ for which A − λI is singular. A repeated value appears according to its multiplicity.",
+    "Eigenvalues[{{1,2},{1,3}}]"
+  ],
+  "Evaluate": [
+    "Request evaluation before a plotting command samples the expression. The local plotter prepares the expressions first.",
+    "Plot[Evaluate[{t,t^2}],{t,0,1}]"
+  ],
+  "Exp": [
+    "Compute the exponential with base e. A product such as t*Exp[t] is a function of t.",
+    "Exp[1]"
+  ],
+  "Expand": [
+    "Distribute products and combine equal polynomial terms. List inputs are expanded entry by entry.",
+    "Expand[(x-y)^2]"
+  ],
+  "Factor": [
+    "Expose factors of simple polynomials to locate roots or split equations. Some polynomials stay expanded in the local interpreter.",
+    "Factor[t^2-4*t-5]"
+  ],
+  "First": [
+    "Take the first entry. Applied to a matrix this returns its first row.",
+    "First[{{1,2},{3,4}}]"
+  ],
+  "Flatten": [
+    "Remove nested list brackets. Here a matrix equation becomes a list of scalar equations before Thread.",
+    "Flatten[{{a,b},{c,d}}]"
+  ],
+  "ForAll": [
+    "Require the test for every value of the listed variables. The local Reduce supports homogeneous quadratic forms in two real variables.",
+    "Reduce[ForAll[{x,y},a*x^2+2*b*x*y+d*y^2>=0],{a,b,d},Reals]"
+  ],
+  "FullSimplify": [
+    "Request a simpler equivalent expression using available assumptions. The local version handles course polynomial identities and simple cancellations. Check denominators before cancelling.",
+    "FullSimplify[(x+y)^2-(x-y)^2]"
+  ],
+  "Graphics": [
+    "Render a list of geometric primitives and styles. The local reader draws arrows on a coordinate plane, with equal unit lengths.",
+    "Graphics[{Blue,Arrow[{{0,0},{1,2}}],Darker[Red],Arrow[{{0,0},{2,1}}]},Axes->True,PlotRange->3]"
+  ],
+  "GreaterEqual": [
+    "Test whether the left side is at least the right side. This is the function form of >=.",
+    "GreaterEqual[5,3]"
+  ],
+  "IdentityMatrix": [
+    "Create the square identity of the given size. Multiplying by it leaves coordinates unchanged.",
+    "IdentityMatrix[3]"
+  ],
+  "If": [
+    "Evaluate the condition, then only the chosen branch. Test for a zero denominator before dividing.",
+    "x=0; If[x==0,\"No reciprocal\",1/x]"
+  ],
+  "Integrate": [
+    "Integrate over the given interval. Mathematica can return exact values. The local reader compares two numerical quadrature orders for real continuous functions.",
+    "Integrate[t^2,{t,0,1}]"
+  ],
+  "Inverse": [
+    "Return the inverse of an invertible square matrix. Check it by multiplying on either side.",
+    "a={{1,2},{1,3}}; a . Inverse[a]"
+  ],
+  "Last": [
+    "Return the final entry of a list. With a matrix it returns the last row.",
+    "Last[{3,5,8}]"
+  ],
+  "LeastSquares": [
+    "Find coefficients minimizing the Euclidean length of the residual. Check that the residual is perpendicular to every column.",
+    "LeastSquares[{{1,-1},{1,0},{1,1}},{1,2,4}]"
+  ],
+  "Length": [
+    "Count entries at the outer level. For a matrix this counts rows and for a null-space basis it gives nullity.",
+    "Length[NullSpace[{{1,2,3}}]]"
+  ],
+  "LinearSolve": [
+    "Solve A . x = b. With a matrix on the right, solve once for each column.",
+    "LinearSolve[{{2,1},{1,2}},{7,5}]"
+  ],
+  "Manipulate": [
+    "Recalculate the enclosed expression when a slider changes. Each control gives a variable with its starting value and its lower and upper bounds.",
+    "Manipulate[Plot[a*t^2,{t,0,1}],{{a,1},-2,2}]"
+  ],
+  "Map": [
+    "Apply the named function to each member of a list. Mapping Normalize over a matrix normalizes each row separately.",
+    "Map[Normalize,{{3,4},{1,0}}]"
+  ],
+  "MatrixForm": [
+    "Display rows and columns in a grid. Do the arithmetic before applying a display wrapper.",
+    "MatrixForm[{{1,2},{3,4}}]"
+  ],
+  "MatrixPower": [
+    "Use powers for repeated composition of a square matrix. For a positive real symmetric matrix the exponent 1/2 gives its positive square root.",
+    "MatrixPower[{{5,4},{4,5}},1/2]"
+  ],
+  "MatrixRank": [
+    "Count independent columns, equivalently independent rows. A matrix of distinct formal entries has generic rank equal to its smaller dimension.",
+    "MatrixRank[{{1,2},{2,4}}]"
+  ],
+  "Module": [
+    "Declare local variables inside braces. Statements run in order and the final expression supplies the returned value.",
+    "Module[{x=3,y},y=x^2;{x,y}]"
+  ],
+  "N": [
+    "Request a numerical approximation. The second argument asks for significant digits. The browser uses machine arithmetic even for larger requests.",
+    "N[Sqrt[2],6]"
+  ],
+  "NIntegrate": [
+    "Estimate a definite integral numerically. The local calculation uses 32 and 64 Gauss–Legendre nodes. Accuracy and precision options are retained in the source for Mathematica.",
+    "NIntegrate[Sin[t],{t,0,Pi}]"
+  ],
+  "Norm": [
+    "Measure vector length. For matrices the Frobenius option takes the square root of the sum of squared entry magnitudes.",
+    "Norm[{{1,2},{3,4}},\"Frobenius\"]"
+  ],
+  "Normalize": [
+    "Divide by the Euclidean norm to obtain a unit vector. Check that the original vector is nonzero.",
+    "Normalize[{3,4}]"
+  ],
+  "NullSpace": [
+    "Return a basis of the kernel as a list of vectors. An empty list means that only the zero vector maps to zero.",
+    "NullSpace[{{1,2},{2,4}}]"
+  ],
+  "Orthogonalize": [
+    "Apply Gram–Schmidt to a list of vectors. Rows correspond to input vectors. A redundant direction becomes a zero row.",
+    "Orthogonalize[{{1,1},{1,0}}]"
+  ],
+  "Part": [
+    "Use indices starting at 1. The short form a[[i,j]] picks row i and column j. All selects every entry at that level.",
+    "Part[{{1,2},{3,4}},All,2]"
+  ],
+  "Plot": [
+    "Sample one or several real expressions over an interval. The first and last numbers are the horizontal bounds.",
+    "Plot[{t,t^2},{t,0,1}]"
+  ],
+  "RandomComplex": [
+    "Draw complex numbers in the rectangle determined by two opposite corners. Save the draw to repeat the calculation.",
+    "RandomComplex[{-1-I,1+I},{2,2}]"
+  ],
+  "RandomInteger": [
+    "Draw integers including both endpoints. The second argument sets the dimensions. Rerunning generates a fresh sample.",
+    "RandomInteger[{-2,2},{2,3}]"
+  ],
+  "Reduce": [
+    "Determine conditions on the listed variables. Here real products of linear factors and nonnegative planar quadratic forms can be reduced locally.",
+    "Reduce[b^2==c^2 && (a-d)*(c-b)==0,{a,b,c,d},Reals]"
+  ],
+  "Rest": [
+    "Remove just the first entry of a list. The remaining values keep their order.",
+    "Rest[{2,3,4}]"
+  ],
+  "Simplify": [
+    "Apply algebraic simplifications. Tiny floating-point residuals may remain. Use the original equation to verify equality.",
+    "Simplify[(x+1)^2-x^2]"
+  ],
+  "Sin": [
+    "Evaluate sine with a radian argument. Multiply by Degree to convert an angle measured in degrees.",
+    "Sin[Pi/2]"
+  ],
+  "SingularValueDecomposition": [
+    "Return {U,Σ,V}. Reconstruct with U . Σ . ConjugateTranspose[V]. Each diagonal entry in Σ is a stretch factor.",
+    "SingularValueDecomposition[{{2,1},{1,2}}]"
+  ],
+  "SingularValueList": [
+    "List the nonzero singular values in descending order. Each measures a principal stretch.",
+    "SingularValueList[{{2,1},{1,2}}]"
+  ],
+  "Solve": [
+    "Find replacement rules satisfying an equation or a linear system. Substitute them with /. to check the result.",
+    "Solve[t^2-4*t+1==0,t]"
+  ],
+  "Sqrt": [
+    "Take the principal square root of a scalar. For a matrix square root use MatrixPower.",
+    "Sqrt[-4]"
+  ],
+  "Sum": [
+    "Add terms over the iterator. The integer bounds are inclusive.",
+    "Sum[(-1)^k*t^k,{k,0,3}]"
+  ],
+  "Table": [
+    "Collect values in iterator order. Two iterators build rows first and columns second.",
+    "Table[i+j,{i,1,2},{j,1,3}]"
+  ],
+  "Take": [
+    "Keep the first n entries, or the last n for a negative count.",
+    "Take[{1,3,5,7},2]"
+  ],
+  "Thread": [
+    "Turn one list equality into corresponding scalar equations so Solve can use each condition.",
+    "Thread[{x+y,x-y}=={3,1}]"
+  ],
+  "Transpose": [
+    "Exchange row and column indices. This operation leaves complex entries unconjugated.",
+    "Transpose[{{1,I},{3,4}}]"
+  ],
+  "Union": [
+    "Return the distinct entries in sorted order for a numerical list. A result of {0} confirms that all tested entries vanished.",
+    "Union[{0,0,0}]"
+  ],
+  "UnitVector": [
+    "Build a coordinate vector with 1 at the specified position and 0 elsewhere. In Chapter 10 it selects a single function.",
+    "UnitVector[5,2]"
+  ]
+}

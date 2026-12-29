@@ -1,7 +1,7 @@
 /* Scalar, list and symbolic arithmetic. Each run owns its budget and values. */
 function wlValues() {
   const fail = message => { throw Error(message); };
-  let remaining = 480000;
+  let remaining = 2400000;
   function tick(n=1) {
     remaining -= n;
     if (remaining < 0) fail("This calculation is too large. Try fewer terms or a smaller matrix.");
@@ -136,6 +136,7 @@ function wlValues() {
     tick();
     if (real(value)) return new Map(value === 0 ? [] : [["",value]]);
     if (symbol(value)) return new Map([[value.name,1]]);
+    if (value?.op==="Conjugate" && symbol(value.a)) return new Map([["Conjugate["+value.a.name+"]",1]]);
     if (!symbolic(value)) fail("Expected a real polynomial.");
     let p = polynomial(value.a);
     const insert = (m,k,v) => {
@@ -167,7 +168,7 @@ function wlValues() {
     if (!term) return 1;
     const powers = new Map();
     for (const v of term.split(" ")) powers.set(v,(powers.get(v)||0)+1);
-    return [...powers].reduce((acc,[v,n]) => mul(acc,pow(sym(v),n)),1);
+    return [...powers].reduce((acc,[v,n]) => mul(acc,pow(v.startsWith("Conjugate[") ? unary("Conjugate",sym(v.slice(10,-1))) : sym(v),n)),1);
   }
   const expand = x => [...polynomial(x)].reduce((a,[key,c]) =>
     (c < 0 ? sub(a,mul(-c,monomial(key))) : add(a,mul(c,monomial(key)))),0);
@@ -258,10 +259,12 @@ function wlValues() {
     function display(x,precedence=0) {
       if (list(x)) return "{"+x.map(a=>display(a)).join(", ")+"}";
       if (symbol(x)) return x.name;
+      if (x?.kind==="plot") return "Plot["+x.name+"]";
+      if (x?.kind==="graphics") return "Graphics["+x.arrows.length+" arrows]";
       if (x?.kind === "rule") return x.name+" -> "+display(x.value);
       if (x?.kind === "expression") {
         if (functions.has(x.op)) return x.op+"["+display(x.a)+"]";
-        const p = {"||":1,"&&":2,"==":3,"+":4,"-":4,"*":5,"/":5,"^":6}[x.op];
+        const p = {"||":1,"&&":2,"==":3,">=":3,">":3,"<":3,"<=":3,"+":4,"-":4,"*":5,"/":5,"^":6}[x.op];
         const left = display(x.a,p+(x.op === "^" ? 1 : 0)), right = display(x.b,p+1);
         let s = left + (p < 5 ? " "+x.op+" " : x.op) + right;
         if (x.op === "-" && real(x.b) && x.b < 0) s = display(x.a,4)+" + "+display(-x.b);
@@ -290,5 +293,5 @@ function wlValues() {
   }
   return {tick,fail,list,real,complex,symbol,symbolic,sym,expression,number,integer,z,re,im,conj,abs,
     vector,matrix,size,mapped,binary,add,sub,mul,div,pow,sum,equal,functions,unary,rule,substitute,
-    expand,coefficients,roots,factor,reduceConditions,format};
+    expand,coefficients,roots,factor,reduceConditions,format,polynomial,monomial};
 }

@@ -13,13 +13,18 @@
     ["curve", ["a[t_] := {{2, 1}, {1, t}};\nPlot[Det[a[t]], {t, -1, 2}]", "At which height do the two columns become dependent? Look for a zero of the determinant."]]
   ]);
   const drafts = new Map(), undo = new Map();
-  let active = "system", job = null, timeout, url, lastText = "", errorAt = 0;
+  let active = "system", job = null, url, lastText = "", errorAt = 0;
   const node = (tag,text) => {
     const e = document.createElement(tag);
     e.textContent = text;
     return e;
   };
-  function clear(message) {
+  /* Cell notes */
+  const messages=node("div","");
+  messages.className="wl-parameters";messages.hidden=true;
+  output.before(messages);
+  function clear(message,keep=false) {
+    if(!keep){messages.replaceChildren();messages.hidden=true}
     output.replaceChildren(node("span",message));
     lastText = "";
     copyOut.hidden = locate.hidden = true;
@@ -28,7 +33,6 @@
   }
   function finish() {
     if (job) job.terminate();
-    clearTimeout(timeout);
     job = null;
     stop.hidden = true;
     run.disabled = false;
@@ -48,7 +52,7 @@
     editor.value = drafts.has(key) ? drafts.get(key) : source;
     editor.rows = Math.min(17,Math.max(5,editor.value.split("\n").length+1));
     editor.scrollTop = 0;
-    find("prompt").textContent = prompt;
+    find("prompt").textContent = explanations[key]?.[0] || prompt;
     /* Context link */
     reset.textContent = undo.has(key) ? "Undo reset" : "Reset";
     clear(editor.value.trim() ? "Run the program to see its result here." : "Enter some code first.");
@@ -96,47 +100,7 @@
     root.append(link); link.click(); link.remove();
     setTimeout(()=>URL.revokeObjectURL(link.href),15000);
   });
-  function graph({a,b,ys,name}) {
-    const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
-    const finite = ys.filter(Number.isFinite).sort((x,y)=>x-y);
-    let lo = finite[0], hi = finite.at(-1);
-    const q = Math.floor(finite.length*.04);
-    const iqr = Math.max(1e-6,finite[finite.length-1-q]-finite[q]);
-    const low = Math.max(lo,finite[q]-iqr), high = Math.min(hi,finite[finite.length-1-q]+iqr);
-    const clipped = low > lo || high < hi;
-    const pad = (high-low)*.09 || 1;
-    lo = low-pad; hi = high+pad;
-    const X = x=>66+544*(x-a)/(b-a), Y = y=>236-214*(y-lo)/(hi-lo);
-    const fmt = n=>String(Number(n.toPrecision(4)));
-    const label = "Graph for "+name+" from "+fmt(a)+" to "+fmt(b)+". Vertical scale "+fmt(lo)+" to "+fmt(hi)+
-      ". Gaps mark undefined, clipped or rapidly changing samples."+(clipped ? " Extreme values are clipped." : "");
-    svg.setAttribute("viewBox","0 0 650 286");
-    svg.setAttribute("role","img"); svg.setAttribute("aria-label",label);
-    function shape(type,attrs,text="") {
-      const element = document.createElementNS(svg.namespaceURI,type);
-      for (const [key,val] of Object.entries(attrs)) element.setAttribute(key,String(val));
-      element.textContent=text; svg.append(element);
-    }
-    for (let i=0;i<=4;i++) {
-      const x = a+(b-a)*i/4, y = lo+(hi-lo)*i/4;
-      shape("path",{d:"M"+X(x)+" 22V236 M66 "+Y(y)+"H610",stroke:"#ddd6c4"});
-      shape("text",{x:X(x),y:259,"text-anchor":"middle"},fmt(x));
-      shape("text",{x:58,y:Y(y)+5,"text-anchor":"end"},fmt(y));
-    }
-    if (!(a>0 || b<0)) shape("path",{d:"M"+X(0)+" 22V236",stroke:"#766452"});
-    if (!(lo>0 || hi<0)) shape("path",{d:"M66 "+Y(0)+"H610",stroke:"#766452"});
-    shape("text",{x:336,y:282,"text-anchor":"middle"},name.slice(0,20));
-    shape("text",{x:66,y:16},"y");
-    let d="", previous=null;
-    ys.forEach((y,i)=>{
-      if (y===null || y<lo || y>hi) { previous=null; return; }
-      const command=previous===null || Math.abs(y-previous)>(hi-lo)*.5 ? "M" : "L";
-      d+=command+X(a+(b-a)*i/(ys.length-1)).toFixed(2)+" "+Y(y).toFixed(2);
-      previous=y;
-    });
-    shape("path",{d,fill:"none",stroke:"#14574e","stroke-width":3});
-    output.append(svg,node("small",label));
-  }
+  /* Output tools */
   function display(result) {
     finish();
     output.className = "";
@@ -149,51 +113,32 @@
       locate.hidden = !result.line;
       return;
     }
-    for (const s of result.printed) output.append(node("pre",s));
-    lastText = [...result.printed,result.text].filter(Boolean).join("\n");
-    copyOut.hidden = !lastText;
-    if (result.plot) graph(result.plot);
-    else if (result.matrix) {
-      const table = node("table","");
-      table.className = "la-array";
-      table.setAttribute("aria-label","Output matrix");
-      for (const row of result.matrix) {
-        const tr = table.insertRow();
-        for (const entry of row) tr.insertCell().textContent = entry;
-      }
-      output.append(table);
-    } else if (result.text) output.append(node("pre",result.text));
-    for (const note of result.notes) output.append(node("small",note));
+    lastText=[...result.printed,result.text].filter(Boolean).join("\n");
+    copyOut.hidden=!lastText;
+    switches(messages,result,values=>compute(values));
+    renderAnswer(output,result,active,editor.value===examples.get(active)[0]);
     status.textContent = "Completed";
   }
-  function compute() {
-    if (job) return;
+  function compute(values=null) {
+    if(job)finish();
     const source = editor.value;
     if (!source.trim()) { clear("Enter some code first."); editor.focus(); return; }
-    clear("Calculating…");
+    clear("Calculating…",!!values);
     status.textContent = "Running";
     output.setAttribute("aria-busy","true");
     run.disabled = true;
     stop.hidden = false;
     const unavailable = ()=>display({error:"This browser blocked the local worker. Open the downloaded HTML in a browser that allows web workers."});
     try {
-      if (!url) {
-        const bytes = Uint8Array.from(atob(wlWorkerCode),ch=>ch.charCodeAt(0));
-        url = URL.createObjectURL(new Blob([bytes],{type:"text/javascript"}));
-      }
-      const current = new Worker(url);
-      job = current;
-      current.onmessage = e=>{ if (current===job) display(e.data); };
-      current.onerror = e=>{ e.preventDefault(); if (current===job) unavailable(); };
-      timeout = setTimeout(()=>{ if (job===current) display({error:"Time limit reached. Try fewer steps or a smaller matrix."}); },3500);
-      current.postMessage(source);
+      const current=startWorker(source,values||{},result=>{if(current===job)display(result)});
+      job=current;
     } catch { unavailable(); }
   }
   locate.addEventListener("click",()=>{
     editor.focus();
     editor.setSelectionRange(errorAt,Math.min(errorAt+1,editor.value.length));
   });
-  run.addEventListener("click",compute);
+  run.addEventListener("click",()=>compute());
   stop.addEventListener("click",cancel);
   editor.addEventListener("keydown",e=>{
     if (e.key!=="Enter") return;

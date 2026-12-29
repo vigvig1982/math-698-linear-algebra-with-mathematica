@@ -2,40 +2,9 @@
 from src.notebook import text,wl_cell
 from src.inquiries import statements,slug,INQUIRIES
 from src.validate_cells import balanced
-START={
-3:'''Module[{w = {1,-2,1,0}, e, j},
-  e = IdentityMatrix[4];
-  Transpose[Table[Part[e,j] + w,{j,1,4}]]
-]''',
-4:'''Module[{a},
-  a = {{2,2,1,0},{3,2,-3,3},{-2,-3,0,-1},
-       {-3,2,1,3},{2,0,0,0}};
-  {Dimensions[a], Transpose[a]}
-]''',
-6:'''Module[{a = {{1,2},{1,3}}, m, v},
-  v = {1,m};
-  {v,a . v}
-]''',
-7:'''Module[{m = {{1,1,0},{1,1,0},{0,0,1}}, v = {1,0,0}, j},
-  Table[MatrixPower[m,j] . v,{j,0,3}]
-]''',
-9:'''Module[{p, t, k},
-  p = Sum[(-1)^k*t^k,{k,0,9}];
-  {p, Plot[p,{t,0,1}]}
-]''',
-10:'''Module[{s, k, t},
-  s = Table[(-1)^k*t^k*Cos[2*Pi*t/k]*Sin[2*Pi*t/k],{k,1,10}];
-  Plot[Evaluate[Part[s,{1,2,3}]],{t,0,1},PlotRange -> All]
-]''',
-12:'''Module[{a,b,c,d,m},
-  m = {{a,b},{c,d}};
-  {m,Transpose[m],ConjugateTranspose[m]}
-]''',
-13:'''Module[{a,b,c,d,x,y,m,v},
-  m = {{a,b},{c,d}};
-  v = {x,y};
-  {m - Transpose[m], Expand[(m . v) . v]}
-]'''}
+from src.course import load
+START={int(key[:2]):text0 for key,text0 in load("starters").items()}
+
 def workbook(a):
     n=a['id']
     name=slug(a)

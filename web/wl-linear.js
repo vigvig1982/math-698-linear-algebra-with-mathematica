@@ -169,7 +169,7 @@ function wlLinear(v) {
     DiagonalMatrix:x=>vector(x) && x.length <= 100 ? diag(x) : fail("Use a vector of up to 100 entries."),
     Diagonal:a=>requireMatrix(a).slice(0,a[0].length).map((row,i)=>row[i]),
     Tr:a=>sum(small(a,true).map((r,i)=>r[i])),
-    Transpose:a=>T(requireMatrix(a)), ConjugateTranspose:a=>mapped(T(requireMatrix(a)),conj),
+    Transpose:a=>T(requireMatrix(a)), ConjugateTranspose:a=>v.unary("Conjugate",T(requireMatrix(a))),
     Eigenvalues:a=>spectrum(a,true)[0], Eigenvectors:a=>spectrum(a)[1], Eigensystem:a=>spectrum(a),
     CharacteristicPolynomial:(a,x)=>v.expand(determinant(sub(small(a,true),mul(x,eye(a.length))))),
     SingularValueList:a=>algebra.svd(numeric(a)).values.filter(s=>s>0),
@@ -181,5 +181,5 @@ function wlLinear(v) {
     },
     Outer:(a,b)=>a.map(s=>mul(s,b))
   }));
-  return {ops,dot};
+  return {ops,dot,small,normalize,determinant};
 }

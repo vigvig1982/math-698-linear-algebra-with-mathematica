@@ -1,7 +1,8 @@
 """The class index and the eight investigations in the reader."""
 from html import escape as e
 from .inquiries import INQUIRIES,more,slug
-from .course import LINKS,template
+from .course import LINKS,template,load
+STARTERS=load("starters")
 
 def index():
     links=''.join(f'<a href="#class-{n:02}"><b>{n:02}</b><span>{e(a["title"])}<small>{e(a["teaser"])}</small></span><i aria-hidden="true">↗</i></a>' for n,a in INQUIRIES.items())
@@ -64,7 +65,7 @@ def inquiry(n):
     sol=''.join('<p>'+e(p)+'</p>' for p in a['answer'])
     code=''
     for j,c in enumerate(more(a),1):
-        code+=f'''<h4>{e(c['title'])}</h4><div class="nb-code"><div class="codetop"><span>In [{n:02}N{j}] · Mathematica</span><button type="button" class="nb-copy">Copy code</button></div>
+        code+=f'''<h4>{e(c['title'])}</h4><div class="nb-code" tabindex="-1" id="input-{n:02}N{j}" data-cell="{n:02}N{j}"><div class="codetop"><span>In [{n:02}N{j}] · Mathematica</span><a href="#code-lab" class="wl-edit" aria-label="Edit and run example {n:02}N{j}">Edit and run</a><button type="button" class="nb-copy">Copy code</button></div>
         <pre tabindex="0"><code>{e(c['code'])}</code></pre></div><p class="expect">{e(c['result'])}</p>'''
     url=LINKS['repository']+'/tree/main/class-notebooks/'
     return f'''<section class="nb-work" id="class-{n:02}" tabindex="-1">
@@ -73,8 +74,16 @@ def inquiry(n):
       <p>{e(a['lead'])}</p>{mat}<div class="equation">{e(a['formula'])}</div>{after}
       <ol>{items}</ol>{widget(n)}
       <p class="nb-deliver"><strong>In your notebook</strong> {e(a['deliver'])}</p>
+      <details class="nb-commands nb-start"><summary>Start the student workbook here</summary>
+        <p>{e(a['warmup'])}</p><h4>Workbook {n:02} · Starting cell</h4>
+        <div class="nb-code wl-starter" tabindex="-1" id="input-{n:02}S" data-cell="{n:02}S">
+          <div class="codetop"><span>In [{n:02}S] · Starter</span><a class="wl-edit" href="#code-lab" aria-label="Edit and run starter {n:02}S">Edit and run</a><button type="button" class="nb-copy">Copy code</button></div>
+          <pre tabindex="0"><code>{e(STARTERS[f"{n:02}S"])}</code></pre>
+        </div>
+        <p class="expect">Use <strong>Edit and run</strong> to develop your own calculation. Save your .wl file before closing the tab. Compare with the worked cells after recording your prediction.</p>
+      </details>
       <details><summary>Show a hint</summary><p>{e(a['hint'])}</p></details>
-      <details class="nb-commands"><summary>Work through the Mathematica cells</summary><p>Use the <a href="#resources">companion notebook</a> for these additional cells. They use the full Wolfram Language. The browser experiments above work independently.</p>{code}</details>
+      <details class="nb-commands"><summary>Run the Mathematica cells here · {len(more(a))} programs</summary><p>Choose <strong>Run here</strong> to calculate beneath a cell, or <strong>Edit and run</strong> to change its code. Each cell defines its own inputs. The local reader uses approximate arithmetic. The original <a href="#resources">Mathematica files</a> preserve the symbolic and precision settings.</p>{code}</details>
       <details><summary>Read the mathematical argument</summary>{sol}</details>
       <div class="nb-foot"><a href="{url.replace('/tree/','/blob/')+slug(a)}.md" target="_blank" rel="noopener noreferrer">Class notebook on GitHub ↗</a><a href="#resources">Companion files ↓</a></div>
     </section>'''

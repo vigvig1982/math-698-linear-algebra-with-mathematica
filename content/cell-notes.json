@@ -1,0 +1,250 @@
+{
+  "03N1": [
+    "Change the last entry of w from −1 to 0. Which output detects the loss of dependence first?",
+    [
+      "Determinant",
+      "Rank",
+      "B times w",
+      "Kernel basis"
+    ]
+  ],
+  "03N2": [
+    "Change the common shift to 2*t^3. Write down the new coefficient of b4 before you solve."
+  ],
+  "03N3": [
+    "Replace 47 by 6 in the outer iterator for m. Which dimensions change?",
+    [
+      "Five abstract output coordinates",
+      "Dimensions of m",
+      "Distinct scaling defects",
+      "Dimensions of the last map",
+      "Generic nullity"
+    ]
+  ],
+  "03N4": [
+    "Replace the fifth column by {1,0,0,0}. Which coordinates still involve s?",
+    [
+      "Coefficients in terms of s",
+      "Rank of the three rows",
+      "Relations between the rows"
+    ]
+  ],
+  "04N1": [
+    "Change one image and test whether the same linear condition still describes the range.",
+    [
+      "Images in the f basis",
+      "Coefficients of the output",
+      "Solutions giving zero",
+      "Left kernel basis"
+    ]
+  ],
+  "04N2": [
+    "Run twice. The matrices change, but the prescribed dependence in the last output survives.",
+    [
+      "Draw A",
+      "Rank of A",
+      "Kernel of A",
+      "Matrix with forced dependence",
+      "New rank",
+      "Check of the prescribed relation"
+    ]
+  ],
+  "06N1": [
+    "Slide b to zero. Follow the second column. Which line must now be invariant?"
+  ],
+  "06N2": [
+    "Compare each slope with its stretch. Roundoff may leave a tiny entry in the residual.",
+    [
+      "Characteristic polynomial",
+      "Rows of slope, stretch and residual"
+    ]
+  ],
+  "06N3": [
+    "Compare the length of the thin red image with the blue vector on each line."
+  ],
+  "07N1": [
+    "Change v to {1,0,1}. Compare the two evaluations of the same polynomial.",
+    [
+      "Orbit matrix K",
+      "Rank of K",
+      "Relations among orbit columns",
+      "Factored polynomial",
+      "p(C)v",
+      "p(C)e₃",
+      "Eigenvalues of C"
+    ]
+  ],
+  "07N2": [
+    "Remove the third component of v. When K is singular the shorter output gives its rank and null space.",
+    [
+      "Orbit matrix K",
+      "Determinant",
+      "Coefficients of C³v",
+      "Factored cubic",
+      "Difference from the characteristic polynomial",
+      "Eigenvalues"
+    ]
+  ],
+  "07N3": [
+    "Try v = {1,1,1}. How many columns are independent now?",
+    [
+      "Orbit matrix K",
+      "Determinant",
+      "Recurrence coefficients",
+      "Factored cubic",
+      "Polynomial evaluated at A",
+      "Eigenvalues"
+    ]
+  ],
+  "07N4": [
+    "Run again for another draw. If the orbit is short, save the matrix and try a different starting vector.",
+    [
+      "Random draw",
+      "Starting vector",
+      "Cubic, roots and check, or rank and relations",
+      "Eigenvalues with multiplicity"
+    ]
+  ],
+  "09N1": [
+    "Check the first ratio against 7303/17897. The two signed areas cancel at this root.",
+    [
+      "Moments of orders 0, 1 and 2",
+      "Linear choice g",
+      "Quadratic choice h",
+      "Inner products with p",
+      "Signed area for p times g"
+    ]
+  ],
+  "09N2": [
+    "Keep the draw and inspect the residual. A vanishing first polynomial cannot define a projection direction.",
+    [
+      "Drawn pair",
+      "Orthogonal residual",
+      "Residual inner product",
+      "Two input polynomials"
+    ]
+  ],
+  "09N3": [
+    "Locate the common dot product and determinant factors in the derivatives. Exclude either zero vector.",
+    [
+      "Gradient in the order x, y, z, w",
+      "Perpendicular substitution",
+      "Parallel substitution"
+    ]
+  ],
+  "09N4": [
+    "Compare the two conjugated products and then exchange x and y.",
+    [
+      "Symbolic inner product",
+      "First draw x",
+      "Second draw y",
+      "⟨x,y⟩",
+      "Conjugate of ⟨y,x⟩",
+      "Length of x",
+      "Length of y"
+    ]
+  ],
+  "10N1": [
+    "Change c to 0 and then to 2. Which coefficients leave the residual unchanged?",
+    [
+      "Residual against f and g",
+      "Input and projection"
+    ]
+  ],
+  "10N2": [
+    "Compare columns 1, 3, 5, 7 and 9 with the identity. Change UnitVector[10,2] to UnitVector[10,4].",
+    [
+      "Projection matrix in the five original generators",
+      "Residual against the five generators",
+      "Input and projection",
+      "Residual on its own scale"
+    ]
+  ],
+  "10N3": [
+    "Repeat the draw. A zero first vector or a dependent pair stops the calculation before normalization.",
+    [
+      "First vector",
+      "Second vector",
+      "Projection",
+      "Residual",
+      "Gram matrix",
+      "Vector sum"
+    ]
+  ],
+  "10N4": [
+    "Vary a and b with c fixed at 0. The plotted function stays in the target subspace."
+  ],
+  "12N1": [
+    "Match the two diagonal equations and the off-diagonal equation with the two real families.",
+    [
+      "Real solutions",
+      "T − T*",
+      "Complex commutator TT* − T*T"
+    ]
+  ],
+  "12N2": [
+    "Check the last two norms. The eigenvectors can differ by a unit complex phase without changing the reconstruction.",
+    [
+      "Commutator AA* − A*A",
+      "Eigenvalues",
+      "Normalized eigenvectors as columns",
+      "Orthogonality error ‖Q*Q − I‖",
+      "Reconstruction error ‖A − QDQ*‖"
+    ]
+  ],
+  "12N3": [
+    "Run twice. Which matrices are normal without being self-adjoint?",
+    [
+      "Random matrix",
+      "Commutator",
+      "Self-adjoint test",
+      "Eigenvalues"
+    ]
+  ],
+  "13N1": [
+    "Read the coefficient of x*y. Why are there two contributions?",
+    [
+      "Symmetry condition",
+      "Symmetric matrix",
+      "Quadratic form",
+      "Two symbolic eigenvalues"
+    ]
+  ],
+  "13N2": [
+    "Compare the three inequalities with the diagonal entries and determinant. Try a = d = 1 and b = 2 on paper."
+  ],
+  "13N3": [
+    "Try {{1,1},{1,1}}. Both signs square correctly, but only one is positive.",
+    [
+      "Positive square root",
+      "S² equals T",
+      "(−S)² equals T",
+      "Eigenvalues of S",
+      "Eigenvalues of −S"
+    ]
+  ],
+  "03S": [
+    "For B = (e₁ − e₂, e₂ − e₃, e₃ − e₄, e₄), solve Bc = x with columns in the listed order. Why are the coefficients running totals? Adjoin the vector (1,1,1,1) to the standard basis. Find all representations of x and explain the extra free parameter."
+  ],
+  "04S": [
+    "In bases e₁,…,e₄ and f₁,…,f₅ write T(eₖ) = ∑ⱼ Aⱼₖ fⱼ. First use the four columns of the 4 × 4 identity and append a row of ones. Explain which target coordinate is forced by the others. Then switch to the matrix recorded in class."
+  ],
+  "06S": [
+    "For the matrix with rows (1,2) and (1,3), begin with an arrow through (1,m). Its image is (1 + 2m, 1 + 3m). Before solving the equation, predict the signs of the slopes of the two invariant lines."
+  ],
+  "07S": [
+    "Compare A with rows (2,1), (0,3) and B with rows (2,1), (0,2). Compute A² − 5A + 6I, B − 2I and (B − 2I)². What can you deduce from the values of a polynomial at the eigenvalues alone?"
+  ],
+  "09S": [
+    "Take ⟨x,y⟩ = ∑ⱼ xⱼ conjugate(yⱼ). Why is the ordinary dot product of (1,i) with itself a poor test for length? Next take f(t) = t² and g(t) = t cos(t). Find the angle from the integral inner product on [0,1] and explain why the integral uses the entire interval."
+  ],
+  "10S": [
+    "Project (0,1) onto the line spanned by (−2,3). Draw the two summands and show that their dot product vanishes. Repeat the construction for a randomly chosen pair. What happens if the vectors are parallel or the first one is zero?"
+  ],
+  "12S": [
+    "For a real 2 × 2 matrix with rows (a,b), (c,d), compare the conditions Aᵀ = A and AAᵀ = AᵀA. Explain why a quarter-turn is normal over the reals but has no real eigenvector."
+  ],
+  "13S": [
+    "Test the symmetric matrix with rows (1,2) and (2,1) on the two coordinate vectors and on (1,−1). Does a positive diagonal guarantee positivity?"
+  ]
+}

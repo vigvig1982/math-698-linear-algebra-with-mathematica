@@ -1,0 +1,10 @@
+{
+  "03S": "Module[{w = {1,-2,1,0}, e, j},\n  e = IdentityMatrix[4];\n  Transpose[Table[Part[e,j] + w,{j,1,4}]]\n]",
+  "04S": "Module[{a},\n  a = {{2,2,1,0},{3,2,-3,3},{-2,-3,0,-1},\n       {-3,2,1,3},{2,0,0,0}};\n  {Dimensions[a], Transpose[a]}\n]",
+  "06S": "Module[{a = {{1,2},{1,3}}, m, v},\n  v = {1,m};\n  {v,a . v}\n]",
+  "07S": "Module[{m = {{1,1,0},{1,1,0},{0,0,1}}, v = {1,0,0}, j},\n  Table[MatrixPower[m,j] . v,{j,0,3}]\n]",
+  "09S": "Module[{p, t, k},\n  p = Sum[(-1)^k*t^k,{k,0,9}];\n  {p, Plot[p,{t,0,1}]}\n]",
+  "10S": "Module[{s, k, t},\n  s = Table[(-1)^k*t^k*Cos[2*Pi*t/k]*Sin[2*Pi*t/k],{k,1,10}];\n  Plot[Evaluate[Part[s,{1,2,3}]],{t,0,1},PlotRange -> All]\n]",
+  "12S": "Module[{a,b,c,d,m},\n  m = {{a,b},{c,d}};\n  {m,Transpose[m],ConjugateTranspose[m]}\n]",
+  "13S": "Module[{a,b,c,d,x,y,m,v},\n  m = {{a,b},{c,d}};\n  v = {x,y};\n  {m - Transpose[m], Expand[(m . v) . v]}\n]"
+}
